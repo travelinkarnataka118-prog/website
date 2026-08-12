@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title id="pageTitle">Corporate Trip Details | TravelinKarnataka™</title>
+<meta name="description" id="pageDesc" content="Corporate offsites and team getaways across Karnataka by TravelinKarnataka™.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Nunito:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:#fff;color:#1a2e1a;overflow-x:hidden;line-height:1.65;font-weight:300}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+img{display:block;max-width:100%}
+::selection{background:#2d6a4f;color:#fff}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:#2d6a4f;border-radius:2px}
+:root{
+  --teal:#1b4332;--teal2:#2d6a4f;--teal3:#40916c;--teal4:#74c69d;--teal5:#d8f3dc;
+  --saffron:#e76f00;--saffron2:#f4a261;--saffron3:#ffd166;
+  --red:#c1121f;
+  --cream:#f8f6f0;--cream2:#eee8dc;--cream3:#ddd5c4;--white:#fff;
+  --text:#1a2e1a;--text2:#3a5a3a;--text3:#6b8f6b;
+  --border:rgba(26,46,26,0.1);--border2:rgba(26,46,26,0.18);
+  --shadow:0 4px 24px rgba(26,46,26,0.1);
+  --shadow-md:0 8px 40px rgba(26,46,26,0.14);
+  --shadow-lg:0 24px 64px rgba(26,46,26,0.18);
+  --r:12px;
+  --head:'Nunito',system-ui,sans-serif;--serif:'Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
+}
+
+/* LOADING */
+#pageLoading{position:fixed;inset:0;z-index:5000;background:var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity 0.5s}
+#pageLoading.hidden{opacity:0;pointer-events:none}
+.pl-logo{font-family:var(--head);font-size:clamp(22px,7vw,32px);color:white;letter-spacing:1px;padding:0 1rem;text-align:center}
+.pl-sub{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:3px;text-transform:uppercase}
+.pl-bar{width:180px;height:3px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+.pl-fill{height:100%;background:var(--saffron);border-radius:2px;animation:pl 1.8s ease forwards}
+@keyframes pl{0%{width:0}100%{width:100%}}
+
+
+
+/* ── TICKER ── */
+.ticker{background:var(--teal);overflow:hidden;white-space:nowrap;height:34px;line-height:34px;position:relative;z-index:1001}
+.ticker-inner{display:inline-block;padding-left:100%;animation:tickerScroll 28s linear infinite}
+.ticker-item{color:var(--saffron2);font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-right:3rem;line-height:34px}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+/* NAVBAR */
+.navbar{position:fixed;top:34px;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);background:rgba(248,246,240,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:var(--shadow);transition:top 0.3s}
+.navbar.no-ticker{top:0}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo-icon{width:46px;height:46px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:20px;color:var(--saffron2);flex-shrink:0;overflow:hidden}
+.nav-logo-icon img{width:100%;height:100%;object-fit:cover}
+.nav-logo-name{font-family:var(--head);font-size:20px;color:var(--teal)}
+.nav-logo-tag{font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,2vw,2rem)}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text2);transition:color 0.2s}
+.nav-links a:hover{color:var(--teal2)}
+.btn-nav{background:var(--teal);color:white;padding:10px 22px;border-radius:30px;font-size:12px;font-weight:600;transition:all 0.3s;cursor:pointer}
+.btn-nav:hover{background:var(--teal2)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--teal);border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:102px;left:0;right:0;z-index:999;background:rgba(248,246,240,0.99);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 2rem 2.5rem;flex-direction:column}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:0.875rem 0;border-bottom:1px solid var(--border);font-size:15px;font-weight:500;color:var(--text)}
+
+.page-wrap{padding-top:68px;display:none}
+
+/* HERO */
+.trip-hero{position:relative;height:clamp(420px,55vh,600px);overflow:hidden;background:var(--teal)}
+.trip-hero-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 8s ease}
+.trip-hero:hover .trip-hero-img{transform:scale(1.04)}
+.trip-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,67,50,0.95) 0%,rgba(27,67,50,0.5) 40%,rgba(27,67,50,0.2) 100%)}
+.trip-hero-content{position:absolute;bottom:0;left:0;right:0;padding:clamp(2rem,5vw,4rem);max-width:1200px;margin:0 auto}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.hero-ey-line{width:24px;height:2px;background:var(--saffron)}
+.hero-ey-text{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--saffron2)}
+.trip-hero-name{font-family:var(--head);font-size:clamp(38px,6.5vw,72px);color:white;line-height:1.0;letter-spacing:0.5px;margin-bottom:1.25rem}
+.trip-hero-name .hi{color:var(--saffron2)}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.hero-pill{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:20px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);font-size:12px;color:rgba(255,255,255,0.8);backdrop-filter:blur(6px);font-weight:400}
+
+/* STICKY BAR */
+.sticky-bar{position:sticky;top:0;z-index:900;background:var(--white);border-bottom:1px solid var(--border);box-shadow:var(--shadow);padding:0 clamp(1.5rem,5vw,4rem)}
+.sticky-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px;gap:1rem;flex-wrap:wrap}
+.sticky-name{font-family:var(--head);font-size:18px;color:var(--teal)}
+.sticky-price{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--teal)}
+.sticky-btns{display:flex;gap:10px}
+.btn-s-wa{background:#25d366;color:white;padding:9px 18px;border-radius:20px;font-size:11px;font-weight:700;display:flex;align-items:center;gap:6px;transition:all 0.3s;white-space:nowrap}
+.btn-s-wa:hover{background:#22c55e}
+.btn-s-call{background:var(--teal);color:white;padding:9px 16px;border-radius:20px;font-size:11px;font-weight:700;transition:all 0.3s;text-decoration:none;display:flex;align-items:center;gap:6px}
+.btn-s-call:hover{background:var(--teal2)}
+
+/* LAYOUT */
+.trip-layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:2.5rem;padding:clamp(1.75rem,3.5vw,2.75rem) clamp(1.5rem,5vw,4rem);align-items:start}
+
+/* SECTION LABELS */
+.sl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);display:flex;align-items:center;gap:10px;margin-bottom:0.75rem}
+.sl::before{content:'';display:block;width:20px;height:2px;background:var(--teal2)}
+.big-title{font-family:var(--head);font-size:clamp(30px,4.5vw,52px);color:var(--teal);line-height:1.05;letter-spacing:0.5px;margin-bottom:1.25rem}
+.big-title .em{color:var(--saffron);display:block}
+
+/* CONTENT BLOCKS */
+.cb{margin-bottom:2.25rem}
+.desc{font-size:15.5px;color:var(--text2);line-height:1.9;font-weight:300}
+
+/* HIGHLIGHTS */
+.hl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:1.75rem}
+.hl{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.5rem;transition:all 0.25s}
+.hl:hover{border-color:var(--teal3);transform:translateY(-2px);box-shadow:var(--shadow)}
+.hl-icon{font-size:22px;margin-bottom:8px}
+.hl-title{font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.hl-desc{font-size:12px;color:var(--text3);line-height:1.6;font-weight:300}
+
+/* ITINERARY - Accordion day cards */
+.itin-wrap{margin-top:1.25rem}
+.itin-day-block{border:1px solid var(--border);border-radius:14px;margin-bottom:1rem;overflow:hidden;background:var(--white)}
+.itin-day-block:last-child{margin-bottom:0}
+.itin-day-header{display:flex;align-items:center;gap:12px;padding:1.125rem 1.5rem;background:#161f1a;cursor:pointer;user-select:none}
+.itin-day-num{width:30px;height:30px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:14px;font-weight:700;color:white;flex-shrink:0}
+.itin-day-title{font-family:var(--head);font-size:17px;font-weight:700;color:white;letter-spacing:0.3px;flex:1}
+.itin-day-chevron{color:rgba(255,255,255,0.6);font-size:14px;transition:transform 0.3s;flex-shrink:0}
+.itin-day-block.open .itin-day-chevron{transform:rotate(180deg)}
+.itin-day-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease}
+.itin-day-block.open .itin-day-body{max-height:1200px}
+.itin-day-inner{padding:1.5rem}
+.itin-activities{list-style:none;margin-bottom:1.25rem}
+.itin-activities li{position:relative;padding-left:1.25rem;margin-bottom:0.625rem;font-size:14px;color:var(--text2);line-height:1.6;font-weight:300}
+.itin-activities li::before{content:'•';position:absolute;left:0;color:var(--teal3);font-weight:700}
+.itin-info-row{display:grid;grid-template-columns:1fr 1fr;gap:0.875rem;margin-bottom:1.25rem}
+.itin-info-box{background:var(--cream);border-radius:10px;padding:0.875rem 1.125rem}
+.itin-info-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.itin-info-val{font-size:14px;color:var(--text);font-weight:500}
+.itin-key-label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:0.75rem}
+.itin-key-list{list-style:none}
+.itin-key-list li{display:flex;align-items:center;gap:10px;margin-bottom:0.5rem;font-size:14px;color:var(--text2);font-weight:400}
+.itin-key-num{width:22px;height:22px;border-radius:50%;background:var(--teal5);color:var(--teal2);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+/* INCLUDED/EXCLUDED */
+.ie-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-top:1.25rem}
+.ie-cols{display:grid;grid-template-columns:1fr 1fr}
+.ie-col{padding:1.5rem}
+.ie-col.incl{border-right:1px solid var(--border)}
+.ie-col-head{display:flex;align-items:center;gap:10px;margin-bottom:1.125rem}
+.ie-badge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:white;flex-shrink:0}
+.ie-badge.yes{background:var(--teal3)}
+.ie-badge.no{background:var(--red)}
+.ie-col-title{font-size:15px;font-weight:700;color:var(--text)}
+.ie-item{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;color:var(--text2);font-weight:300;margin-bottom:0.75rem;line-height:1.5}
+.ie-item.ie-hidden{display:none}
+.ie-icon{width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;color:white;flex-shrink:0;margin-top:2px}
+.ie-icon.yes{background:var(--teal3)}
+.ie-icon.no{background:var(--red)}
+.ie-more{color:var(--saffron);font-size:12.5px;font-weight:700;cursor:pointer}
+.ie-viewall{width:100%;padding:14px;border-top:1px solid var(--border);background:var(--white);text-align:center;font-size:13px;font-weight:700;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s}
+.ie-viewall:hover{background:var(--cream)}
+.ie-viewall .ie-chevron{transition:transform 0.3s;font-size:11px}
+.ie-viewall.open .ie-chevron{transform:rotate(180deg)}
+
+/* GALLERY */
+.trip-gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:190px;gap:6px;border-radius:var(--r);overflow:hidden;margin-top:1.25rem}
+.tg-tile{position:relative;overflow:hidden;cursor:pointer}
+.tg-tile.tall{grid-row:span 2}
+.tg-tile img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;filter:brightness(0.9)}
+.tg-tile:hover img{transform:scale(1.06);filter:brightness(1)}
+.tg-cap{position:absolute;bottom:10px;left:12px;font-family:var(--head);font-size:14px;color:white;opacity:0;transform:translateY(4px);transition:all 0.3s}
+.tg-tile:hover .tg-cap{opacity:1;transform:none}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;z-index:3000;background:rgba(27,67,50,0.97);display:none;align-items:center;justify-content:center;padding:1rem}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:var(--r)}
+.lb-close{position:absolute;top:20px;right:24px;color:rgba(255,255,255,0.5);font-size:28px;cursor:pointer;background:none;border:none;transition:color 0.2s}
+.lb-close:hover{color:white}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.4);font-size:36px;cursor:pointer;padding:1rem;background:none;border:none;transition:color 0.2s}
+.lb-prev:hover,.lb-next:hover{color:var(--saffron2)}
+.lb-prev{left:12px}
+.lb-next{right:12px}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:1.125rem 0;cursor:pointer;gap:1rem;font-size:15px;font-weight:600;color:var(--teal);transition:color 0.2s}
+.faq-q:hover{color:var(--teal2)}
+.faq-icon{font-size:18px;color:var(--text3);transition:transform 0.3s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(45deg);color:var(--teal2)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s;font-size:14px;color:var(--text3);line-height:1.8;font-weight:300}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:1.125rem}
+
+/* SIDEBAR */
+.trip-sidebar{position:sticky;top:80px;display:flex;flex-direction:column;gap:1.25rem}
+.sb{background:var(--white);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.sb-head{background:var(--teal);padding:1.5rem 1.75rem;text-align:center}
+.sb-price-lbl{font-size:10px;color:var(--saffron3);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+.sb-price{font-family:var(--serif);font-size:34px;font-weight:600;color:white}
+.sb-price-sub{font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px}
+.sb-body{padding:1.5rem 1.75rem}
+.btn-wa-sb{width:100%;background:#25d366;color:white;padding:14px;border-radius:var(--r);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:0.75rem;transition:all 0.2s}
+.btn-wa-sb:hover{background:#22c55e}
+.btn-call-sb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--border2);color:var(--teal);padding:13px;border-radius:var(--r);font-size:13px;font-weight:700;transition:all 0.2s}
+.btn-call-sb:hover{border-color:var(--teal3);background:var(--cream)}
+.sb-divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+.sb-info-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.875rem;font-size:13px}
+.sb-info-label{color:var(--text3);font-weight:300}
+.sb-info-val{font-weight:700;color:var(--teal);font-size:13px}
+.sb-note{background:var(--teal5);border:1px solid rgba(45,106,79,0.2);border-radius:var(--r);padding:0.875rem 1rem;font-size:12px;color:var(--text2);line-height:1.65;font-weight:300;margin-top:0.5rem}
+
+/* SIMILAR */
+.similar-section{background:var(--white);padding:clamp(2rem,4vw,3rem) clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border)}
+.similar-inner{max-width:1200px;margin:0 auto}
+.similar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:1.5rem;margin-top:2.5rem}
+.sim-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all 0.35s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.sim-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--teal3)}
+.sim-card:hover .sim-img img{transform:scale(1.05)}
+.sim-img{height:185px;overflow:hidden;position:relative}
+.sim-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;filter:brightness(0.9)}
+.sim-badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--saffron);color:white}
+.sim-body{padding:1.125rem 1.375rem;flex:1;display:flex;flex-direction:column}
+.sim-name{font-family:var(--head);font-size:19px;color:var(--teal);margin-bottom:4px}
+.sim-meta{font-size:12px;color:var(--text3);margin-bottom:auto;font-weight:300}
+.sim-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:0.875rem;border-top:1px solid var(--border)}
+.sim-price{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--teal)}
+.sim-link{font-size:11px;color:var(--teal2);font-weight:700;letter-spacing:0.5px}
+
+/* WA WIDGET */
+.wa-widget{position:fixed;bottom:28px;right:28px;z-index:2000}
+.wa-fab{width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.45);cursor:pointer;border:none;animation:wap 2.5s infinite}
+@keyframes wap{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.45)}50%{box-shadow:0 6px 32px rgba(37,211,102,0.7),0 0 0 8px rgba(37,211,102,0.1)}}
+.wa-popup-w{position:absolute;bottom:68px;right:0;width:280px;background:var(--white);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow:hidden;opacity:0;transform:scale(0.85) translateY(10px);transform-origin:bottom right;pointer-events:none;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1)}
+.wa-popup-w.open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto}
+.wapw-head{background:var(--teal);padding:1rem 1.25rem;display:flex;align-items:center;gap:12px}
+.wapw-av{width:38px;height:38px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:16px;color:white;flex-shrink:0}
+.wapw-name{font-family:var(--head);font-size:15px;color:white}
+.wapw-st{font-size:10px;color:rgba(255,255,255,0.35);display:flex;align-items:center;gap:5px;margin-top:2px}
+.wapw-dot{width:6px;height:6px;border-radius:50%;background:#25d366}
+.wapw-body{padding:1.25rem}
+.wapw-bubble{background:var(--teal5);border-radius:12px 12px 12px 2px;padding:0.875rem 1rem;font-size:13px;color:var(--teal);line-height:1.65;margin-bottom:1rem}
+.wapw-btn{width:100%;background:#25d366;color:white;padding:12px;border-radius:var(--r);font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s}
+.wapw-btn:hover{background:#22c55e}
+
+/* FOOTER */
+footer{background:var(--teal);border-top:1px solid rgba(255,255,255,0.08);padding:clamp(3rem,5vw,4rem) clamp(1.5rem,5vw,4rem) 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;margin-bottom:2.5rem}
+.footer-brand{font-family:var(--head);font-size:24px;color:white;margin-bottom:4px}
+.footer-tag{font-size:10px;color:var(--saffron2);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem}
+.footer-desc{font-size:12px;color:rgba(255,255,255,0.3);line-height:1.8;max-width:260px;font-weight:300}
+.footer-col h4{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:1rem}
+.footer-col li{font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:8px;cursor:pointer;transition:color 0.2s;font-weight:300}
+.footer-col li:hover{color:var(--saffron2)}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:11px;color:rgba(255,255,255,0.15);font-weight:300}
+@media(max-width:640px){.footer-inner{flex-direction:column;gap:2rem}.footer-bottom{flex-direction:column;align-items:flex-start;gap:0.5rem}}
+
+/* ERROR */
+.err-screen{max-width:600px;margin:5rem auto;text-align:center;padding:2rem}
+.err-icon{font-size:56px;margin-bottom:1.5rem}
+.err-title{font-family:var(--head);font-size:36px;color:var(--teal);margin-bottom:0.75rem}
+.err-sub{font-size:14px;color:var(--text3);margin-bottom:2rem}
+.btn-back{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:white;padding:14px 32px;border-radius:30px;font-size:13px;font-weight:700;transition:all 0.3s;text-decoration:none}
+.btn-back:hover{background:var(--teal2)}
+
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease}
+
+/* PRINT / PDF */
+@media print{body>*:not(#pdfSheet){display:none!important}#pdfSheet{display:block!important}@page{margin:10mm;size:A4}html,body{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}}
+#pdfSheet{
+  display:none;font-family:'Nunito',sans-serif;color:#1a2e1a;font-size:13px;line-height:1.6;
+  position:relative;background-color:#fff;
+  border:2.5px solid #c9973f;padding:22px;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 6px #c9973f55;
+}
+.psh{border-bottom:3px solid #1b4332;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-start}
+.psb{font-family:'Yatra One',cursive;font-size:22px;color:#1b4332}
+.pss{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#6b8f6b;margin-top:3px}
+.psr{text-align:right;font-size:11px;color:#6b8f6b;line-height:1.7}
+.psn{font-family:'Yatra One',cursive;font-size:36px;color:#1b4332;margin-bottom:5px}
+.psm{font-size:11px;color:#6b8f6b;letter-spacing:1px;margin-bottom:18px}
+.ps-sec{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#2d6a4f;font-weight:700;border-bottom:1px solid rgba(26,46,26,0.1);padding-bottom:5px;margin:14px 0 8px}
+.ps-dh{display:flex;align-items:center;gap:10px;margin:12px 0 7px}
+.ps-dn{width:26px;height:26px;border-radius:50%;background:#e76f00;display:flex;align-items:center;justify-content:center;font-family:'Yatra One',cursive;font-size:13px;color:white;flex-shrink:0}
+.ps-dt{font-family:'Yatra One',cursive;font-size:14px;color:#1b4332}
+.ps-ev{display:flex;gap:10px;padding:3px 0 3px 36px}
+.ps-ed{font-size:12px;color:#3a5a3a;font-weight:300}
+.ps-infoline{font-size:11px;color:#2d6a4f;padding:4px 0 4px 36px;font-weight:400}
+.ps-infoline strong{color:#1b4332;font-weight:700}
+.ps-ig{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.ps-ii{display:flex;align-items:center;gap:7px;font-size:12px;color:#3a5a3a;font-weight:300}
+.ps-iy{color:#40916c;font-size:13px}
+.ps-in{color:#c1121f;font-size:13px}
+.ps-note{background:#d8f3dc;border-left:4px solid #2d6a4f;padding:10px 14px;margin:12px 0;font-size:11px;color:#1b4332;border-radius:0 6px 6px 0;line-height:1.7}
+.ps-foot{margin-top:18px;padding-top:12px;border-top:3px solid #1b4332;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.ps-fp{font-family:'Playfair Display',Georgia,serif;font-size:28px;font-weight:600;color:#1b4332}
+.ps-fc{text-align:right;font-size:11px;color:#6b8f6b;line-height:1.8}
+.btn-dl-pdf{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:1.25rem;background:var(--saffron);border:none;color:white;padding:14px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:all 0.3s;cursor:pointer;box-shadow:0 6px 18px rgba(231,111,0,0.35)}
+.btn-dl-pdf:hover{background:#c95f00;transform:translateY(-1px);box-shadow:0 8px 22px rgba(231,111,0,0.45)}
+.fade-up.visible{opacity:1;transform:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:1024px){.trip-layout{grid-template-columns:1fr}.trip-sidebar{position:static}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.sticky-name{display:none}.trip-gallery{grid-template-columns:1fr 1fr;grid-auto-rows:160px}.tg-tile.tall{grid-row:span 1}.ie-cols{grid-template-columns:1fr}.ie-col.incl{border-right:none;border-bottom:1px solid var(--border)}}
+
+/* ── BOOKING MODAL ── */
+.booking-overlay{display:none;position:fixed;inset:0;background:rgba(15,28,18,0.55);z-index:3000;align-items:flex-start;justify-content:center;padding:1.25rem;overflow-y:auto}
+.booking-overlay.open{display:flex}
+.booking-modal{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow-md);width:100%;max-width:440px;margin:1.5rem auto;padding:1.75rem;position:relative}
+.booking-modal-close{position:sticky;top:0;float:right;margin:-0.5rem -0.5rem 0 0;background:var(--white);border:none;font-size:20px;color:var(--text3);cursor:pointer;line-height:1;width:30px;height:30px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,0.12);z-index:1}
+.booking-title{font-family:var(--head);font-size:20px;color:var(--teal);margin-bottom:2px}
+.booking-sub{font-size:12px;color:var(--text3);margin-bottom:1.25rem}
+.booking-field{margin-bottom:0.9rem}
+.booking-field label{display:block;font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:0.3px}
+.booking-field input,.booking-field select{width:100%;padding:11px 13px;border:1px solid var(--border2);border-radius:8px;font-size:16px;background:var(--cream);color:var(--text);outline:none;font-family:var(--body)}
+.booking-field input:focus,.booking-field select:focus{border-color:var(--teal2);background:var(--white)}
+.booking-amount-row{display:flex;justify-content:space-between;align-items:center;background:var(--cream2);border-radius:8px;padding:12px 14px;margin:1rem 0;font-size:13px;min-height:68px;box-sizing:border-box}
+.booking-amount-row strong{font-family:var(--serif);font-size:20px;color:var(--teal)}
+.booking-pay-btn{width:100%;background:var(--saffron2);color:white;padding:14px;border-radius:30px;font-size:13px;font-weight:700;letter-spacing:0.3px;cursor:pointer;transition:all 0.2s;border:none}
+.booking-pay-btn:hover{background:var(--saffron)}
+.booking-pay-btn:disabled{opacity:0.6;cursor:not-allowed}
+.booking-error{background:var(--red2);border:1px solid var(--red);color:var(--red);font-size:12px;padding:9px 12px;border-radius:8px;margin-bottom:1rem;display:none}
+.booking-error.show{display:block}
+.booking-note{font-size:11px;color:var(--text3);text-align:center;margin-top:0.85rem;line-height:1.5}
+.booking-success{text-align:center;padding:1rem 0}
+.booking-success-icon{font-size:44px;margin-bottom:0.75rem}
+.booking-success-title{font-family:var(--head);font-size:20px;color:var(--teal);margin-bottom:6px}
+.booking-success-sub{font-size:13px;color:var(--text2);margin-bottom:1.5rem;line-height:1.5}
+.booking-wa-btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:white;padding:13px 22px;border-radius:30px;font-size:13px;font-weight:700;text-decoration:none}
+.btn-pay-sb{width:100%;background:var(--saffron2);color:white;padding:14px;border-radius:30px;font-size:12px;font-weight:700;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;cursor:pointer;border:none}
+.btn-pay-sb:hover{background:var(--saffron)}
+
+
+.pay-toggle{display:flex;gap:10px;margin-top:2px}
+.pay-toggle-opt{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--border2);border-radius:8px;padding:10px 12px;cursor:pointer;font-size:12px;color:var(--text2);transition:all 0.2s}
+.pay-toggle-opt.selected{border-color:var(--saffron2);background:var(--cream2);color:var(--text);font-weight:600}
+.pay-toggle-opt input{accent-color:var(--saffron2)}
+
+.phone-input-wrap{display:flex;align-items:stretch;border:1px solid var(--border2);border-radius:8px;background:var(--cream);overflow:hidden}
+.phone-input-wrap:focus-within{border-color:var(--teal2);background:var(--white)}
+.phone-prefix{display:flex;align-items:center;padding:0 12px;background:var(--cream2);color:var(--text2);font-size:14px;font-weight:600;border-right:1px solid var(--border2);white-space:nowrap}
+.phone-input-wrap input{border:none !important;background:transparent !important;flex:1;padding:11px 13px !important}
+.phone-input-wrap input:focus{border:none !important}
+</style>
+</head>
+<body>
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-inner"><span class="ticker-item">✦ TravelinKarnataka™</span><span class="ticker-item">✦ Showcasing Tourism of Karnataka</span><span class="ticker-item">✦ Weekend Trips from Bangalore</span><span class="ticker-item">✦ Call 086184 52658</span><span class="ticker-item">✦ TravelinKarnataka™</span><span class="ticker-item">✦ Showcasing Tourism of Karnataka</span><span class="ticker-item">✦ Weekend Trips from Bangalore</span><span class="ticker-item">✦ Call 086184 52658</span></div></div>
+
+
+<!-- BOOKING MODAL -->
+<div class="booking-overlay" id="bookingOverlay" onclick="if(event.target===this) closeBookingModal()">
+  <div class="booking-modal">
+    <button class="booking-modal-close" onclick="closeBookingModal()">✕</button>
+    <div id="bookingFormView">
+      <div class="booking-title" id="bkTripName">Book This Trip</div>
+      <div class="booking-sub">Pay a small advance to lock in your seat.</div>
+      <div class="booking-error" id="bkError"></div>
+      <div class="booking-field">
+        <label>Full Name *</label>
+        <input type="text" id="bkName" placeholder="Your name">
+      </div>
+      <div class="booking-field">
+        <label>Phone Number *</label>
+        <div class="phone-input-wrap">
+          <span class="phone-prefix">+91</span>
+          <input type="tel" id="bkPhone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+        </div>
+      </div>
+      <div class="booking-field">
+        <label>Email (optional)</label>
+        <input type="email" id="bkEmail" placeholder="you@example.com">
+      </div>
+      <div class="booking-field">
+        <label>Number of People *</label>
+        <input type="number" id="bkPeople" min="1" value="1" oninput="updateBookingAmount()">
+      </div>
+      <div class="booking-field" id="bkBatchWrap">
+        <label>Select a Date *</label>
+        <select id="bkBatch"></select>
+      </div>
+      <div class="booking-field">
+        <label>Payment Option *</label>
+        <div class="pay-toggle">
+          <label class="pay-toggle-opt selected"><input type="radio" name="bkPayType" value="advance" checked onchange="updateBookingAmount()"> <span>Pay Advance</span></label>
+          <label class="pay-toggle-opt"><input type="radio" name="bkPayType" value="full" onchange="updateBookingAmount()"> <span>Pay Full Amount</span></label>
+        </div>
+      </div>
+      <div class="booking-amount-row">
+        <span id="bkAmountLabel">Advance amount</span>
+        <strong id="bkAmount">₹1,500</strong>
+      </div>
+      <button class="booking-pay-btn" id="bkPayBtn" onclick="submitBooking()">Pay Advance & Book</button>
+      <div class="booking-note">Remaining balance is collected at the start of the trip, same as before. Your seat is confirmed once payment goes through.</div>
+    </div>
+    <div id="bookingSuccessView" style="display:none">
+      <div class="booking-success">
+        <div class="booking-success-icon">✅</div>
+        <div class="booking-success-title">Payment Received!</div>
+        <div class="booking-success-sub" id="bkSuccessMsg">Your advance payment is confirmed. Tap below to message our team on WhatsApp and confirm your booking details.</div>
+        <a class="booking-wa-btn" id="bkWaConfirmBtn" target="_blank">💬 Confirm on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- LOADING -->
+<div id="pageLoading">
+  <div class="pl-logo">TravelinKarnataka™</div>
+  <div class="pl-sub">Loading Corporate Trip</div>
+  <div class="pl-bar"><div class="pl-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon" id="navLogoIcon">ಕ</div>
+    <div><div class="nav-logo-name">TravelinKarnataka</div><div class="nav-logo-tag">Showcasing Tourism of Karnataka</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="treks.html">Treks</a>
+    <a href="index.html#tours">Tours</a>
+    <a href="index.html#corporate">Corporate</a>
+    <a href="blog.html">Trail Diaries</a>
+    <a href="about-us.html">About Us</a>
+    <a href="index.html#contact">Contact</a>
+    <button class="btn-nav" id="navBookBtn">Book Now</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="treks.html" onclick="closeMenu()">Treks</a>
+  <a href="index.html#tours" onclick="closeMenu()">Tours</a>
+  <a href="index.html#corporate" onclick="closeMenu()">Corporate</a>
+  <a href="blog.html">Trail Diaries</a>
+    <a href="about-us.html">About Us</a>
+  <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<div class="page-wrap" id="pageWrap">
+
+<!-- HERO -->
+<div class="trip-hero">
+  <div class="trip-hero-img" id="heroImg"></div>
+  <div class="trip-hero-overlay"></div>
+  <div class="trip-hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-ey-line"></div>
+      <span class="hero-ey-text" id="heroLocation">Karnataka</span>
+    </div>
+    <div class="trip-hero-name" id="heroName">Tour Name</div>
+    <div class="hero-pills" id="heroPills"></div>
+  </div>
+</div>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div class="sticky-name" id="stickyName">Tour Name</div>
+    <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap">
+      <div class="sticky-price" id="stickyPrice">₹2,999</div>
+      <div class="sticky-btns">
+        <button class="btn-s-wa" id="stickyWa">💬 Enquire Now</button>
+        <a class="btn-s-call" href="tel:+918618452658">📞 Call</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="trip-layout">
+
+  <!-- LEFT CONTENT -->
+  <div>
+
+    <!-- About -->
+    <div class="cb fade-up">
+      <div class="sl">About This Trip</div>
+      <div class="big-title" id="aboutTitle">Trip <span class="em">Overview</span></div>
+      <p class="desc" id="aboutDesc"></p>
+      <div class="hl-grid" id="hlGrid"></div>
+    </div>
+
+    <!-- Itinerary -->
+    <div class="cb fade-up" id="itinBlock">
+      <div class="sl">Schedule</div>
+      <div class="big-title">Day-by-Day <span class="em">Itinerary</span></div>
+      <div class="itin-wrap" id="itinWrap">
+        <div style="text-align:center;padding:2rem;color:var(--text3);font-family:var(--head);font-size:18px;letter-spacing:1px">
+          <div style="width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--saffron);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 1rem"></div>
+          Loading itinerary...
+        </div>
+      </div>
+      <button class="btn-dl-pdf" onclick="downloadPDF()">⬇ &nbsp;Download Itinerary PDF</button>
+    </div>
+
+    <!-- Gallery -->
+    <div class="cb fade-up" id="galleryBlock">
+      <div class="sl">Photos</div>
+      <div class="big-title">Trip <span class="em">Gallery</span></div>
+      <div class="trip-gallery" id="tripGallery"></div>
+    </div>
+
+    <!-- Included/Excluded -->
+    <div class="cb fade-up" id="ieBlock">
+      <div class="sl">What's Covered</div>
+      <div class="big-title">Inclusions <span class="em">& Exclusions</span></div>
+      <div class="ie-card">
+        <div class="ie-cols">
+          <div class="ie-col incl">
+            <div class="ie-col-head"><div class="ie-badge yes">✓</div><div class="ie-col-title">Inclusions</div></div>
+            <div id="inclList"></div>
+          </div>
+          <div class="ie-col excl">
+            <div class="ie-col-head"><div class="ie-badge no">✕</div><div class="ie-col-title">Exclusions</div></div>
+            <div id="exclList"></div>
+          </div>
+        </div>
+        <div class="ie-viewall" id="ieViewAllBtn" onclick="toggleIEAll()">View All Details <span class="ie-chevron">▾</span></div>
+      </div>
+    </div>
+
+    <!-- Cancellation Policy teaser -->
+    <div class="cb fade-up">
+      <div style="background:var(--cream2);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem 1.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:42px;height:42px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📋</div>
+          <div>
+            <div style="font-size:15px;font-weight:700;color:var(--text)">Cancellation Policy</div>
+            <div style="font-size:12.5px;color:var(--text3);font-weight:300;margin-top:2px">Refund schedule, batch shifting, and trip suspension terms</div>
+          </div>
+        </div>
+        <a href="cancellation-policy.html" style="font-size:13px;font-weight:700;color:var(--teal2);border-bottom:1px solid var(--teal3);padding-bottom:2px;white-space:nowrap">View Full Policy →</a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="cb fade-up" id="faqBlock">
+      <div class="sl">Questions</div>
+      <div class="big-title">Frequently <span class="em">Asked</span></div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="trip-sidebar">
+    <div class="sb">
+      <div class="sb-head">
+        <div class="sb-price-lbl">Starting From</div>
+        <div class="sb-price" id="sbPrice">₹0</div>
+        <div class="sb-price-sub">per person · all inclusive</div>
+      </div>
+      <div class="sb-body">
+        <button class="btn-pay-sb" onclick="openBookingModal()">💳 Pay Advance & Book</button>
+        <button class="btn-wa-sb" id="sbWaBtn">💬 Enquire via WhatsApp</button>
+        <a class="btn-call-sb" href="tel:+918618452658">📞 Call 086184 52658</a>
+        <hr class="sb-divider">
+        <div class="sb-info-row"><span class="sb-info-label">Duration</span><span class="sb-info-val" id="sbDur">—</span></div>
+        <div class="sb-info-row"><span class="sb-info-label">Location</span><span class="sb-info-val" id="sbLoc">—</span></div>
+        <hr class="sb-divider">
+        <div class="sb-note">📌 WhatsApp us for available dates and group pricing — we reply within 2 hours.</div>
+      </div>
+    </div>
+    <div class="sb" style="padding:1.5rem 1.75rem">
+      <div style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:0.75rem">Need Help Choosing?</div>
+      <p style="font-size:13px;color:var(--text3);line-height:1.7;margin-bottom:1.25rem;font-weight:300">Call us or WhatsApp and we'll recommend the perfect offsite for your team.</p>
+      <a href="https://wa.me/918618452658" target="_blank" style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--teal2);font-weight:700;border-bottom:1px solid var(--teal4);padding-bottom:3px;width:fit-content;transition:color 0.2s" onmouseover="this.style.color='var(--teal)'" onmouseout="this.style.color='var(--teal2)'">
+        💬 Chat on WhatsApp →
+      </a>
+    </div>
+  </aside>
+
+</div><!-- /trip-layout -->
+
+<!-- SIMILAR TOURS -->
+<div class="similar-section">
+  <div class="similar-inner">
+    <div class="sl">More Offsites</div>
+    <div class="big-title">You Might Also <span class="em">Like</span></div>
+    <div class="similar-grid fade-up" id="similarGrid"></div>
+  </div>
+</div>
+
+</div><!-- /page-wrap -->
+
+<!-- ERROR SCREEN (hidden) -->
+<div id="errScreen" style="display:none">
+  <div class="err-screen">
+    <div class="err-icon">🗺️</div>
+    <div class="err-title">Corporate Trip Not Found</div>
+    <div class="err-sub" id="errMsg">This corporate trip could not be loaded. Please try again.</div>
+    <a href="index.html" class="btn-back">← Back to Home</a>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <button class="lb-prev" onclick="lbNav(-1)">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-next" onclick="lbNav(1)">›</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TravelinKarnataka™</div>
+      <div class="footer-tag">Showcasing Tourism of Karnataka</div>
+      <p class="footer-desc">Your trusted sightseeing tour operator from Bangalore — weekend trips, treks, heritage tours and nature escapes across Karnataka.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li onclick="window.location='treks.html'">All Treks</li>
+        <li onclick="window.location='index.html#tours'">All Tours</li>
+        <li onclick="window.location='index.html#corporate'">Corporate Trips</li>
+        <li onclick="window.location='blog.html'">Trail Diaries</li>
+        <li onclick="window.location='about-us.html'">About Us</li>
+        <li onclick="window.location='cancellation-policy.html'">Cancellation Policy</li>
+        <li onclick="window.location='index.html#contact'">Contact Us</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📞 086184 52658</li>
+        <li>📸 @travelinkarnataka</li>
+        <li>📍 Herohalli, Bengaluru 560091</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TravelinKarnataka™. All rights reserved.</span>
+    <span>Bengaluru · Karnataka · India 🇮🇳</span>
+  </div>
+</footer>
+
+<!-- WA WIDGET -->
+<div id="pdfSheet"></div>
+
+<div class="wa-widget">
+  <div class="wa-popup-w" id="waPopup">
+    <div class="wapw-head">
+      <div class="wapw-av">TK</div>
+      <div>
+        <div class="wapw-name">TravelinKarnataka™</div>
+        <div class="wapw-st"><span class="wapw-dot"></span> Typically replies in minutes</div>
+      </div>
+    </div>
+    <div class="wapw-body">
+      <div class="wapw-bubble">Namaskara! 👋 Have questions about this offsite? Chat with us on WhatsApp.</div>
+      <button class="wapw-btn" id="waPopupBtn">💬 Start Chat</button>
+    </div>
+  </div>
+  <button class="wa-fab" onclick="toggleWa()">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+</div>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var TRIP_TYPE = 'corporate';
+
+// ── BOOKING / PAYMENT ────────────────────────────────────────
+var EDGE_FN_BASE = 'https://lcohzfqxpugqncwdexmp.supabase.co/functions/v1/';
+var CREATE_ORDER_FN = EDGE_FN_BASE + 'rapid-api';
+var VERIFY_PAYMENT_FN = EDGE_FN_BASE + 'smart-responder';
+
+function openBookingModal() {
+  if (!currentTrip) return;
+  document.getElementById('bkTripName').textContent = 'Book: ' + currentTrip.name;
+  var payRadios = document.getElementsByName('bkPayType');
+  for (var pr=0; pr<payRadios.length; pr++) { payRadios[pr].checked = (payRadios[pr].value === 'advance'); }
+  updateBookingAmount();
+  document.getElementById('bkError').classList.remove('show');
+  document.getElementById('bookingFormView').style.display = 'block';
+  document.getElementById('bookingSuccessView').style.display = 'none';
+  populateBatchOptions();
+  document.getElementById('bookingOverlay').classList.add('open');
+}
+
+function updateBookingAmount() {
+  var radios = document.getElementsByName('bkPayType');
+  var selected = 'advance';
+  for (var i=0;i<radios.length;i++) {
+    var lbl = radios[i].closest('.pay-toggle-opt');
+    if (radios[i].checked) { selected = radios[i].value; if (lbl) lbl.classList.add('selected'); }
+    else { if (lbl) lbl.classList.remove('selected'); }
+  }
+  var perPerson = selected === 'full' ? Number(currentTrip.price || 0) : Number(currentTrip.advance_amount || 1500);
+  var people = Math.max(1, parseInt(document.getElementById('bkPeople').value, 10) || 1);
+  var total = perPerson * people;
+  document.getElementById('bkAmount').textContent = '₹' + total.toLocaleString('en-IN');
+  var labelBase = selected === 'full' ? 'Full amount' : 'Advance amount';
+  document.getElementById('bkAmountLabel').textContent = people > 1
+    ? labelBase + ' (' + people + ' × ₹' + perPerson.toLocaleString('en-IN') + ')'
+    : labelBase;
+  document.getElementById('bkPayBtn').textContent = selected === 'full' ? 'Pay Full Amount & Book' : 'Pay Advance & Book';
+}
+
+function closeBookingModal() {
+  document.getElementById('bookingOverlay').classList.remove('open');
+}
+function populateBatchOptions() {
+  var sel = document.getElementById('bkBatch');
+  if (!sel || sel.tagName !== 'SELECT') return; // date-input variant, nothing to populate
+  sel.innerHTML = '';
+  var batches = (typeof currentUpcoming !== 'undefined' && Array.isArray(currentUpcoming)) ? currentUpcoming : [];
+  if (!batches.length) {
+    sel.innerHTML = '<option value="">We will confirm a date with you after payment</option>';
+    return;
+  }
+  batches.forEach(function(b) {
+    var opt = document.createElement('option');
+    opt.value = b.id + '|' + b.date_label;
+    opt.textContent = b.date_label + (b.slots_label ? ' — ' + b.slots_label : '');
+    sel.appendChild(opt);
+  });
+}
+function bookingError(msg) {
+  var el = document.getElementById('bkError');
+  el.textContent = msg;
+  el.classList.add('show');
+}
+async function submitBooking() {
+  var name = document.getElementById('bkName').value.trim();
+  var phone = document.getElementById('bkPhone').value.trim();
+  var email = document.getElementById('bkEmail').value.trim();
+  var people = parseInt(document.getElementById('bkPeople').value, 10) || 1;
+  var batchEl = document.getElementById('bkBatch');
+  var batchId = null, batchLabel = null;
+
+  document.getElementById('bkError').classList.remove('show');
+
+  if (!name) { bookingError('Please enter your name.'); return; }
+  if (!/^[0-9]{10}$/.test(phone.replace(/\D/g,''))) { bookingError('Please enter a valid 10-digit phone number.'); return; }
+  if (people < 1) { bookingError('Number of people must be at least 1.'); return; }
+
+  if (batchEl) {
+    if (batchEl.tagName === 'SELECT') {
+      var val = batchEl.value;
+      if (val && val.indexOf('|') > -1) {
+        var parts = val.split('|');
+        batchId = parts[0];
+        batchLabel = parts[1];
+      }
+    } else {
+      if (!batchEl.value) { bookingError('Please select a preferred date.'); return; }
+      batchLabel = batchEl.value;
+    }
+  }
+
+  var paymentType = 'advance';
+  var payRadiosSel = document.getElementsByName('bkPayType');
+  for (var pr2=0; pr2<payRadiosSel.length; pr2++) { if (payRadiosSel[pr2].checked) paymentType = payRadiosSel[pr2].value; }
+
+  var payBtn = document.getElementById('bkPayBtn');
+  payBtn.disabled = true;
+  payBtn.textContent = 'Creating order...';
+
+  try {
+    var orderRes = await fetch(CREATE_ORDER_FN, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + SB_KEY,
+        'apikey': SB_KEY,
+      },
+      body: JSON.stringify({
+        trip_type: TRIP_TYPE,
+        trip_id: currentTrip.id,
+        payment_type: paymentType,
+        batch_id: batchId,
+        batch_date_label: batchLabel,
+        customer_name: name,
+        customer_phone: phone,
+        customer_email: email || null,
+        num_people: people,
+      }),
+    });
+    var orderData = await orderRes.json();
+    if (!orderRes.ok || orderData.error) {
+      bookingError(orderData.error || 'Could not start payment. Please try again.');
+      payBtn.disabled = false;
+      payBtn.textContent = 'Pay Advance & Book';
+      return;
+    }
+
+    payBtn.textContent = 'Opening payment...';
+
+    var rzp = new Razorpay({
+      key: orderData.key_id,
+      amount: orderData.amount,
+      currency: orderData.currency,
+      name: 'TravelinKarnataka',
+      description: orderData.trip_name,
+      order_id: orderData.order_id,
+      prefill: { name: name, contact: phone, email: email || '' },
+      theme: { color: '#1a3520' },
+      handler: async function(response) {
+        payBtn.textContent = 'Verifying payment...';
+        try {
+          var verifyRes = await fetch(VERIFY_PAYMENT_FN, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Bearer ' + SB_KEY,
+              'apikey': SB_KEY,
+            },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            }),
+          });
+          var verifyData = await verifyRes.json();
+          if (verifyData.verified) {
+            showBookingSuccess(name, response.razorpay_payment_id);
+          } else {
+            bookingError('Payment could not be verified. If money was deducted, please contact us with your payment ID: ' + response.razorpay_payment_id);
+            payBtn.disabled = false;
+            payBtn.textContent = 'Pay Advance & Book';
+          }
+        } catch (e) {
+          bookingError('Payment verification failed. Please contact us with your payment ID: ' + response.razorpay_payment_id);
+          payBtn.disabled = false;
+          payBtn.textContent = 'Pay Advance & Book';
+        }
+      },
+      modal: {
+        ondismiss: function() {
+          payBtn.disabled = false;
+          payBtn.textContent = 'Pay Advance & Book';
+        }
+      }
+    });
+    rzp.on('payment.failed', function(resp) {
+      bookingError('Payment failed: ' + (resp.error && resp.error.description ? resp.error.description : 'please try again.'));
+      payBtn.disabled = false;
+      payBtn.textContent = 'Pay Advance & Book';
+    });
+    rzp.open();
+
+  } catch (e) {
+    bookingError('Something went wrong. Please check your connection and try again.');
+    payBtn.disabled = false;
+    payBtn.textContent = 'Pay Advance & Book';
+  }
+}
+function showBookingSuccess(name, paymentId) {
+  document.getElementById('bookingFormView').style.display = 'none';
+  document.getElementById('bookingSuccessView').style.display = 'block';
+  var msg = 'Namaskara TravelinKarnataka! %0A%0AI just paid the advance for *' + encodeURIComponent(currentTrip.name) + '*.%0AName: ' + encodeURIComponent(name) + '%0APayment ID: ' + paymentId + '%0A%0APlease confirm my booking!';
+  document.getElementById('bkWaConfirmBtn').href = 'https://wa.me/918618452658?text=' + msg;
+}
+
+var SB_URL = 'https://lcohzfqxpugqncwdexmp.supabase.co/rest/v1';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxjb2h6ZnF4cHVncW5jd2RleG1wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2ODE2NzAsImV4cCI6MjEwMTI1NzY3MH0.xI7lAfuxqtXFIvWviW6BgI9fc9pEHfgJIACzErdZQSE';
+
+var galleryImgs = [], lbIdx = 0, currentTrip = null, currentItinerary = [], currentUpcoming = [];
+
+async function sbFetch(table, params) {
+  try {
+    var r = await fetch(SB_URL+'/'+table+'?'+(params||''), {headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+    var d = await r.json();
+    return Array.isArray(d) ? d : [];
+  } catch(e) { return []; }
+}
+
+function esc(s) { return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : ''; }
+
+// Inclusions/Exclusions: show first 4 items, hide the rest behind a "+N more" toggle
+function buildIEList(items, kind, emptyText) {
+  if (!items.length) return '<div class="ie-item" style="color:var(--text3)">'+emptyText+'</div>';
+  var max = 4;
+  var html = items.map(function(i, idx){
+    return '<div class="ie-item'+(idx>=max?' ie-hidden':'')+'"><span class="ie-icon '+kind+'">'+(kind==='yes'?'✓':'✕')+'</span>'+esc(i)+'</div>';
+  }).join('');
+  if (items.length > max) {
+    html += '<div class="ie-more" onclick="toggleIEAll()">+'+(items.length-max)+' more item'+(items.length-max===1?'':'s')+'</div>';
+  }
+  return html;
+}
+
+function toggleIEAll() {
+  var hiddenItems = document.querySelectorAll('.ie-item.ie-hidden');
+  var moreLinks = document.querySelectorAll('.ie-more');
+  var btn = document.getElementById('ieViewAllBtn');
+  var opening = btn && !btn.classList.contains('open');
+  hiddenItems.forEach(function(el){ el.classList.toggle('ie-hidden', !opening); });
+  moreLinks.forEach(function(el){ el.style.display = opening ? 'none' : ''; });
+  if (btn) btn.classList.toggle('open', opening);
+}
+function hideLoading() { var pl=document.getElementById('pageLoading'); if(pl){pl.classList.add('hidden');setTimeout(function(){pl.style.display='none';},500);} }
+function showError(msg) {
+  hideLoading();
+  document.getElementById('errMsg').textContent = msg||'This corporate trip could not be loaded.';
+  document.getElementById('errScreen').style.display='block';
+}
+
+async function init() {
+  var safety = setTimeout(function(){hideLoading();showError('Loading timed out. Please check your connection.');},8000);
+  var id = new URLSearchParams(window.location.search).get('id');
+  if (!id) { clearTimeout(safety); window.location.href='index.html'; return; }
+  try {
+    var [corpRows, itinRows, galleryRows, faqRows, allCorp, upcomingRows] = await Promise.all([
+      sbFetch('corporate_trips','id=eq.'+id+'&active=eq.true'),
+      sbFetch('corporate_itinerary_events','corporate_id=eq.'+id+'&order=sort_order'),
+      sbFetch('corporate_gallery','corporate_id=eq.'+id+'&order=sort_order'),
+      sbFetch('corporate_faq','corporate_id=eq.'+id+'&order=sort_order'),
+      sbFetch('corporate_trips','active=eq.true&order=sort_order'),
+      sbFetch('upcoming_batches','trip_id=eq.'+id+'&trip_type=eq.corporate&active=eq.true&order=sort_order'),
+    ]);
+    clearTimeout(safety);
+    var trip = corpRows[0];
+    if (!trip) { showError('Corporate trip "'+id+'" was not found or is not active.'); return; }
+    currentUpcoming = Array.isArray(upcomingRows) ? upcomingRows : [];
+    renderPage(trip, itinRows||[], galleryRows||[], faqRows||[], allCorp||[], id);
+  } catch(e) { clearTimeout(safety); showError('Could not connect: '+e.message); }
+}
+
+function renderPage(trip, itinerary, gallery, faq, allCorp, corpId) {
+  document.title = trip.name + ' | TravelinKarnataka™';
+  currentTrip = trip;
+  currentItinerary = itinerary;
+  var waMsg = 'Namaskara TravelinKarnataka!%0A%0AI want to enquire about:%0A'+encodeURIComponent(trip.name)+'%0APlease share available dates and details.';
+  var waUrl = 'https://wa.me/918618452658?text='+waMsg;
+  ['stickyWa','sbWaBtn','waPopupBtn','navBookBtn'].forEach(function(id){ var el=document.getElementById(id); if(el) el.onclick=function(){window.open(waUrl,'_blank');}; });
+
+  // Hero
+  var img = trip.image_url||'https://images.unsplash.com/photo-1651569213711-b29d1fc3f995?w=1600&q=90';
+  document.getElementById('heroImg').style.backgroundImage = 'url('+img+')';
+  document.getElementById('heroLocation').textContent = trip.location||'Karnataka';
+  var nm = trip.name||'';
+  var pts = nm.split(' ');
+  var last = pts.pop();
+  document.getElementById('heroName').innerHTML = pts.join(' ')+' <span class="hi">'+esc(last)+'</span>';
+  document.getElementById('heroPills').innerHTML = [trip.duration,trip.location].filter(Boolean).map(function(p){ return '<div class="hero-pill">'+esc(p)+'</div>'; }).join('') + (trip.hot_label ? '<div class="hero-pill">✦ '+esc(trip.hot_label)+'</div>' : '');
+
+  // Sticky + Sidebar
+  document.getElementById('stickyName').textContent = trip.name;
+  document.getElementById('stickyPrice').textContent = '₹'+Number(trip.price||0).toLocaleString();
+  document.getElementById('sbPrice').textContent = '₹'+Number(trip.price||0).toLocaleString();
+  document.getElementById('sbDur').textContent = trip.duration||'—';
+  document.getElementById('sbLoc').textContent = trip.location||'—';
+
+  // About
+  var nameParts = (trip.name||'').split(' ');
+  document.getElementById('aboutTitle').innerHTML = nameParts.slice(0,-1).join(' ')+' <span class="em">'+esc(nameParts[nameParts.length-1]||'')+'</span>';
+  document.getElementById('aboutDesc').textContent = trip.description||'';
+
+  // Highlights
+  var hlData = [
+    {icon:'📍',title:'Location',desc:trip.location||'Karnataka, India'},
+    {icon:'⏱️',title:'Duration',desc:trip.duration||'Multi-day'},
+    {icon:'✅',title:'All Inclusive',desc:'Stay, sightseeing & travel included'},
+  ];
+  if (trip.hot_label) hlData.push({icon:'✦',title:'Good to Know',desc:trip.hot_label});
+  document.getElementById('hlGrid').innerHTML = hlData.map(function(h){ return '<div class="hl"><div class="hl-icon">'+h.icon+'</div><div class="hl-title">'+esc(h.title)+'</div><div class="hl-desc">'+esc(h.desc)+'</div></div>'; }).join('');
+
+  // Itinerary
+  renderItinerary(itinerary);
+
+  // Inclusions/Exclusions
+  document.getElementById('inclList').innerHTML = buildIEList(trip.inclusions||[], 'yes', 'Contact us for details');
+  document.getElementById('exclList').innerHTML = buildIEList(trip.exclusions||[], 'no', '—');
+
+  // Gallery — from tour_gallery table (add via admin → Tour Cards → Edit → Gallery tab)
+  if (gallery.length) {
+    galleryImgs = gallery.map(function(g){ return {url:g.image_url,cap:g.caption||''}; });
+    document.getElementById('tripGallery').innerHTML = galleryImgs.map(function(g,i){
+      return '<div class="tg-tile'+(i===0?' tall':'')+'" onclick="openLB('+i+')">' +
+        '<img src="'+esc(g.url)+'" alt="'+esc(g.cap)+'" loading="lazy">' +
+        '<div class="tg-cap">'+esc(g.cap)+'</div>' +
+      '</div>';
+    }).join('');
+  } else {
+    var gb = document.getElementById('galleryBlock');
+    if (gb) gb.innerHTML =
+      '<div class="sl">Photos</div>' +
+      '<div class="big-title">Trip <span class="em">Gallery</span></div>' +
+      '<div style="background:var(--white);border:2px dashed var(--border2);border-radius:var(--r);padding:3rem 2rem;text-align:center;margin-top:1.25rem">' +
+        '<div style="font-size:36px;margin-bottom:1rem">📸</div>' +
+        '<div style="font-size:15px;color:var(--text2);font-weight:600;margin-bottom:0.5rem">No photos added yet</div>' +
+        '<div style="font-size:13px;color:var(--text3);font-weight:300;line-height:1.7">Go to <strong>Admin Panel → Corporate Trip Cards → Edit this trip → 🖼️ Gallery tab</strong><br>to add photos.</div>' +
+      '</div>';
+  }
+
+  // FAQ
+  if (faq.length) {
+    document.getElementById('faqList').innerHTML = faq.map(function(f){ return '<div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">'+esc(f.question)+' <span class="faq-icon">+</span></div><div class="faq-a">'+esc(f.answer)+'</div></div>'; }).join('');
+  } else { document.getElementById('faqBlock').style.display='none'; }
+
+  // Similar
+  var similar = allCorp.filter(function(t){ return t.id!==corpId; }).slice(0,3);
+  renderSimilar(similar);
+
+  document.getElementById('pageWrap').style.display='block';
+  setTimeout(function(){ hideLoading(); initObserver(); }, 1200);
+}
+
+function renderItinerary(days) {
+  if (!days.length) { document.getElementById('itinBlock').style.display='none'; return; }
+  var html = days.map(function(d, i) {
+    var activities = (d.description||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    var keyActs = (d.key_activities||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    return '<div class="itin-day-block'+(i===0?' open':'')+'" id="itinDay'+i+'">'+
+      '<div class="itin-day-header" onclick="toggleItinDay('+i+')">'+
+        '<div class="itin-day-num">'+(i+1)+'</div>'+
+        '<div class="itin-day-title">'+esc(d.event_date||('Day '+(i+1)))+'</div>'+
+        '<div class="itin-day-chevron">▾</div>'+
+      '</div>'+
+      '<div class="itin-day-body"><div class="itin-day-inner">'+
+        (activities.length ? '<ul class="itin-activities">'+activities.map(function(a){return '<li>'+esc(a)+'</li>';}).join('')+'</ul>' : '')+
+        (d.accommodation || d.meals ? '<div class="itin-info-row">'+
+          (d.accommodation ? '<div class="itin-info-box"><div class="itin-info-label">🏠 Accommodation</div><div class="itin-info-val">'+esc(d.accommodation)+'</div></div>' : '')+
+          (d.meals ? '<div class="itin-info-box"><div class="itin-info-label">🍽️ Meals</div><div class="itin-info-val">'+esc(d.meals)+'</div></div>' : '')+
+        '</div>' : '')+
+        (keyActs.length ? '<div class="itin-key-label">📋 Key Activities</div><ul class="itin-key-list">'+keyActs.map(function(k,ki){return '<li><span class="itin-key-num">'+(ki+1)+'</span>'+esc(k)+'</li>';}).join('')+'</ul>' : '')+
+      '</div></div>'+
+    '</div>';
+  }).join('');
+  document.getElementById('itinWrap').innerHTML = html;
+}
+
+function toggleItinDay(i) {
+  var el = document.getElementById('itinDay'+i);
+  if (el) el.classList.toggle('open');
+}
+
+function renderSimilar(trips) {
+  var grid=document.getElementById('similarGrid'); if(!grid||!trips.length) return;
+  grid.innerHTML = trips.map(function(t){
+    return '<div class="sim-card" onclick="window.location=\'corporate-trips.html?id='+t.id+'\'">'+
+      '<div class="sim-img">'+
+        '<img src="'+esc(t.image_url||'https://images.unsplash.com/photo-1651569213711-b29d1fc3f995?w=600&q=80')+'" alt="'+esc(t.name)+'" loading="lazy">'+
+        (t.hot_label ? '<div class="sim-badge">'+esc(t.hot_label)+'</div>' : '')+
+      '</div>'+
+      '<div class="sim-body">'+
+        '<div class="sim-name">'+esc(t.name)+'</div>'+
+        '<div class="sim-meta">'+[t.duration,t.location].filter(Boolean).join(' · ')+'</div>'+
+        '<div class="sim-footer">'+
+          '<div class="sim-price">₹'+Number(t.price||0).toLocaleString()+'</div>'+
+          '<div class="sim-link">View Details →</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+// WA
+function downloadPDF() {
+  var trip=currentTrip, days=currentItinerary;
+  if (!trip) return;
+  var daysHtml = days.map(function(d, i) {
+    var activities = (d.description||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    var keyActs = (d.key_activities||'').split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    return '<div class="ps-dh"><div class="ps-dn">'+(i+1)+'</div><div class="ps-dt">'+esc(d.event_date||('Day '+(i+1)))+'</div></div>'+
+      (activities.length ? activities.map(function(a){ return '<div class="ps-ev"><div class="ps-ed">• '+esc(a)+'</div></div>'; }).join('') : '')+
+      (d.accommodation || d.meals ? '<div class="ps-infoline">'+
+        (d.accommodation ? '<strong>Stay:</strong> '+esc(d.accommodation)+' &nbsp; ' : '')+
+        (d.meals ? '<strong>Meals:</strong> '+esc(d.meals) : '')+
+      '</div>' : '')+
+      (keyActs.length ? '<div class="ps-infoline"><strong>Highlights:</strong> '+keyActs.map(esc).join(', ')+'</div>' : '');
+  }).join('');
+  if (!daysHtml) daysHtml='<p style="color:#6b8f6b;font-style:italic">Contact us on WhatsApp for full itinerary.</p>';
+  var inclHtml=(trip.inclusions||[]).map(function(i){ return '<div class="ps-ii"><span class="ps-iy">✓</span>'+esc(i)+'</div>'; }).join('');
+  var exclHtml=(trip.exclusions||[]).map(function(i){ return '<div class="ps-ii"><span class="ps-in">✕</span>'+esc(i)+'</div>'; }).join('');
+  document.getElementById('pdfSheet').innerHTML=
+    '<div class="psh"><div><div class="psb">TravelinKarnataka™</div><div class="pss">Showcasing Tourism of Karnataka · Bengaluru</div></div><div class="psr">086184 52658<br>@travelinkarnataka</div></div>'+
+    '<div class="psn">'+esc(trip.name)+'</div>'+
+    '<div class="psm">Corporate Trip'+(trip.duration?' · '+esc(trip.duration):'')+(trip.location?' · '+esc(trip.location):'')+'</div>'+
+    '<div class="ps-sec">Day-by-Day Itinerary</div>'+daysHtml+
+    (inclHtml?'<div class="ps-sec">What\'s Included</div><div class="ps-ig">'+inclHtml+'</div>':'')+
+    (exclHtml?'<div class="ps-sec">Not Included</div><div class="ps-ig">'+exclHtml+'</div>':'')+
+    '<div class="ps-note">📌 Book 7 days in advance for guaranteed slots. WhatsApp 086184 52658 — we reply within 2 hours.</div>'+
+    '<div class="ps-foot"><div><div class="ps-fp">₹'+Number(trip.price).toLocaleString()+'<span style="font-size:14px;color:#6b8f6b;font-family:Nunito,sans-serif;font-weight:300"> per person · all inclusive</span></div></div><div class="ps-fc">📞 086184 52658<br>📸 @travelinkarnataka<br>📍 Herohalli, Bengaluru 560091</div></div>';
+  var orig=document.title;
+  document.title=trip.name+' — TravelinKarnataka™';
+  setTimeout(function(){ window.print(); setTimeout(function(){ document.title=orig; },1000); },100);
+}
+
+function toggleWa() { document.getElementById('waPopup').classList.toggle('open'); }
+document.addEventListener('click',function(e){ if(!e.target.closest('.wa-widget'))document.getElementById('waPopup').classList.remove('open'); });
+
+// LIGHTBOX
+function openLB(i) { lbIdx=i; document.getElementById('lbImg').src=galleryImgs[i].url; document.getElementById('lightbox').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeLB() { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow=''; }
+function lbNav(d) { lbIdx=(lbIdx+d+galleryImgs.length)%galleryImgs.length; document.getElementById('lbImg').src=galleryImgs[lbIdx].url; }
+document.addEventListener('keydown',function(e){ if(e.key==='Escape')closeLB(); if(e.key==='ArrowLeft')lbNav(-1); if(e.key==='ArrowRight')lbNav(1); });
+
+// FAQ
+function toggleFaq(el) { var it=el.parentElement; var op=it.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');}); if(!op)it.classList.add('open'); }
+
+// NAV
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu()  { document.getElementById('mobileMenu').classList.remove('open'); }
+// ANIMATIONS
+function initObserver() {
+  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.08});
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(function(el){obs.observe(el);});
+}
+
+async function loadSiteLogo() {
+  var rows = await sbFetch('settings', 'key=eq.general_logo_url');
+  if (Array.isArray(rows) && rows[0] && rows[0].value) {
+    var logoEl = document.getElementById('navLogoIcon');
+    if (logoEl) logoEl.innerHTML = '<img src="'+esc(rows[0].value)+'" alt="TravelinKarnataka">';
+  }
+}
+loadSiteLogo();
+
+if (document.readyState==='loading') { document.addEventListener('DOMContentLoaded',init); } else { init(); }
+
+// Collapse the navbar up over the ticker once it's scrolled out of view,
+// so there's no empty gap left behind.
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('navbar');
+  if (!nav) return;
+  if (window.scrollY > 34) nav.classList.add('no-ticker');
+  else nav.classList.remove('no-ticker');
+});
+</script>
+</body>
+</html>

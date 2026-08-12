@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cancellation Policy | TravelinKarnataka™</title>
+<meta name="description" content="Cancellation, refund, and trek suspension policy for TravelinKarnataka bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:#fff;color:#1a2e1a;overflow-x:hidden;line-height:1.65;font-weight:300}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+::selection{background:#2d6a4f;color:#fff}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:#2d6a4f;border-radius:2px}
+:root{
+  --teal:#1b4332;--teal2:#2d6a4f;--teal3:#40916c;--teal4:#74c69d;--teal5:#d8f3dc;
+  --saffron:#e76f00;--saffron2:#f4a261;--saffron3:#ffd166;
+  --red:#c1121f;--red2:#e63946;
+  --cream:#f8f6f0;--cream2:#eee8dc;--cream3:#ddd5c4;--white:#fff;
+  --text:#1a2e1a;--text2:#3a5a3a;--text3:#6b8f6b;
+  --border:rgba(26,46,26,0.1);--border2:rgba(26,46,26,0.18);
+  --shadow:0 4px 24px rgba(26,46,26,0.1);
+  --shadow-md:0 8px 40px rgba(26,46,26,0.14);
+  --r:12px;
+  --head:'Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
+}
+
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);background:rgba(248,246,240,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo-icon{width:46px;height:46px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:20px;color:var(--saffron2);flex-shrink:0;overflow:hidden}
+.nav-logo-icon img{width:100%;height:100%;object-fit:cover}
+.nav-logo-name{font-family:var(--head);font-size:20px;color:var(--teal)}
+.nav-logo-tag{font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,2vw,2rem)}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text2);transition:color 0.2s}
+.nav-links a:hover{color:var(--teal2)}
+.btn-nav{background:var(--teal);color:white;padding:10px 22px;border-radius:30px;font-size:12px;font-weight:600;transition:all 0.3s;cursor:pointer}
+.btn-nav:hover{background:var(--teal2)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--teal);border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:102px;left:0;right:0;z-index:999;background:rgba(248,246,240,0.99);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 2rem 2.5rem;flex-direction:column}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:0.875rem 0;border-bottom:1px solid var(--border);font-size:15px;font-weight:500;color:var(--text)}
+
+.page-wrap{padding-top:102px}
+.container{max-width:1000px;margin:0 auto;padding:0 clamp(1.5rem,5vw,4rem)}
+
+/* HERO */
+.cp-hero{background:var(--teal);padding:clamp(2.5rem,5vw,3.5rem) clamp(1.5rem,5vw,4rem) clamp(2rem,4vw,3rem)}
+.cp-hero-inner{max-width:1000px;margin:0 auto}
+.cp-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
+.cp-ey-line{width:28px;height:2px;background:var(--saffron)}
+.cp-ey-text{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--saffron2)}
+.cp-hero h1{font-family:var(--head);font-size:clamp(32px,5vw,48px);font-weight:800;color:white;line-height:1.1;margin-bottom:0.75rem}
+.cp-hero p{font-size:14.5px;color:rgba(255,255,255,0.55);max-width:600px;font-weight:300;line-height:1.8}
+
+/* CONTENT */
+.cp-section{padding:clamp(2.5rem,4vw,3rem) 0}
+.cp-section-title{font-family:var(--head);font-size:clamp(20px,2.5vw,26px);font-weight:800;color:var(--teal);margin-bottom:1.5rem}
+
+/* TABLE */
+.cp-table-wrap{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;overflow-x:auto}
+.cp-table{width:100%;border-collapse:collapse;min-width:640px}
+.cp-table th{background:var(--cream2);text-align:left;padding:1rem 1.25rem;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2)}
+.cp-table th.policy-col{width:150px}
+.cp-refund-pill{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.cp-refund-pill.good{background:var(--saffron3);color:#7a5a00}
+.cp-refund-pill.zero{background:#fbdcdc;color:var(--red)}
+.cp-table td{padding:1.125rem 1.25rem;font-size:13.5px;color:var(--text2);border-top:1px solid var(--border);vertical-align:top;font-weight:300}
+.cp-table td.row-label{font-weight:700;color:var(--text);font-size:13.5px}
+.cp-check{color:var(--teal3);font-size:17px}
+.cp-cross{color:var(--red);font-size:17px}
+
+/* NOTICE BOXES */
+.cp-notice{display:flex;align-items:flex-start;gap:14px;padding:1.125rem 1.375rem;border-radius:10px;margin-bottom:1rem;border-left:4px solid}
+.cp-notice-icon{font-size:18px;flex-shrink:0;line-height:1.4}
+.cp-notice-text{font-size:13.5px;line-height:1.75;color:var(--text2);font-weight:300}
+.cp-notice-text strong{color:var(--text);font-weight:700}
+.cp-notice.warn{background:#fff8e6;border-color:var(--saffron3)}
+.cp-notice.good{background:var(--teal5);border-color:var(--teal3)}
+.cp-notice.danger{background:#fdecec;border-color:var(--red)}
+
+/* POLICY TEXT */
+.cp-policy-text{font-size:14px;color:var(--text2);line-height:1.85;font-weight:300;margin-bottom:1.25rem}
+.cp-subhead{font-size:15px;font-weight:700;color:var(--teal);margin:1.75rem 0 0.75rem}
+.cp-policy-list{margin:0.75rem 0 1.25rem 1.25rem}
+.cp-policy-list li{font-size:14px;color:var(--text2);line-height:1.85;font-weight:300;margin-bottom:0.5rem}
+.cp-agree{background:var(--cream2);border-radius:10px;padding:1.25rem 1.5rem;font-size:13.5px;color:var(--text2);font-weight:300;line-height:1.8;margin-top:1.5rem}
+
+/* FOOTER */
+footer{background:var(--teal);border-top:1px solid rgba(255,255,255,0.08);padding:clamp(3rem,5vw,4rem) clamp(1.5rem,5vw,4rem) 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;margin-bottom:2.5rem}
+.footer-brand{font-family:var(--head);font-size:24px;color:white;margin-bottom:4px}
+.footer-tag{font-size:10px;color:var(--saffron2);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem}
+.footer-desc{font-size:12px;color:rgba(255,255,255,0.3);line-height:1.8;max-width:260px;font-weight:300}
+.footer-col h4{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:1rem}
+.footer-col li{font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:8px;cursor:pointer;transition:color 0.2s;font-weight:300}
+.footer-col li:hover{color:var(--saffron2)}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:11px;color:rgba(255,255,255,0.15);font-weight:300}
+@media(max-width:640px){.footer-inner{flex-direction:column;gap:2rem}.footer-bottom{flex-direction:column;align-items:flex-start;gap:0.5rem}}
+
+/* WA WIDGET */
+.wa-widget{position:fixed;bottom:28px;right:28px;z-index:2000}
+.wa-fab{width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.45);cursor:pointer;border:none;animation:wap 2.5s infinite;font-size:24px}
+@keyframes wap{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.45)}50%{box-shadow:0 6px 32px rgba(37,211,102,0.7),0 0 0 8px rgba(37,211,102,0.1)}}
+
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.cp-table th,.cp-table td{padding:0.875rem 1rem}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon" id="navLogoIcon">ಕ</div>
+    <div><div class="nav-logo-name">TravelinKarnataka</div><div class="nav-logo-tag">Showcasing Tourism of Karnataka</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="treks.html">Treks</a>
+    <a href="index.html#tours">Tours</a>
+    <a href="index.html#corporate">Corporate</a>
+    <a href="blog.html">Trail Diaries</a>
+    <a href="about-us.html">About Us</a>
+    <a href="index.html#contact">Contact</a>
+    <button class="btn-nav" onclick="window.open('https://wa.me/918618452658?text=Hi TravelinKarnataka! I have a question about your cancellation policy.','_blank')">Book Now</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="treks.html" onclick="closeMenu()">Treks</a>
+  <a href="index.html#tours" onclick="closeMenu()">Tours</a>
+  <a href="index.html#corporate" onclick="closeMenu()">Corporate</a>
+  <a href="blog.html">Trail Diaries</a>
+    <a href="about-us.html">About Us</a>
+  <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<div class="page-wrap">
+
+  <!-- HERO -->
+  <div class="cp-hero">
+    <div class="cp-hero-inner">
+      <div class="cp-eyebrow"><div class="cp-ey-line"></div><span class="cp-ey-text">Booking Terms</span></div>
+      <h1>Cancellation Policy</h1>
+      <p>Please review our cancellation, refund, and trek suspension terms before booking. These apply to all Treks, Tours, and Corporate Trips booked with TravelinKarnataka.</p>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Refund Table -->
+    <div class="cp-section">
+      <div class="cp-section-title">Refund Schedule</div>
+      <div class="cp-table-wrap">
+        <table class="cp-table">
+          <thead>
+            <tr>
+              <th class="policy-col">Policy</th>
+              <th><span id="t1_label">Upto 30 Days</span><br><span class="cp-refund-pill good" id="t1_pct">95% refund</span></th>
+              <th><span id="t2_label">29–15 Days</span><br><span class="cp-refund-pill good" id="t2_pct">70% refund</span></th>
+              <th><span id="t3_label">14–7 Days</span><br><span class="cp-refund-pill good" id="t3_pct">40% refund</span></th>
+              <th><span id="t4_label">6–0 Days</span><br><span class="cp-refund-pill zero" id="t4_pct">0% refund</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="row-label">Batch Shifting</td>
+              <td id="t1_bs"><span class="cp-check">✓</span></td>
+              <td id="t2_bs"><span class="cp-check">✓</span></td>
+              <td id="t3_bs"><span class="cp-check">✓</span></td>
+              <td id="t4_bs"><span class="cp-cross">✕</span></td>
+            </tr>
+            <tr>
+              <td class="row-label">Cancellation Charge</td>
+              <td id="t1_charge">5% of the Trip Amount</td>
+              <td id="t2_charge">30% of the Trip Amount</td>
+              <td id="t3_charge">60% of the Trip Amount</td>
+              <td id="t4_charge">100% of the Trip Amount</td>
+            </tr>
+            <tr>
+              <td class="row-label">Booking Amount</td>
+              <td id="t1_booking">Refunded with 5% deduction of the amount paid</td>
+              <td id="t2_booking">Refund (30% of total trip amount is deducted)</td>
+              <td id="t3_booking">Refund (60% of total trip amount is deducted)</td>
+              <td id="t4_booking">No Refund</td>
+            </tr>
+            <tr>
+              <td class="row-label">Remaining Amount</td>
+              <td id="t1_remaining">Cancellation charge (5% of amount paid) — advance paid</td>
+              <td id="t2_remaining">Cancellation charge (30% of total trip amount) — advance paid</td>
+              <td id="t3_remaining">Cancellation charge (60% of total trip amount) — advance paid</td>
+              <td id="t4_remaining">Cancellation charge (100% of total trip amount) — advance paid</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Notices -->
+    <div class="cp-section" style="padding-top:0">
+      <div class="cp-notice warn">
+        <div class="cp-notice-icon">⚠️</div>
+        <div class="cp-notice-text"><strong>GST:</strong> <span id="cp_gst_note">Any GST charged on any transaction will not be refunded.</span></div>
+      </div>
+      <div class="cp-notice good">
+        <div class="cp-notice-icon">✅</div>
+        <div class="cp-notice-text"><strong>Pending refund:</strong> <span id="cp_pending_note">Any refund pending on your booking will be credited to the same mode of payment through which you paid, within 5–7 working days after the refund is initiated.</span></div>
+      </div>
+      <div class="cp-notice danger">
+        <div class="cp-notice-icon">⚠️</div>
+        <div class="cp-notice-text"><strong>Bypass policy:</strong> <span id="cp_bypass_note">Any and all cancellation policies are superseded by the Emergency Case Cancellation Policy in case of situations such as war, pandemics, force majeure, or similar extraordinary events affecting the trip region.</span></div>
+      </div>
+    </div>
+
+    <!-- Full Policy Text -->
+    <div class="cp-section">
+      <div class="cp-section-title">Trek & Trip Suspension Policy — TravelinKarnataka</div>
+      <div id="cp_intro_wrap">
+        <p class="cp-policy-text">At TravelinKarnataka, your safety is our highest priority. We rarely cancel or suspend a trek or trip. However, in exceptional circumstances where conducting it safely is not possible, we may be forced to cancel or modify the itinerary.</p>
+        <p class="cp-policy-text">If a trek or trip is cancelled by TravelinKarnataka due to force majeure, natural calamities (such as continuous heavy rain, floods, landslides, thunderstorms, earthquakes, forest fires, or any other natural disaster), forest department restrictions, government orders, wildlife movement, political unrest, road closures, pandemics, or any other unforeseen situation that compromises the safety of the group, participants will receive a TravelinKarnataka Credit Voucher equivalent to the amount paid (excluding payment gateway charges, taxes, permits, and any non-refundable third-party charges, if applicable).</p>
+        <p class="cp-policy-text">The voucher can be used to book any TravelinKarnataka trek, tour, or trip within 12 months from the date of issue.</p>
+      </div>
+
+      <div class="cp-subhead">Important Note 1</div>
+      <p class="cp-policy-text" id="cp_note1">If the entire group is required to abandon the trek or trip after it has commenced due to unforeseen circumstances such as extreme weather, trail damage, withdrawal of forest permissions, government restrictions, or any other safety-related reason, no refund or voucher will be issued, as the trip has already been operationally conducted.</p>
+
+      <div class="cp-subhead">Important Note 2</div>
+      <p class="cp-policy-text" id="cp_note2_intro">No refund, voucher, or transfer will be provided if a participant is unable to complete the trek or trip due to personal reasons, including but not limited to:</p>
+      <ul class="cp-policy-list" id="cp_note2_items">
+        <li>Insufficient fitness or inability to maintain the group's pace.</li>
+        <li>Illness, injury, altitude sickness, dehydration, or any medical condition.</li>
+        <li>Violation of trip rules, including consumption of alcohol, smoking, use of prohibited substances, or misconduct.</li>
+        <li>Voluntarily choosing to discontinue the trek or trip.</li>
+        <li>Any other personal reason requiring early exit.</li>
+      </ul>
+      <p class="cp-policy-text">In such cases, any additional transportation or evacuation expenses, if required, shall be borne by the participant.</p>
+
+      <div class="cp-agree" id="cp_closing">By booking a trek, tour, or corporate trip with TravelinKarnataka, you acknowledge and agree to this Cancellation Policy.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TravelinKarnataka™</div>
+      <div class="footer-tag">Showcasing Tourism of Karnataka</div>
+      <p class="footer-desc">Your trusted sightseeing tour operator from Bangalore — weekend trips, treks, heritage tours and nature escapes across Karnataka.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li onclick="window.location='treks.html'">All Treks</li>
+        <li onclick="window.location='index.html#tours'">All Tours</li>
+        <li onclick="window.location='index.html#corporate'">Corporate Trips</li>
+        <li onclick="window.location='blog.html'">Trail Diaries</li>
+        <li onclick="window.location='about-us.html'">About Us</li>
+        <li onclick="window.location='cancellation-policy.html'">Cancellation Policy</li>
+        <li onclick="window.location='index.html#contact'">Contact Us</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📞 086184 52658</li>
+        <li>📸 @travelinkarnataka</li>
+        <li>📍 Herohalli, Bengaluru 560091</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TravelinKarnataka™. All rights reserved.</span>
+    <span>Bengaluru · Karnataka · India 🇮🇳</span>
+  </div>
+</footer>
+
+<!-- WA WIDGET -->
+<div class="wa-widget">
+  <button class="wa-fab" onclick="window.open('https://wa.me/918618452658?text=Hi TravelinKarnataka! I have a question about your cancellation policy.','_blank')">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+</div>
+
+<script>
+var SB_URL = 'https://lcohzfqxpugqncwdexmp.supabase.co/rest/v1';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxjb2h6ZnF4cHVncW5jd2RleG1wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2ODE2NzAsImV4cCI6MjEwMTI1NzY3MH0.xI7lAfuxqtXFIvWviW6BgI9fc9pEHfgJIACzErdZQSE';
+
+async function sbFetch(table, params) {
+  try {
+    var r = await fetch(SB_URL+'/'+table+'?'+(params||''), {headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+    var d = await r.json();
+    return Array.isArray(d) ? d : [];
+  } catch(e) { return []; }
+}
+
+function esc(s) { return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : ''; }
+function setText(id, val) { var el = document.getElementById(id); if (el && val) el.textContent = val; }
+
+async function loadCancellationPolicy() {
+  var rows = await sbFetch('settings', '');
+  if (!Array.isArray(rows) || !rows.length) return; // keep the static defaults already in the HTML
+  var s = {};
+  rows.forEach(function(r){ s[r.key] = r.value; });
+
+  if (s.general_logo_url) {
+    var logoEl = document.getElementById('navLogoIcon');
+    if (logoEl) logoEl.innerHTML = '<img src="'+esc(s.general_logo_url)+'" alt="TravelinKarnataka">';
+  }
+
+  if (!Object.keys(s).some(function(k){ return k.indexOf('cp_') === 0; })) return; // nothing set yet, keep defaults
+
+  // Tiers
+  [1,2,3,4].forEach(function(n){
+    setText('t'+n+'_label', s['cp_tier'+n+'_label']);
+    var pct = s['cp_tier'+n+'_pct'];
+    if (pct) {
+      var pctEl = document.getElementById('t'+n+'_pct');
+      if (pctEl) {
+        pctEl.textContent = pct + '% refund';
+        pctEl.className = 'cp-refund-pill ' + (Number(pct) > 0 ? 'good' : 'zero');
+      }
+    }
+    var bs = s['cp_tier'+n+'_batchshift'];
+    if (bs) {
+      var bsEl = document.getElementById('t'+n+'_bs');
+      if (bsEl) bsEl.innerHTML = /^y/i.test(bs) ? '<span class="cp-check">✓</span>' : '<span class="cp-cross">✕</span>';
+    }
+    setText('t'+n+'_charge', s['cp_tier'+n+'_charge']);
+    setText('t'+n+'_booking', s['cp_tier'+n+'_booking']);
+    setText('t'+n+'_remaining', s['cp_tier'+n+'_remaining']);
+  });
+
+  // Notices
+  setText('cp_gst_note', s.cp_gst_note);
+  setText('cp_pending_note', s.cp_pending_note);
+  setText('cp_bypass_note', s.cp_bypass_note);
+
+  // Intro paragraphs
+  if (s.cp_intro) {
+    var paras = s.cp_intro.split('\n').map(function(p){return p.trim();}).filter(Boolean);
+    var wrap = document.getElementById('cp_intro_wrap');
+    if (wrap) wrap.innerHTML = paras.map(function(p){ return '<p class="cp-policy-text">'+esc(p)+'</p>'; }).join('');
+  }
+
+  setText('cp_note1', s.cp_note1);
+  setText('cp_note2_intro', s.cp_note2_intro);
+
+  if (s.cp_note2_items) {
+    var items = s.cp_note2_items.split('\n').map(function(p){return p.trim();}).filter(Boolean);
+    var list = document.getElementById('cp_note2_items');
+    if (list) list.innerHTML = items.map(function(i){ return '<li>'+esc(i)+'</li>'; }).join('');
+  }
+
+  setText('cp_closing', s.cp_closing);
+}
+
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu()  { document.getElementById('mobileMenu').classList.remove('open'); }
+
+loadCancellationPolicy();
+</script>
+</body>
+</html>

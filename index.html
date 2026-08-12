@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TravelinKarnataka™ — Showcasing Tourism of Karnataka</title>
+<meta name="description" content="TravelinKarnataka™ — Weekend Trips, Treks, Heritage & Nature Tours from Bangalore. Call 086184 52658.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Nunito:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:#fff;color:#1a2e1a;overflow-x:hidden;line-height:1.65;font-weight:300}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+img{display:block;max-width:100%}
+::selection{background:#2d6a4f;color:#fff}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#2d6a4f;border-radius:2px}
+
+:root{
+  /* Karnataka palette — teal green + saffron gold + Karnataka red */
+  --teal:#1b4332;
+  --teal2:#2d6a4f;
+  --teal3:#40916c;
+  --teal4:#74c69d;
+  --teal5:#d8f3dc;
+  --saffron:#e76f00;
+  --saffron2:#f4a261;
+  --saffron3:#ffd166;
+  --red:#c1121f;
+  --red2:#e63946;
+  --cream:#f8f6f0;
+  --cream2:#eee8dc;
+  --cream3:#ddd5c4;
+  --white:#fff;
+  --text:#1a2e1a;
+  --text2:#3a5a3a;
+  --text3:#6b8f6b;
+  --border:rgba(26,46,26,0.1);
+  --border2:rgba(26,46,26,0.18);
+  --shadow:0 4px 24px rgba(26,46,26,0.1);
+  --shadow-md:0 8px 40px rgba(26,46,26,0.14);
+  --shadow-lg:0 24px 64px rgba(26,46,26,0.18);
+  --r:12px;
+  --head:'Nunito',system-ui,sans-serif;
+  --serif:'Nunito',system-ui,sans-serif;
+  --body:'Nunito',system-ui,sans-serif;
+}
+
+/* ── NAVBAR ── */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);background:rgba(248,246,240,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo-icon{width:46px;height:46px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;box-shadow:0 4px 14px rgba(27,67,50,0.3)}
+.nav-logo-icon img{width:100%;height:100%;object-fit:cover}
+.nav-logo-name{font-family:var(--head);font-size:20px;color:var(--teal);line-height:1;letter-spacing:0.3px}
+.nav-logo-tag{font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,2vw,2rem)}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text2);transition:color 0.2s;letter-spacing:0.3px}
+.nav-links a:hover{color:var(--teal2)}
+.btn-nav{background:var(--teal);color:white;padding:10px 22px;border-radius:30px;font-size:12px;font-weight:600;letter-spacing:0.5px;transition:all 0.3s;cursor:pointer}
+.btn-nav:hover{background:var(--teal2)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--teal);border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;z-index:999;background:rgba(248,246,240,0.99);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 2rem 2.5rem;flex-direction:column}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:0.875rem 0;border-bottom:1px solid var(--border);font-size:15px;font-weight:500;color:var(--text)}
+.mobile-menu .btn-mob{margin-top:1.5rem;background:var(--teal);color:white;padding:14px;border-radius:var(--r);text-align:center;font-size:13px;font-weight:600}
+.page-wrap{padding-top:68px}
+
+/* ── HERO ── */
+.hero{min-height:640px;position:relative;overflow:hidden;display:flex;align-items:center;background:var(--teal)}
+.hero-slides{position:absolute;inset:0;z-index:0}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease}
+.hero-slide.active{opacity:1}
+.hero-bg{position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(27,67,50,0.88) 0%,rgba(27,67,50,0.6) 40%,rgba(27,67,50,0.82) 100%)}
+.hero-content{position:relative;z-index:2;max-width:800px;width:100%;margin:0 auto;padding:0 clamp(2rem,6vw,5rem)}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.hero-ey-line{width:28px;height:2px;background:var(--saffron)}
+.hero-ey-text{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--saffron2)}
+.hero h1{font-family:var(--head);font-size:clamp(44px,7vw,88px);color:white;line-height:1.0;letter-spacing:1px;margin-bottom:1.25rem}
+.hero h1 .em{color:var(--saffron2);display:block}
+.hero-sub{font-size:clamp(14px,1.5vw,17px);color:rgba(255,255,255,0.6);max-width:480px;line-height:1.8;font-weight:300;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-hero{background:var(--saffron);color:white;padding:15px 32px;border-radius:30px;font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(231,111,0,0.4);transition:all 0.3s;cursor:pointer;letter-spacing:0.3px}
+.btn-hero:hover{background:var(--saffron2);transform:translateY(-2px)}
+.btn-hero-ghost{border:1.5px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);padding:14px 24px;border-radius:30px;font-size:13px;font-weight:500;transition:all 0.3s;background:transparent;cursor:pointer;letter-spacing:0.3px}
+.btn-hero-ghost:hover{border-color:rgba(255,255,255,0.6);color:white}
+
+/* Marquee */
+/* ── SECTIONS ── */
+section{padding:clamp(2.5rem,4.5vw,3.5rem) clamp(2rem,5vw,4rem)}
+.container{max-width:1200px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:0.875rem}
+.ey-line{width:24px;height:2px;background:var(--teal2)}
+.ey-text{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal2)}
+.sec-title{font-family:var(--head);font-size:clamp(34px,5.5vw,62px);color:var(--teal);line-height:1.05;letter-spacing:0.5px;overflow-wrap:break-word}
+.sec-title .em{color:var(--saffron);display:inline}
+.sec-sub{font-size:15px;color:var(--text3);line-height:1.85;max-width:500px;margin-top:0.875rem;font-weight:300}
+.section-header{margin-bottom:2rem}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.8s ease,transform 0.8s ease}
+.fade-up.visible{opacity:1;transform:none}
+
+
+/* ── TRIPS ── */
+#trips{background:var(--white)}
+.trips-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem}
+.filter-bar{background:var(--white);border-radius:16px;box-shadow:var(--shadow-md);padding:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center;margin-bottom:2.5rem}
+.filter-search{flex:1 1 200px;position:relative}
+.filter-search input{width:100%;padding:12px 14px 12px 36px;border:1px solid var(--border2);border-radius:9px;font-size:13px;background:var(--cream);color:var(--text)}
+.filter-search input:focus{border-color:var(--teal3)}
+.filter-search .fs-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:13px}
+.filter-select{flex:1 1 150px;position:relative}
+.filter-select select{width:100%;appearance:none;padding:12px 30px 12px 14px;border:1px solid var(--border2);border-radius:9px;font-size:13px;background:var(--cream);color:var(--text);font-weight:500}
+.filter-select::after{content:'▾';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:10px;pointer-events:none}
+.filter-select select:focus{border-color:var(--teal3)}
+.btn-apply{background:var(--teal2);color:white;padding:12px 24px;border-radius:9px;font-size:13px;font-weight:700;transition:all 0.25s;flex-shrink:0}
+.btn-apply:hover{background:var(--teal)}
+.btn-clear{background:transparent;color:var(--text3);border:1px solid var(--border2);padding:12px 20px;border-radius:9px;font-size:13px;font-weight:600;transition:all 0.25s;flex-shrink:0}
+.btn-clear:hover{border-color:var(--teal3);color:var(--teal2);background:var(--cream)}
+@media(max-width:768px){.filter-bar{flex-direction:column;align-items:stretch}.filter-search,.filter-select{flex:none}.btn-apply,.btn-clear{width:100%}}
+.trips-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.75rem}
+.simple-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all 0.3s;box-shadow:var(--shadow)}
+.simple-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--teal3)}
+.simple-card-img{height:190px;background-size:cover;background-position:center;position:relative;background-color:var(--cream2)}
+.simple-card-hot{position:absolute;top:12px;right:12px;background:var(--saffron);color:#fff;font-size:10px;font-weight:600;padding:5px 10px;border-radius:20px;letter-spacing:0.3px}
+.simple-card-body{padding:1.25rem}
+.simple-card-name{font-family:var(--head);font-size:18px;color:var(--teal);margin-bottom:4px}
+.simple-card-meta{font-size:12px;color:var(--text3);margin-bottom:0.75rem}
+.simple-card-footer{display:flex;align-items:center;justify-content:space-between;padding-top:0.75rem;margin-top:0.25rem;border-top:1px solid var(--border)}
+.simple-card-price{font-family:var(--head);font-size:17px;color:var(--teal)}
+.simple-card-view{font-size:12px;color:var(--teal2);font-weight:600}
+.trips-carousel-wrap{position:relative}
+.trips-carousel-viewport{overflow:hidden}
+.trips-carousel-track{display:flex;gap:1.75rem;transition:transform 0.6s cubic-bezier(0.65,0,0.35,1)}
+.trips-carousel-track .trip-card,.trips-carousel-track .simple-card,.trips-carousel-track .review-card{flex:0 0 320px;width:320px}
+.carousel-arrow{position:absolute;top:38%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(20,30,25,0.55);color:#fff;border:none;font-size:20px;line-height:1;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.2s}
+.carousel-arrow:hover{background:rgba(20,30,25,0.85);transform:translateY(-50%) scale(1.06)}
+.carousel-arrow-prev{left:-4px}
+.carousel-arrow-next{right:-4px}
+@media (min-width:900px){.carousel-arrow-prev{left:-22px}.carousel-arrow-next{right:-22px}}
+.trip-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all 0.4s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.trip-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--teal3)}
+.trip-card:hover .trip-img-inner{transform:scale(1.05)}
+.trip-img{height:230px;position:relative;overflow:hidden}
+.trip-img-inner{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.6s}
+.trip-img-slide{position:absolute;inset:0;width:100%;height:100%;background-size:cover;background-position:center;opacity:0;transition:opacity 1s ease,transform 0.6s}
+.trip-img-slide.active{opacity:1}
+.trip-card:hover .trip-img-slide.active{transform:scale(1.05)}
+.trip-img-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:2}
+.trip-img-nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#4ade80;background:rgba(0,0,0,0.28);border:none;border-radius:50%;font-size:17px;line-height:1;cursor:pointer;z-index:4;transition:background 0.2s,transform 0.15s}
+.trip-img-nav:hover{background:rgba(0,0,0,0.5);transform:translateY(-50%) scale(1.08)}
+.trip-img-nav-prev{left:8px}
+.trip-img-nav-next{right:8px}
+.trip-img-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.5);transition:all 0.3s}
+.trip-img-dot.active{background:#fff;width:14px;border-radius:3px}
+.trip-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,67,50,0.88) 0%,transparent 55%)}
+.trip-badge{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-family:var(--body)}
+.badge-trek{background:var(--teal);color:white}
+.badge-trip{background:var(--saffron);color:white}
+.badge-heritage{background:var(--red);color:white}
+.badge-nature{background:var(--teal3);color:white}
+.badge-wildlife{background:#5c4a1e;color:var(--saffron3)}
+.trip-hot{position:absolute;top:14px;right:14px;background:var(--saffron3);color:var(--teal);padding:4px 10px;border-radius:20px;font-size:9px;font-weight:700;letter-spacing:0.5px}
+.trip-name{position:absolute;bottom:14px;left:16px;right:16px;font-family:var(--head);font-size:22px;color:white;line-height:1.2}
+.trip-body{padding:1.25rem 1.5rem;flex:1;display:flex;flex-direction:column}
+.trip-meta{display:flex;gap:12px;font-size:12px;color:var(--text3);margin-bottom:0.625rem;flex-wrap:wrap;font-weight:400}
+.trip-diff{display:flex;align-items:center;gap:6px;margin-bottom:0.75rem}
+.diff-dots{display:flex;gap:4px}
+.diff-dot{width:7px;height:7px;border-radius:50%;background:var(--cream3)}
+.diff-dot.on{background:var(--teal2)}
+.diff-lbl{font-size:11px;color:var(--text3);font-weight:400}
+.trip-desc{font-size:13.5px;color:var(--text2);line-height:1.75;flex:1;margin-bottom:1.25rem;font-weight:300}
+.trip-incl{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1.25rem}
+.incl-tag{font-size:10px;padding:4px 10px;background:var(--teal5);border:1px solid rgba(45,106,79,0.2);border-radius:20px;color:var(--teal2);font-weight:500}
+.trip-footer{display:flex;align-items:center;justify-content:space-between;padding-top:1rem;border-top:1px solid var(--border);margin-top:auto}
+.trip-price{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--teal);line-height:1;letter-spacing:-0.5px}
+.trip-price-lbl{font-size:10px;color:var(--text3);margin-top:3px;font-weight:400}
+.btn-view{background:var(--teal);color:white;padding:10px 18px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:0.3px;transition:all 0.3s}
+.btn-view:hover{background:var(--teal2)}
+
+/* ── UPCOMING ── */
+#upcoming{background:var(--white)}
+
+
+/* ── WHY ── */
+#why{background:var(--white)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1.5rem;margin-top:3rem}
+.why-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:2rem;transition:all 0.3s}
+.why-card:hover{border-color:var(--teal3);box-shadow:var(--shadow-md);transform:translateY(-3px)}
+.why-icon{font-size:28px;margin-bottom:1rem}
+.why-title{font-size:16px;font-weight:700;color:var(--teal);margin-bottom:0.5rem}
+.why-desc{font-size:13.5px;color:var(--text2);line-height:1.7;font-weight:300}
+
+/* ── REVIEWS ── */
+#reviews{background:var(--white)}
+.reviews-sub{font-size:15px;color:var(--text2);font-weight:300;margin-top:0.5rem;max-width:640px}
+.review-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;transition:all 0.3s;box-shadow:var(--shadow);display:flex;flex-direction:column;height:100%}
+.review-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.rc-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.875rem}
+.rc-person{display:flex;align-items:center;gap:10px}
+.r-av{width:40px;height:40px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:17px;color:white;flex-shrink:0}
+.r-name{font-size:14px;font-weight:700;color:var(--text)}
+.r-role{font-size:11px;color:var(--text3);margin-top:1px;font-weight:300}
+.rc-google{width:20px;height:20px;flex-shrink:0}
+.rc-stars-row{display:flex;align-items:center;gap:6px;margin-bottom:0.75rem}
+.r-stars{color:var(--saffron);font-size:13px;letter-spacing:2px}
+.rc-verified{width:15px;height:15px;border-radius:50%;background:#1a73e8;display:flex;align-items:center;justify-content:center;color:white;font-size:9px;flex-shrink:0}
+.r-text{font-size:13.5px;color:var(--text2);line-height:1.75;font-weight:300;margin-bottom:0.5rem;flex:1}
+.r-text.clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.r-readmore{font-size:12px;font-weight:700;color:var(--teal2);cursor:pointer;width:fit-content}
+.r-readmore:hover{color:var(--teal)}
+.reviews-trust{text-align:center;font-family:var(--head);font-size:clamp(24px,3vw,34px);color:var(--text);margin-top:2.5rem;letter-spacing:0.3px}
+.carousel-dots{display:flex;justify-content:center;gap:6px;margin-top:1.75rem}
+.carousel-dot{width:6px;height:6px;border-radius:50%;background:var(--border2);transition:all 0.3s;cursor:pointer}
+.carousel-dot.active{background:var(--teal2);width:20px;border-radius:3px}
+
+/* ── GALLERY ── */
+#gallery{background:var(--white);padding:0}
+.gallery-head{padding:clamp(4rem,7vw,5rem) clamp(2rem,5vw,4rem) 2.5rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:6px}
+.g-tile{position:relative;overflow:hidden;cursor:pointer}
+.g-tile.big{grid-row:span 2}
+.g-tile.wide{grid-column:span 2}
+.g-img{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 0.5s;filter:brightness(0.85)}
+.g-tile:hover .g-img{transform:scale(1.07);filter:brightness(1)}
+.g-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(27,67,50,0.75),transparent 50%);opacity:0;transition:opacity 0.3s}
+.g-tile:hover .g-overlay{opacity:1}
+.g-label{position:absolute;bottom:14px;left:14px;font-family:var(--head);font-size:16px;color:white;opacity:0;transform:translateY(6px);transition:all 0.3s}
+.g-tile:hover .g-label{opacity:1;transform:none}
+.gallery-cta{padding:2.5rem;text-align:center;background:var(--white)}
+
+/* ── BLOG PREVIEW ── */
+#blog-section{background:var(--white)}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.75rem;margin-top:3rem}
+.blog-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all 0.35s;box-shadow:var(--shadow)}
+.blog-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.blog-card:hover .bc-img{transform:scale(1.04)}
+.bc-img-wrap{height:190px;overflow:hidden}
+.bc-img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;filter:brightness(0.9)}
+.bc-body{padding:1.5rem}
+.bc-cat{font-size:10px;font-weight:700;color:var(--teal2);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem}
+.bc-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--teal);margin-bottom:0.625rem;line-height:1.3}
+.bc-excerpt{font-size:13px;color:var(--text3);line-height:1.7;font-weight:300;margin-bottom:1rem}
+.bc-meta{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--text3);padding-top:0.875rem;border-top:1px solid var(--border)}
+.bc-read{color:var(--teal2);font-weight:600;font-size:11px;letter-spacing:0.5px}
+
+/* ── CONTACT ── */
+#contact{background:var(--teal)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;max-width:1200px;margin:0 auto}
+.contact-info{}
+.contact-cards{display:flex;flex-direction:column;gap:0.7rem;margin-top:1.4rem}
+.cc{display:flex;align-items:center;gap:16px;padding:0.8rem 1.05rem;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:var(--r);transition:all 0.25s;text-decoration:none}
+.cc:hover{background:rgba(255,255,255,0.12);transform:translateX(5px)}
+.c-icon{font-size:20px;flex-shrink:0}
+.c-label{font-size:10px;color:rgba(255,255,255,0.35);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;font-weight:400}
+.c-val{font-family:var(--serif);font-size:17px;font-weight:600;color:white}
+.form-wrap{background:var(--white);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-lg);max-width:70%}
+.form-top{background:var(--saffron);padding:1.2rem 1.4rem}
+.form-top-title{font-family:var(--head);font-size:22px;color:white;margin-bottom:3px}
+.form-top-sub{font-size:11px;color:rgba(255,255,255,0.7);font-weight:300}
+.form-body{padding:1.4rem}
+.fg{margin-bottom:0.7rem}
+.fg label{display:block;font-size:11px;font-weight:700;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.fg input,.fg select,.fg textarea{width:100%;padding:8px 12px;border:1.5px solid var(--border2);border-radius:var(--r);font-size:14px;color:var(--text);background:var(--cream);outline:none;font-family:var(--body);transition:border-color 0.2s;font-weight:300}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal2)}
+.fg textarea{resize:vertical;min-height:56px}
+.fg select option{background:white}
+.btn-submit{width:100%;padding:11px;background:var(--teal);color:white;border-radius:var(--r);font-size:13px;font-weight:700;letter-spacing:0.5px;box-shadow:0 6px 20px rgba(27,67,50,0.3);transition:all 0.3s;cursor:pointer}
+.btn-submit:hover{background:var(--teal2);transform:translateY(-1px)}
+
+/* ── FOOTER ── */
+footer{background:var(--teal);border-top:1px solid rgba(255,255,255,0.08);padding:clamp(3.5rem,6vw,5rem) clamp(2rem,5vw,4rem) 2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:3rem;max-width:1200px;margin:0 auto 3rem}
+.footer-logo-name{font-family:var(--head);font-size:26px;color:white;margin-bottom:4px}
+.footer-logo-tag{font-size:10px;color:var(--saffron2);letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem;font-weight:400}
+.footer-desc{font-size:13px;color:rgba(255,255,255,0.3);line-height:1.8;max-width:280px;font-weight:300}
+.footer-col h4{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:1.25rem}
+.footer-col li{font-size:13px;color:rgba(255,255,255,0.35);margin-bottom:10px;cursor:pointer;transition:color 0.2s;font-weight:300}
+.footer-col li:hover{color:var(--saffron2)}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:11px;color:rgba(255,255,255,0.2);font-weight:300}
+
+/* ── WA WIDGET ── */
+.wa-widget{position:fixed;bottom:28px;right:28px;z-index:2000}
+.wa-btn{width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.45);cursor:pointer;border:none;animation:wap 2.5s infinite}
+@keyframes wap{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.45)}50%{box-shadow:0 6px 32px rgba(37,211,102,0.7),0 0 0 8px rgba(37,211,102,0.1)}}
+.wa-popup{position:absolute;bottom:72px;right:0;width:285px;background:var(--white);border-radius:var(--r);box-shadow:var(--shadow-lg);overflow:hidden;opacity:0;transform:scale(0.85) translateY(10px);transform-origin:bottom right;pointer-events:none;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1)}
+.wa-popup.open{opacity:1;transform:scale(1) translateY(0);pointer-events:auto}
+.wa-popup-head{background:var(--teal);padding:1.125rem 1.25rem;display:flex;align-items:center;gap:12px}
+.wa-av{width:42px;height:42px;border-radius:50%;background:var(--saffron);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.wa-name{font-family:var(--head);font-size:16px;color:white}
+.wa-status{font-size:10px;color:rgba(255,255,255,0.45);display:flex;align-items:center;gap:5px;margin-top:2px}
+.wa-dot{width:6px;height:6px;border-radius:50%;background:#25d366}
+.wa-body{padding:1.25rem}
+.wa-bubble{background:var(--teal5);border-radius:12px 12px 12px 2px;padding:0.875rem 1rem;font-size:13.5px;color:var(--teal);line-height:1.65;margin-bottom:1rem}
+.wa-popup-btn{width:100%;background:#25d366;color:white;padding:13px;border-radius:var(--r);font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.wa-popup-btn:hover{background:#22c55e}
+
+/* ── PRINT/PDF ── */
+@media print{body>*:not(#printSheet){display:none!important}#printSheet{display:block!important}@page{margin:16mm;size:A4}}
+#printSheet{display:none;font-family:'Nunito',sans-serif;color:#1a2e1a;font-size:13px;line-height:1.6}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:1024px){.contact-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.form-wrap{max-width:100%}}
+@media(max-width:640px){.footer-grid{grid-template-columns:1fr;gap:2rem}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.g-tile.big{grid-row:span 1}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon" id="navLogoIcon">
+      <svg viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:46px;height:46px">
+        <circle cx="23" cy="23" r="23" fill="#1b4332"/>
+        <text x="23" y="30" font-family="serif" font-size="20" fill="#f4a261" text-anchor="middle">ಕ</text>
+      </svg>
+    </div>
+    <div>
+      <div class="nav-logo-name">TravelinKarnataka</div>
+      <div class="nav-logo-tag">Showcasing Tourism of Karnataka</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#trips">Treks</a>
+    <a href="#tours">Tours</a>
+    <a href="#corporate">Corporate</a>
+    <a href="#upcoming">Upcoming</a>
+    <a href="#why">Why Us</a>
+    <a href="#reviews">Reviews</a>
+    <a href="blog.html">Trail Diaries</a>
+    <a href="about-us.html">About Us</a>
+    <a href="#contact">Contact</a>
+    <button class="btn-nav" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book Now</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#trips" onclick="closeMenu()">Treks</a>
+  <a href="#tours" onclick="closeMenu()">Tours</a>
+  <a href="#corporate" onclick="closeMenu()">Corporate</a>
+  <a href="#upcoming" onclick="closeMenu()">Upcoming</a>
+  <a href="#why" onclick="closeMenu()">Why Us</a>
+  <a href="#reviews" onclick="closeMenu()">Reviews</a>
+  <a href="blog.html">Trail Diaries</a>
+    <a href="about-us.html">About Us</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#contact" class="btn-mob" onclick="closeMenu()">Book a Trip</a>
+</div>
+
+<div class="page-wrap">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=1800&q=90&auto=format&fit=crop')"></div>
+  </div>
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="hero-ey-line"></div>
+        <span class="hero-ey-text" id="heroEyebrow">Bengaluru · Karnataka</span>
+      </div>
+      <h1 id="heroH1">Explore<br><span class="em">Karnataka</span><br>This Weekend</h1>
+      <p class="hero-sub" id="heroSub">Showcasing the finest treks, heritage sites, hill stations and nature escapes of Karnataka — all organizable from Bangalore.</p>
+      <div class="hero-btns">
+        <button class="btn-hero" onclick="document.getElementById('trips').scrollIntoView({behavior:'smooth'})">Explore Trips</button>
+        <a href="https://wa.me/918618452658?text=Hi TravelinKarnataka! I want to book a trip." target="_blank" class="btn-hero-ghost">💬 WhatsApp Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL FILTER BAR -->
+<section style="padding:2rem clamp(1.5rem,5vw,4rem) 0">
+  <div class="container">
+    <div class="filter-bar fade-up">
+      <div class="filter-select"><select id="globalDestination"><option value="">All Destinations</option></select></div>
+      <div class="filter-select">
+        <select id="globalDifficulty">
+          <option value="">All Difficulty</option>
+          <option value="Easy">Easy</option>
+          <option value="Moderate">Moderate</option>
+          <option value="Challenging">Challenging</option>
+        </select>
+      </div>
+      <div class="filter-select"><select id="globalDuration"><option value="">Any Duration</option></select></div>
+      <button class="btn-apply" onclick="applyGlobalFilters()">Apply Filters</button>
+      <button class="btn-clear" onclick="clearGlobalFilters()">Clear</button>
+    </div>
+  </div>
+</section>
+
+<!-- UPCOMING DEPARTURES -->
+<section id="upcoming">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow"><div class="ey-line" style="background:var(--saffron)"></div><span class="ey-text" style="color:var(--saffron2)">Book Now</span></div>
+      <h2 class="sec-title">Upcoming <span class="em">Departures</span></h2>
+      <p class="sec-sub">Slots are limited. Book at least 7 days in advance for guaranteed spots.</p>
+    </div>
+    <div class="trips-carousel-wrap fade-up">
+      <button class="carousel-arrow carousel-arrow-prev" onclick="moveCardCarousel('upcomingGrid',-1)" aria-label="Previous">‹</button>
+      <div class="trips-carousel-viewport">
+        <div class="trips-carousel-track" id="upcomingGrid">
+          <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text3)">
+            <div style="width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--saffron);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 1rem"></div>
+            Loading upcoming trips...
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-arrow-next" onclick="moveCardCarousel('upcomingGrid',1)" aria-label="Next">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- TRIPS -->
+<section id="trips">
+  <div class="container">
+    <div class="trips-head fade-up">
+      <div>
+        <div class="eyebrow"><div class="ey-line"></div><span class="ey-text">Our Treks</span></div>
+        <h2 class="sec-title">Weekend <span class="em">Treks</span></h2>
+        <p class="sec-sub">Handpicked treks across Karnataka's hills and forests — just a weekend away</p>
+      </div>
+    </div>
+    <div class="trips-carousel-wrap fade-up">
+      <button class="carousel-arrow carousel-arrow-prev" onclick="moveCardCarousel('tripsGrid',-1)" aria-label="Previous">‹</button>
+      <div class="trips-carousel-viewport">
+        <div class="trips-carousel-track" id="tripsGrid">
+          <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text3)">
+            <div style="width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--teal2);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 1rem"></div>
+            Loading trips...
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-arrow-next" onclick="moveCardCarousel('tripsGrid',1)" aria-label="Next">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- TOURS -->
+<section id="tours">
+  <div class="container">
+    <div class="trips-head fade-up">
+      <div>
+        <div class="eyebrow"><div class="ey-line"></div><span class="ey-text">Sightseeing & Getaways</span></div>
+        <h2 class="sec-title">Karnataka <span class="em">Tours</span></h2>
+        <p class="sec-sub">Curated multi-day tours across Karnataka's heritage and hill destinations</p>
+      </div>
+    </div>
+    <div class="trips-carousel-wrap fade-up">
+      <button class="carousel-arrow carousel-arrow-prev" onclick="moveCardCarousel('toursGrid',-1)" aria-label="Previous">‹</button>
+      <div class="trips-carousel-viewport">
+        <div class="trips-carousel-track" id="toursGrid">
+          <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text3)">
+            <div style="width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--teal2);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 1rem"></div>
+            Loading tours...
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-arrow-next" onclick="moveCardCarousel('toursGrid',1)" aria-label="Next">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE TRIPS -->
+<section id="corporate" style="background:var(--white)">
+  <div class="container">
+    <div class="trips-head fade-up">
+      <div>
+        <div class="eyebrow"><div class="ey-line"></div><span class="ey-text">For Teams</span></div>
+        <h2 class="sec-title">Corporate <span class="em">Trips</span></h2>
+        <p class="sec-sub">Offsites and team getaways planned end-to-end for your company</p>
+      </div>
+    </div>
+    <div class="trips-carousel-wrap fade-up">
+      <button class="carousel-arrow carousel-arrow-prev" onclick="moveCardCarousel('corporateGrid',-1)" aria-label="Previous">‹</button>
+      <div class="trips-carousel-viewport">
+        <div class="trips-carousel-track" id="corporateGrid">
+          <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text3)">
+            <div style="width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--teal2);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 1rem"></div>
+            Loading corporate trips...
+          </div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-arrow-next" onclick="moveCardCarousel('corporateGrid',1)" aria-label="Next">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- UPCOMING -->
+
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="section-header fade-up" style="text-align:center">
+      <div class="eyebrow" style="justify-content:center"><div class="ey-line"></div><span class="ey-text">Why Choose Us</span><div class="ey-line"></div></div>
+      <h2 class="sec-title">The Travelin<wbr>Karnataka <span class="em">Difference</span></h2>
+    </div>
+    <div class="why-grid fade-up" id="whyGrid">
+      <div class="why-card"><div class="why-icon">📍</div><div class="why-title">Based in Bangalore</div><div class="why-desc">We are a Bangalore-based team with deep local knowledge of every trail, temple and hidden gem across Karnataka.</div></div>
+      <div class="why-card"><div class="why-icon">🏛️</div><div class="why-title">Heritage Specialists</div><div class="why-desc">From UNESCO Hampi to Hoysala temples, Mysore Palace to Belur — we cover Karnataka's entire heritage circuit.</div></div>
+      <div class="why-card"><div class="why-icon">🥾</div><div class="why-title">Trek + Travel Both</div><div class="why-desc">We organise sunrise treks AND destination trips — one operator for all your Karnataka adventures.</div></div>
+      <div class="why-card"><div class="why-icon">💰</div><div class="why-title">All Inclusive Pricing</div><div class="why-desc">Transport, stays, meals and entry tickets — all included. No hidden charges, ever.</div></div>
+      <div class="why-card"><div class="why-icon">🌿</div><div class="why-title">Eco Responsible</div><div class="why-desc">We promote sustainable tourism and follow Leave No Trace principles on all our trekking expeditions.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="fade-up" style="text-align:center;margin-bottom:1rem">
+      <div class="eyebrow" style="display:inline-flex"><div class="ey-line"></div><span class="ey-text">Reviews</span></div>
+      <h2 class="sec-title">See What Travellers Say About <span class="em">Travelin<wbr>Karnataka</span></h2>
+      <p class="reviews-sub" style="margin-left:auto;margin-right:auto">From the people who've actually done the trek — no filters, no fluff, just what it was really like.</p>
+    </div>
+    <div class="trips-carousel-wrap fade-up">
+      <button class="carousel-arrow carousel-arrow-prev" onclick="moveCardCarousel('reviewsGrid',-1)" aria-label="Previous">‹</button>
+      <div class="trips-carousel-viewport">
+        <div class="trips-carousel-track" id="reviewsGrid">
+          <div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3)">Loading reviews...</div>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-arrow-next" onclick="moveCardCarousel('reviewsGrid',1)" aria-label="Next">›</button>
+    </div>
+    <div class="carousel-dots" id="reviewsDots"></div>
+    <div class="reviews-trust fade-up">Book with confidence</div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding:0">
+  <div class="gallery-head">
+    <div class="container">
+      <div class="eyebrow fade-up"><div class="ey-line"></div><span class="ey-text">Gallery</span></div>
+      <h2 class="sec-title fade-up">Karnataka <span class="em">Through Our Lens</span></h2>
+    </div>
+  </div>
+  <div class="gallery-grid fade-up" id="galleryGrid">
+    <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text3)">Loading gallery...</div>
+  </div>
+  <div class="gallery-cta">
+    <a href="https://www.instagram.com/travelinkarnataka/" target="_blank"
+      style="display:inline-flex;align-items:center;gap:12px;background:linear-gradient(120deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:white;padding:14px 36px;border-radius:30px;font-size:13px;font-weight:700;box-shadow:0 8px 28px rgba(188,24,136,0.3);transition:all 0.3s;text-decoration:none"
+      onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">
+      📸 &nbsp;Follow @travelinkarnataka
+    </a>
+  </div>
+</section>
+
+<!-- TRAIL DIARIES PREVIEW -->
+<section id="blog-section">
+  <div class="container">
+    <div class="section-header fade-up" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <div>
+        <div class="eyebrow"><div class="ey-line"></div><span class="ey-text">Trail Diaries</span></div>
+        <h2 class="sec-title">Stories from <span class="em">Karnataka</span></h2>
+      </div>
+      <a href="blog.html" style="font-size:13px;color:var(--teal2);border-bottom:1px solid var(--teal3);padding-bottom:2px;font-weight:600;white-space:nowrap">Read all stories →</a>
+    </div>
+    <div class="blog-grid fade-up" id="blogGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3)">Loading stories...</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="fade-up">
+      <div class="eyebrow"><div class="ey-line" style="background:var(--saffron)"></div><span class="ey-text" style="color:var(--saffron2)">Get in Touch</span></div>
+      <h2 class="sec-title" style="color:white">Plan Your <span style="color:var(--saffron2)">Karnataka</span><br>Adventure</h2>
+      <p style="font-size:15px;color:rgba(255,255,255,0.5);margin:0.9rem 0 1.4rem;line-height:1.8;font-weight:300;max-width:400px">We're based in Bangalore and available 7 days a week. WhatsApp is the fastest way to reach us.</p>
+      <div class="contact-cards">
+        <a href="tel:+918618452658" class="cc"><span class="c-icon">📞</span><div><div class="c-label">Phone</div><div class="c-val">086184 52658</div></div></a>
+        <a href="https://wa.me/918618452658" target="_blank" class="cc"><span class="c-icon">💬</span><div><div class="c-label">WhatsApp</div><div class="c-val">086184 52658</div></div></a>
+        <a href="https://www.instagram.com/travelinkarnataka/" target="_blank" class="cc"><span class="c-icon">📸</span><div><div class="c-label">Instagram</div><div class="c-val">@travelinkarnataka</div></div></a>
+        <div class="cc"><span class="c-icon">📍</span><div><div class="c-label">Address</div><div class="c-val" style="font-size:13px;font-weight:400">Herohalli, Lingadeeranhalli,<br>Bengaluru 560091</div></div></div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="form-wrap">
+        <div class="form-top">
+          <div class="form-top-title">Book a Trip</div>
+          <div class="form-top-sub">Fill in and we'll call you within 2 hours</div>
+        </div>
+        <div class="form-body">
+          <div class="fg"><label>Your Name</label><input type="text" id="tk_name" placeholder="Full name"></div>
+          <div class="fg"><label>Mobile Number</label>
+            <div style="display:flex;gap:8px">
+              <div style="flex:0 0 56px;display:flex;align-items:center;justify-content:center;background:var(--cream);border:1.5px solid var(--border2);border-radius:var(--r);font-size:14px;color:var(--text);font-weight:600">+91</div>
+              <input type="tel" id="tk_phone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" style="flex:1" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+            </div>
+          </div>
+          <div class="fg"><label>Select Trip</label><select id="tk_trip"><option value="">Choose a trip</option></select></div>
+          <div class="fg"><label>Preferred Date</label><input type="date" id="tk_date"></div>
+          <div class="fg"><label>Number of People</label><input type="number" id="tk_pax" placeholder="e.g. 4"></div>
+          <div class="fg"><label>Message (optional)</label><textarea id="tk_msg" placeholder="Any questions or requirements..."></textarea></div>
+          <button class="btn-submit" onclick="submitBooking()">Send Enquiry via WhatsApp →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-wrap -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo-name">TravelinKarnataka™</div>
+      <div class="footer-logo-tag">Showcasing Tourism of Karnataka</div>
+      <p class="footer-desc">Your trusted sightseeing tour operator from Bangalore — organising weekend trips, treks, heritage tours and nature escapes across Karnataka since 2017.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Trips</h4>
+      <ul id="footerTripList">
+        <li>Skandagiri Sunrise Trek</li>
+        <li>Hampi Heritage Tour</li>
+        <li>Coorg Coffee Country</li>
+        <li>Chikmagalur Weekend</li>
+        <li>Kabini Wildlife Safari</li>
+        <li>Mysore Palace Tour</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li onclick="window.location='about-us.html'">ℹ️ About Us</li>
+        <li onclick="window.location='cancellation-policy.html'">📋 Cancellation Policy</li>
+        <li>📞 086184 52658</li>
+        <li>📸 @travelinkarnataka</li>
+        <li>📍 Herohalli, Bengaluru 560091</li>
+        <li>🕐 Open 24 Hours</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TravelinKarnataka™. All rights reserved.</span>
+    <span>Bengaluru · Karnataka · India 🇮🇳</span>
+  </div>
+</footer>
+
+<!-- WA WIDGET -->
+<div class="wa-widget">
+  <div class="wa-popup" id="waPopup">
+    <div class="wa-popup-head">
+      <div class="wa-av">ಕ</div>
+      <div><div class="wa-name">TravelinKarnataka</div><div class="wa-status"><div class="wa-dot"></div>Online · Replies instantly</div></div>
+    </div>
+    <div class="wa-body">
+      <div class="wa-bubble">👋 Namaskara! We're TravelinKarnataka™ 🌿<br><br>Ready to explore Karnataka this weekend? Tell us your dates and we'll plan the perfect trip!</div>
+      <button class="wa-popup-btn" id="waBtn" onclick="window.open('https://wa.me/918618452658?text=Hi TravelinKarnataka! I want to book a trip.','_blank')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </button>
+    </div>
+  </div>
+  <button class="wa-btn" onclick="toggleWa()">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+</div>
+
+<script>
+// ── SUPABASE CONFIG ────────────────────────────────────────────
+// NOTE: This uses the Mt. Kinetics Supabase — replace with TravelinKarnataka's own project
+var SB_URL = 'https://lcohzfqxpugqncwdexmp.supabase.co/rest/v1';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxjb2h6ZnF4cHVncW5jd2RleG1wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2ODE2NzAsImV4cCI6MjEwMTI1NzY3MH0.xI7lAfuxqtXFIvWviW6BgI9fc9pEHfgJIACzErdZQSE';
+var STORAGE_URL = 'https://lcohzfqxpugqncwdexmp.supabase.co/storage/v1';
+
+async function sbFetch(table, params) {
+  try {
+    var r = await fetch(SB_URL + '/' + table + '?' + (params||''), {
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+    });
+    var d = await r.json();
+    if (!Array.isArray(d)) { console.error('sbFetch ['+table+']:', d); return []; }
+    return d;
+  } catch(e) { console.error('sbFetch error ['+table+']:', e); return []; }
+}
+
+function esc(s) { return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : ''; }
+
+// ── RENDER TRIPS ───────────────────────────────────────────────
+var tripSlideTimers = [];
+
+function renderTrips(trips, trekImagesMap) {
+  trekImagesMap = trekImagesMap || {};
+  var grid = document.getElementById('tripsGrid');
+  if (!grid) return;
+  var sel = document.getElementById('tk_trip');
+  if (sel) {
+    sel.innerHTML = '<option value="">Choose a trip</option>' +
+      trips.map(function(t){ return '<option>'+esc(t.name)+' — ₹'+Number(t.price).toLocaleString()+'</option>'; }).join('');
+  }
+  if (!trips.length) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3)">No trips yet — check back soon!</div>'; return; }
+
+  // Clear any slideshow timers from a previous render
+  tripSlideTimers.forEach(function(id){ clearInterval(id); });
+  tripSlideTimers = [];
+
+  var badgeMap = {'Trek':'badge-trek','Trip':'badge-trip','Heritage':'badge-heritage','Nature':'badge-nature','Wildlife':'badge-wildlife'};
+  var diffMap = {'Easy':1,'Moderate':3,'Challenging':4,'Expert':5};
+  var fallbackImg = 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&q=85';
+
+  var cardsHtml = trips.map(function(t, cardIdx) {
+    var filled = diffMap[t.difficulty] || 2;
+    var dots = '';
+    for(var i=1;i<=5;i++) dots += '<div class="diff-dot'+(i<=filled?' on':'')+'"></div>';
+    var badgeCls = badgeMap[t.category] || 'badge-trip';
+    var incl = (t.tags||[]).slice(0,4).map(function(i){ return '<span class="incl-tag">'+esc(i)+'</span>'; }).join('');
+
+    // Build the image list: main trek image first, then gallery photos, deduped
+    var images = [];
+    if (t.image_url) images.push(t.image_url);
+    (trekImagesMap[t.id] || []).forEach(function(url) {
+      if (url && images.indexOf(url) === -1) images.push(url);
+    });
+    if (!images.length) images.push(fallbackImg);
+
+    var slidesHtml = images.map(function(url, i) {
+      return '<div class="trip-img-slide'+(i===0?' active':'')+'" style="background-image:url(\''+esc(url)+'\')"></div>';
+    }).join('');
+    var dotsHtml = images.length > 1
+      ? '<div class="trip-img-dots">' + images.map(function(_, i){ return '<div class="trip-img-dot'+(i===0?' active':'')+'"></div>'; }).join('') + '</div>'
+      : '';
+    var navHtml = images.length > 1
+      ? '<button class="trip-img-nav trip-img-nav-prev" onclick="stepTripImage(this,-1,event)" aria-label="Previous photo">‹</button>'+
+        '<button class="trip-img-nav trip-img-nav-next" onclick="stepTripImage(this,1,event)" aria-label="Next photo">›</button>'
+      : '';
+
+    return '<div class="trip-card" onclick="window.location=\'trek.html?id='+t.id+'\'" style="cursor:pointer">'+
+      '<div class="trip-img" data-slide-group="'+cardIdx+'">'+
+        slidesHtml+
+        dotsHtml+
+        navHtml+
+        '<div class="trip-overlay"></div>'+
+        '<div class="trip-badge '+badgeCls+'">'+esc(t.category||t.difficulty||'Trip')+'</div>'+
+        (t.hot_label?'<div class="trip-hot">'+esc(t.hot_label)+'</div>':'')+
+        '<div class="trip-name">'+esc(t.name)+'</div>'+
+      '</div>'+
+      '<div class="trip-body">'+
+        '<div class="trip-meta">'+
+          (t.location?'<span>📍 '+esc(t.location)+'</span>':'')+
+          (t.distance?'<span>📏 '+esc(t.distance)+'</span>':'')+
+          (t.duration?'<span>⏱ '+esc(t.duration)+'</span>':'')+
+        '</div>'+
+        '<div class="trip-diff"><div class="diff-dots">'+dots+'</div><span class="diff-lbl">'+esc(t.difficulty||'')+'</span></div>'+
+        '<p class="trip-desc">'+esc(t.description||'')+'</p>'+
+        '<div class="trip-incl">'+incl+'</div>'+
+        '<div class="trip-footer">'+
+          '<div><div class="trip-price">₹'+Number(t.price).toLocaleString()+'</div><div class="trip-price-lbl">Per Person · All Inclusive</div></div>'+
+          '<button class="btn-view">View Details →</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+
+  // Clone the set 3x (prev-buffer / real / next-buffer) so stepping forward or
+  // backward always has a neighbour to slide in, then snap invisibly back into
+  // the middle set once the transition finishes — gives a seamless infinite loop.
+  grid.innerHTML = cardsHtml + cardsHtml + cardsHtml;
+  setupCardCarousel('tripsGrid', trips.length);
+
+  // Start a fade-rotation timer for every image block (across all 3 cloned sets)
+  grid.querySelectorAll('.trip-img').forEach(function(container, idx) {
+    var slides = container.querySelectorAll('.trip-img-slide');
+    if (slides.length < 2) return;
+    var timerId = setInterval(function() {
+      tripImageAdvance(container, 1);
+    }, 3000 + (idx % 3) * 400); // slight offset per card so they don't all flip in sync
+    tripSlideTimers.push(timerId);
+  });
+}
+
+// ── GENERIC CARD CAROUSEL (step one card at a time, auto every 3s, arrows for manual nav) ──
+// Shared by the Weekend Trips, Tours, and Corporate Trips sections.
+var carouselState = {}; // gridId -> { index, count, autoTimer, snapping }
+
+function setupCardCarousel(gridId, itemCount, dotsId) {
+  var grid = document.getElementById(gridId);
+  if (!grid) return;
+  var st = carouselState[gridId] || {};
+  st.count = itemCount;
+  st.index = itemCount; // start at the first card of the middle (real) set
+  st.snapping = false;
+  st.dotsId = dotsId || null;
+  carouselState[gridId] = st;
+
+  if (st.dotsId) {
+    var dotsEl = document.getElementById(st.dotsId);
+    if (dotsEl) {
+      dotsEl.innerHTML = '';
+      for (var i = 0; i < itemCount; i++) {
+        dotsEl.innerHTML += '<div class="carousel-dot'+(i===0?' active':'')+'" onclick="jumpCardCarousel(\''+gridId+'\','+i+')"></div>';
+      }
+    }
+  }
+
+  grid.style.transform = 'none';
+  requestAnimationFrame(function() { setCarouselPosition(gridId, false); });
+
+  clearInterval(st.autoTimer);
+  if (itemCount > 1) {
+    st.autoTimer = setInterval(function() { moveCardCarousel(gridId, 1); }, 3000);
+    // Pause auto-advance while the user is interacting, resume shortly after
+    if (!grid.dataset.carouselHoverBound) {
+      grid.dataset.carouselHoverBound = '1';
+      grid.addEventListener('mouseenter', function(){ clearInterval(carouselState[gridId].autoTimer); });
+      grid.addEventListener('mouseleave', function(){
+        clearInterval(carouselState[gridId].autoTimer);
+        carouselState[gridId].autoTimer = setInterval(function() { moveCardCarousel(gridId, 1); }, 3000);
+      });
+    }
+  }
+}
+
+function carouselCardStep(gridId) {
+  var grid = document.getElementById(gridId);
+  var firstCard = grid && grid.querySelector('.trip-card, .simple-card, .review-card');
+  if (!firstCard) return 348;
+  var gapPx = parseFloat(getComputedStyle(grid).gap) || 28;
+  return firstCard.getBoundingClientRect().width + gapPx;
+}
+
+function updateCarouselDots(gridId) {
+  var st = carouselState[gridId];
+  if (!st || !st.dotsId) return;
+  var dotsEl = document.getElementById(st.dotsId);
+  if (!dotsEl) return;
+  var active = ((st.index % st.count) + st.count) % st.count;
+  Array.prototype.forEach.call(dotsEl.children, function(dot, i) {
+    dot.classList.toggle('active', i === active);
+  });
+}
+
+function setCarouselPosition(gridId, animated) {
+  var grid = document.getElementById(gridId);
+  var st = carouselState[gridId];
+  if (!grid || !st) return;
+  grid.style.transition = animated ? '' : 'none';
+  grid.style.transform = 'translateX(-' + (st.index * carouselCardStep(gridId)) + 'px)';
+  if (!animated) { grid.getBoundingClientRect(); } // force reflow before re-enabling transition
+  updateCarouselDots(gridId);
+}
+
+function moveCardCarousel(gridId, dir) {
+  var grid = document.getElementById(gridId);
+  var st = carouselState[gridId];
+  if (!grid || !st || st.snapping || !st.count) return;
+  st.index += dir;
+  setCarouselPosition(gridId, true);
+  st.snapping = true;
+  setTimeout(function() {
+    if (st.index >= st.count * 2) {
+      st.index -= st.count;
+      setCarouselPosition(gridId, false);
+    } else if (st.index < st.count) {
+      st.index += st.count;
+      setCarouselPosition(gridId, false);
+    }
+    st.snapping = false;
+  }, 650);
+}
+
+function jumpCardCarousel(gridId, targetIndex) {
+  var st = carouselState[gridId];
+  if (!st || st.snapping) return;
+  // Move to the equivalent position within the current (middle) set
+  var base = st.count + targetIndex;
+  var dir = base - st.index;
+  if (dir === 0) return;
+  st.index = base;
+  setCarouselPosition(gridId, true);
+}
+
+// Advance (or reverse) a card's photo based on which slide is currently active in the DOM —
+// shared by the auto-fade timer above and the manual green arrow buttons, so they never desync.
+function tripImageAdvance(container, dir) {
+  var slides = container.querySelectorAll('.trip-img-slide');
+  var dots = container.querySelectorAll('.trip-img-dot');
+  if (slides.length < 2) return;
+  var current = 0;
+  slides.forEach(function(s, i){ if (s.classList.contains('active')) current = i; });
+  slides[current].classList.remove('active');
+  if (dots[current]) dots[current].classList.remove('active');
+  var next = (current + dir + slides.length) % slides.length;
+  slides[next].classList.add('active');
+  if (dots[next]) dots[next].classList.add('active');
+}
+
+function stepTripImage(btn, dir, evt) {
+  if (evt) evt.stopPropagation(); // don't trigger the card's "go to trek page" click
+  var container = btn.closest('.trip-img');
+  if (container) tripImageAdvance(container, dir);
+}
+
+// ── RENDER UPCOMING ────────────────────────────────────────────
+function renderUpcoming(batches, tripLookup) {
+  var grid = document.getElementById('upcomingGrid');
+  if (!grid) return;
+  tripLookup = tripLookup || {};
+  var pageByType = { trek: 'trek.html', tour: 'tours.html', corporate: 'corporate-trips.html' };
+  // Only show batches whose parent trek/tour/trip is currently active/enabled in admin
+  var visible = batches.filter(function(b){ return tripLookup[b.trip_id]; });
+  if (!visible.length) { grid.style.transform='none'; grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3)">No upcoming trips yet — check back soon!</div>'; return; }
+  var fallbackImg = 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&q=85';
+  var cardsHtml = visible.map(function(b) {
+    var trip = tripLookup[b.trip_id] || {};
+    var img = trip.image_url || fallbackImg;
+    var tags = (b.tags||[]).slice(0,3).map(function(t){ return '<span class="incl-tag">'+esc(t)+'</span>'; }).join('');
+    var destPage = pageByType[b.trip_type] || 'trek.html';
+    var destUrl = destPage + '?id=' + esc(b.trip_id||'');
+    return '<div class="trip-card" onclick="window.location=\''+destUrl+'\'" style="cursor:pointer">'+
+      '<div class="trip-img">'+
+        '<div class="trip-img-slide active" style="background-image:url(\''+esc(img)+'\')"></div>'+
+        '<div class="trip-overlay"></div>'+
+        '<div class="trip-badge" style="background:var(--saffron);color:white">'+esc(b.date_label)+'</div>'+
+        '<div class="trip-hot"'+(b.urgent?' style="background:var(--red);color:white"':'')+'>'+(b.urgent?'🔥 ':'')+esc(b.slots_label||'')+'</div>'+
+        '<div class="trip-name">'+esc(b.trip_name)+'</div>'+
+      '</div>'+
+      '<div class="trip-body">'+
+        (tags ? '<div class="trip-incl">'+tags+'</div>' : '')+
+        '<div class="trip-footer">'+
+          '<div><div class="trip-price">₹'+Number(b.price||0).toLocaleString()+'</div><div class="trip-price-lbl">Per Person</div></div>'+
+          '<button class="btn-view" onclick="event.stopPropagation();window.location=\''+destUrl+'\'">View Details</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  // Clone 3x for the same seamless infinite-loop carousel used elsewhere
+  grid.innerHTML = cardsHtml + cardsHtml + cardsHtml;
+  setupCardCarousel('upcomingGrid', visible.length);
+}
+
+// ── RENDER REVIEWS ─────────────────────────────────────────────
+var googleGSvg = '<svg class="rc-google" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>';
+
+function renderReviews(reviews) {
+  var grid = document.getElementById('reviewsGrid');
+  if (!grid || !reviews.length) return;
+  var fallbackImg = null;
+  var cardsHtml = reviews.map(function(r) {
+    var stars = '★'.repeat(r.stars||5);
+    var initial = esc((r.avatar_letter||r.name||'T').charAt(0));
+    return '<div class="review-card">'+
+      '<div class="rc-head">'+
+        '<div class="rc-person">'+
+          '<div class="r-av">'+initial+'</div>'+
+          '<div><div class="r-name">'+esc(r.name)+'</div><div class="r-role">'+esc(r.role||'')+'</div></div>'+
+        '</div>'+
+        googleGSvg+
+      '</div>'+
+      '<div class="rc-stars-row">'+
+        '<div class="r-stars">'+stars+'</div>'+
+        '<div class="rc-verified">✓</div>'+
+      '</div>'+
+      '<p class="r-text clamped">'+esc(r.review_text)+'</p>'+
+      '<span class="r-readmore" onclick="this.previousElementSibling.classList.toggle(\'clamped\');this.textContent=this.previousElementSibling.classList.contains(\'clamped\')?\'Read more\':\'Show less\'">Read more</span>'+
+    '</div>';
+  }).join('');
+  // Clone 3x for the same seamless infinite-loop carousel used elsewhere
+  grid.innerHTML = cardsHtml + cardsHtml + cardsHtml;
+  setupCardCarousel('reviewsGrid', reviews.length, 'reviewsDots');
+}
+
+// ── RENDER GALLERY ─────────────────────────────────────────────
+function renderGallery(gallery) {
+  var grid = document.getElementById('galleryGrid');
+  if (!grid || !gallery.length) return;
+  var sizes = ['big','','','wide','','',''];
+  grid.innerHTML = gallery.map(function(g, i) {
+    var cls = sizes[i] || '';
+    return '<div class="g-tile '+cls+'">'+
+      '<div class="g-img" style="background-image:url(\''+esc(g.image_url||'')+'\')" ></div>'+
+      '<div class="g-overlay"></div>'+
+      '<div class="g-label">'+esc(g.caption||'')+'</div>'+
+    '</div>';
+  }).join('');
+}
+
+// ── RENDER BLOG PREVIEW ────────────────────────────────────────
+function renderBlogPreview(posts) {
+  var grid = document.getElementById('blogGrid');
+  if (!grid || !posts.length) { if(grid) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--text3);padding:2rem">No stories yet.</div>'; return; }
+  grid.innerHTML = posts.slice(0,3).map(function(p) {
+    return '<div class="blog-card" onclick="window.location=\'blog.html?slug='+esc(p.slug)+'\'">'+
+      '<div class="bc-img-wrap"><img class="bc-img" src="'+esc(p.cover_image||'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80')+'" alt="'+esc(p.title)+'" loading="lazy"></div>'+
+      '<div class="bc-body">'+
+        '<div class="bc-cat">'+esc(p.category||'Story')+'</div>'+
+        '<div class="bc-title">'+esc(p.title)+'</div>'+
+        '<div class="bc-excerpt">'+esc((p.excerpt||'').slice(0,120))+'...</div>'+
+        '<div class="bc-meta"><span>'+esc(p.author||'TravelinKarnataka')+'</span><span class="bc-read">Read Story →</span></div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+// ── HERO SLIDES (admin-managed photo rotation, one every 3 seconds) ──
+function renderHeroSlides(images) {
+  if (!images || !images.length) return; // keep the default fallback slide already in the HTML
+  var wrap = document.getElementById('heroSlides');
+  if (!wrap) return;
+  wrap.innerHTML = images.map(function(img, i) {
+    return '<div class="hero-slide'+(i===0?' active':'')+'" style="background-image:url(\''+esc(img.image_url)+'\')"></div>';
+  }).join('');
+  // A settings-based single hero image (if any) would otherwise sit on top of the rotation — clear it so slides show through
+  var bg = document.getElementById('heroBg');
+  if (bg) bg.style.backgroundImage = 'linear-gradient(135deg,rgba(27,67,50,0.88) 0%,rgba(27,67,50,0.6) 40%,rgba(27,67,50,0.82) 100%)';
+  if (images.length > 1) {
+    var idx = 0;
+    setInterval(function() {
+      var slides = wrap.querySelectorAll('.hero-slide');
+      slides[idx].classList.remove('active');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('active');
+    }, 3000);
+  }
+}
+
+// ── SETTINGS ───────────────────────────────────────────────────
+function applySettings(s) {
+  if (!s || !Object.keys(s).length) return;
+  if (s.general_logo_url) {
+    var logoEl = document.getElementById('navLogoIcon');
+    if (logoEl) logoEl.innerHTML = '<img src="'+esc(s.general_logo_url)+'" alt="TravelinKarnataka">';
+  }
+  if (s.hero_image_url) {
+    var bg = document.getElementById('heroBg');
+    if (bg) { bg.style.backgroundImage = 'linear-gradient(135deg,rgba(27,67,50,0.88) 0%,rgba(27,67,50,0.6) 40%,rgba(27,67,50,0.82) 100%),url('+s.hero_image_url+')'; bg.style.backgroundSize='cover'; bg.style.backgroundPosition='center'; }
+  }
+  if (s.hero_headline_1) {
+    var h1 = document.getElementById('heroH1');
+    if (h1) h1.innerHTML = esc(s.hero_headline_1)+'<br><span class="em">'+esc(s.hero_headline_2||'Karnataka')+'</span><br>'+esc(s.hero_headline_3||'');
+  }
+  if (s.hero_subtext) { var sub = document.getElementById('heroSub'); if(sub) sub.textContent = s.hero_subtext; }
+}
+
+// ── INIT ───────────────────────────────────────────────────────
+// ── GLOBAL FILTER BAR (filters Treks, Tours, and Corporate carousels together) ──
+var allTripsData = [], allToursData = [], allCorporateData = [];
+var trekImagesMapGlobal = {};
+
+function populateGlobalFilterOptions() {
+  var destSet = {}, durSet = {};
+  [allTripsData, allToursData, allCorporateData].forEach(function(list){
+    list.forEach(function(t){ if(t.location) destSet[t.location]=true; if(t.duration) durSet[t.duration]=true; });
+  });
+  var destSel = document.getElementById('globalDestination');
+  var durSel = document.getElementById('globalDuration');
+  if (destSel) destSel.innerHTML = '<option value="">All Destinations</option>' + Object.keys(destSet).sort().map(function(d){ return '<option value="'+esc(d)+'">'+esc(d)+'</option>'; }).join('');
+  if (durSel) durSel.innerHTML = '<option value="">Any Duration</option>' + Object.keys(durSet).sort().map(function(d){ return '<option value="'+esc(d)+'">'+esc(d)+'</option>'; }).join('');
+}
+
+function applyGlobalFilters() {
+  var dest = document.getElementById('globalDestination').value;
+  var diff = document.getElementById('globalDifficulty').value;
+  var dur = document.getElementById('globalDuration').value;
+
+  // Treks — Difficulty applies here since treks actually have that field
+  var filteredTrips = allTripsData.filter(function(t){
+    if (dest && t.location !== dest) return false;
+    if (diff && t.difficulty !== diff) return false;
+    if (dur && t.duration !== dur) return false;
+    return true;
+  });
+  if (filteredTrips.length) renderTrips(filteredTrips, trekImagesMapGlobal);
+  else { var g=document.getElementById('tripsGrid'); if(g){ g.style.transform='none'; g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3)">No treks match your filters.</div>'; } }
+
+  // Tours & Corporate — no Difficulty field, so only Destination + Duration apply
+  var filteredTours = allToursData.filter(function(t){
+    if (dest && t.location !== dest) return false;
+    if (dur && t.duration !== dur) return false;
+    return true;
+  });
+  renderSimpleCards('toursGrid', filteredTours, 'tours.html', 'No tours match your filters.');
+
+  var filteredCorp = allCorporateData.filter(function(t){
+    if (dest && t.location !== dest) return false;
+    if (dur && t.duration !== dur) return false;
+    return true;
+  });
+  renderSimpleCards('corporateGrid', filteredCorp, 'corporate-trips.html', 'No corporate trips match your filters.');
+}
+
+function clearGlobalFilters() {
+  document.getElementById('globalDestination').value = '';
+  document.getElementById('globalDifficulty').value = '';
+  document.getElementById('globalDuration').value = '';
+  applyGlobalFilters();
+}
+
+async function init() {
+  try {
+    var [settings, trips, upcoming, reviews, gallery, blogPosts, trekCardImgRows, tours, corporateTrips, heroImages] = await Promise.all([
+      sbFetch('settings',''),
+      sbFetch('treks','active=eq.true&order=sort_order'),
+      sbFetch('upcoming_batches','active=eq.true&order=sort_order'),
+      sbFetch('reviews','active=eq.true&order=sort_order'),
+      sbFetch('gallery','active=eq.true&order=sort_order'),
+      sbFetch('blog_posts','published=eq.true&order=published_at.desc&limit=3'),
+      sbFetch('trek_card_images','order=sort_order'),
+      sbFetch('tours','active=eq.true&order=sort_order'),
+      sbFetch('corporate_trips','active=eq.true&order=sort_order'),
+      sbFetch('hero_images','active=eq.true&order=sort_order'),
+    ]);
+    var s = {};
+    if (Array.isArray(settings)) settings.forEach(function(r){ s[r.key]=r.value; });
+    applySettings(s);
+    renderHeroSlides(heroImages);
+    trekImagesMapGlobal = {};
+    if (Array.isArray(trekCardImgRows)) {
+      trekCardImgRows.forEach(function(row) {
+        if (!trekImagesMapGlobal[row.trek_id]) trekImagesMapGlobal[row.trek_id] = [];
+        trekImagesMapGlobal[row.trek_id].push(row.image_url);
+      });
+    }
+    var tripLookup = {};
+    trips.forEach(function(t){ tripLookup[t.id] = t; });
+    (tours||[]).forEach(function(t){ tripLookup[t.id] = t; });
+    (corporateTrips||[]).forEach(function(t){ tripLookup[t.id] = t; });
+
+    // Keep the full unfiltered sets around so "Apply Filters" always filters from everything, not the last filtered result
+    allTripsData = trips || [];
+    allToursData = tours || [];
+    allCorporateData = corporateTrips || [];
+
+    populateGlobalFilterOptions();
+
+    if (trips.length) renderTrips(trips, trekImagesMapGlobal);
+    else { var g=document.getElementById('tripsGrid'); if(g) g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3)">No trips yet — add them in admin panel.</div>'; }
+    renderSimpleCards('toursGrid', tours, 'tours.html', 'No tours yet — add them in admin panel.');
+    renderSimpleCards('corporateGrid', corporateTrips, 'corporate-trips.html', 'No corporate trips yet — add them in admin panel.');
+    renderUpcoming(upcoming, tripLookup);
+    renderReviews(reviews);
+    renderGallery(gallery);
+    renderBlogPreview(blogPosts);
+    initObserver();
+  } catch(e) { console.error('Init error:', e); }
+}
+
+// ── RENDER SIMPLE CARDS (Tours / Corporate Trips — lighter cards, single image, link to their own page) ──
+function renderSimpleCards(gridId, items, pageHref, emptyText) {
+  var grid = document.getElementById(gridId);
+  if (!grid) return;
+  if (!items || !items.length) {
+    grid.style.transform = 'none';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:var(--text3)">' + esc(emptyText) + '</div>';
+    return;
+  }
+  var fallbackImg = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&q=85';
+  var cardsHtml = items.map(function(t) {
+    return '<div class="simple-card" onclick="window.location=\''+pageHref+'?id='+t.id+'\'">'+
+      '<div class="simple-card-img" style="background-image:url(\''+esc(t.image_url||fallbackImg)+'\')">'+
+        (t.hot_label ? '<div class="simple-card-hot">'+esc(t.hot_label)+'</div>' : '')+
+      '</div>'+
+      '<div class="simple-card-body">'+
+        '<div class="simple-card-name">'+esc(t.name)+'</div>'+
+        '<div class="simple-card-meta">'+
+          (t.location ? '📍 '+esc(t.location) : '')+
+          (t.location && t.duration ? ' &nbsp;·&nbsp; ' : '')+
+          (t.duration ? '⏱ '+esc(t.duration) : '')+
+        '</div>'+
+        '<div class="simple-card-footer">'+
+          '<div class="simple-card-price">₹'+Number(t.price||0).toLocaleString()+'</div>'+
+          '<div class="simple-card-view">View Details →</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  // Clone 3x for the same seamless infinite-loop carousel used by trip cards
+  grid.innerHTML = cardsHtml + cardsHtml + cardsHtml;
+  setupCardCarousel(gridId, items.length);
+}
+
+// ── WA ─────────────────────────────────────────────────────────
+function toggleWa() { document.getElementById('waPopup').classList.toggle('open'); }
+document.addEventListener('click', function(e) { if (!e.target.closest('.wa-widget')) document.getElementById('waPopup').classList.remove('open'); });
+
+// ── BOOKING FORM ───────────────────────────────────────────────
+function submitBooking() {
+  var name  = document.getElementById('tk_name').value.trim();
+  var phone = document.getElementById('tk_phone').value.trim();
+  var trip  = document.getElementById('tk_trip').value;
+  var date  = document.getElementById('tk_date').value;
+  var pax   = document.getElementById('tk_pax').value.trim();
+  var msg   = document.getElementById('tk_msg').value.trim();
+  if (!name)  { alert('Please enter your name'); return; }
+  if (!/^[6-9]\d{9}$/.test(phone)) { alert('Please enter a valid 10-digit mobile number'); return; }
+  var dateFormatted = date ? new Date(date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}) : '';
+  var wa = 'Hi TravelinKarnataka!%0A%0A'+
+    'Name: '+encodeURIComponent(name)+'%0A'+
+    'Phone: '+encodeURIComponent('+91 '+phone)+'%0A'+
+    (trip?'Trip: '+encodeURIComponent(trip)+'%0A':'')+
+    (dateFormatted?'Date: '+encodeURIComponent(dateFormatted)+'%0A':'')+
+    (pax?'People: '+encodeURIComponent(pax)+'%0A':'')+
+    (msg?'Message: '+encodeURIComponent(msg):'');
+  window.open('https://wa.me/918618452658?text='+wa, '_blank');
+}
+
+// ── NAV ────────────────────────────────────────────────────────
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu()  { document.getElementById('mobileMenu').classList.remove('open'); }
+
+// ── ANIMATIONS ─────────────────────────────────────────────────
+function initObserver() {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold:0.08});
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(function(el){ obs.observe(el); });
+}
+initObserver();
+
+// ── START ──────────────────────────────────────────────────────
+if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
+else { init(); }
+</script>
+</body>
+</html>

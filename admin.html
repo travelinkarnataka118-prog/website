@@ -1,0 +1,3056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelinKarnataka™ — Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Nunito',sans-serif;background:#f0ede8;color:#1c2b1c;font-weight:300}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;outline:none}
+input,select,textarea{font-family:inherit}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:#8aaa7a;border-radius:2px}
+
+:root{
+  --teal:#1b4332;
+  --forest2:#264830;
+  --teal2:#2d6a4f;
+  --sage:#7aaa6a;
+  --sage2:#a8c898;
+  --sage3:#d0e4c8;
+  --saffron:#e76f00;
+  --saffron2:#f4a261;
+  --cream:#f7f5f0;
+  --cream2:#ede8df;
+  --white:#ffffff;
+  --ink:#1c2b1c;
+  --ink2:#3a4e3a;
+  --ink3:#7a9070;
+  --border:rgba(26,53,32,0.10);
+  --border2:rgba(26,53,32,0.18);
+  --red:#c0392b;
+  --red2:#fadbd8;
+  --green2:#d5f5e3;
+  --shadow:0 2px 16px rgba(26,53,32,0.08);
+  --shadow-md:0 6px 30px rgba(26,53,32,0.12);
+  --r:12px;
+  --head:'Nunito',system-ui,sans-serif;
+}
+
+/* ── LAYOUT ── */
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:240px;flex-shrink:0;
+  background:var(--teal);
+  display:flex;flex-direction:column;
+  overflow-y:auto;
+  z-index:10;
+}
+.sidebar-logo{
+  padding:1.75rem 1.5rem 1.25rem;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.sidebar-logo-name{font-family:var(--head);font-size:22px;font-weight:400;color:white;letter-spacing:0.3px}
+.sidebar-logo-sub{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:3px;text-transform:uppercase;margin-top:3px}
+.sidebar-badge{
+  margin:1rem 1.5rem;
+  background:rgba(200,150,60,0.15);
+  border:1px solid rgba(200,150,60,0.25);
+  border-radius:6px;padding:8px 12px;
+  font-size:11px;color:var(--saffron2);
+  display:flex;align-items:center;gap:8px;
+}
+.sidebar-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--saffron);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.sidebar-nav{flex:1;padding:0.5rem 0}
+.nav-section{padding:1.25rem 1.5rem 0.5rem;font-size:9px;color:rgba(255,255,255,0.2);letter-spacing:3px;text-transform:uppercase;font-weight:400}
+.nav-item{
+  display:flex;align-items:center;gap:11px;
+  padding:0.75rem 1.5rem;
+  font-size:13px;color:rgba(255,255,255,0.55);
+  cursor:pointer;transition:all 0.2s;
+  border-left:2px solid transparent;
+  font-weight:300;letter-spacing:0.2px;
+}
+.nav-item:hover{color:rgba(255,255,255,0.85);background:rgba(255,255,255,0.04)}
+.nav-item.active{color:white;background:rgba(255,255,255,0.07);border-left-color:var(--saffron)}
+.nav-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+.sidebar-footer{padding:1.25rem 1.5rem;border-top:1px solid rgba(255,255,255,0.07)}
+.sidebar-footer a{font-size:12px;color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:8px;transition:color 0.2s}
+.sidebar-footer a:hover{color:rgba(255,255,255,0.6)}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{
+  height:60px;background:var(--white);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;flex-shrink:0;
+}
+.topbar-title{font-family:var(--head);font-size:22px;font-weight:400;color:var(--teal);letter-spacing:0.2px}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.btn-add{
+  background:var(--teal);color:white;
+  padding:9px 20px;border-radius:30px;
+  font-size:11px;font-weight:400;
+  letter-spacing:1.5px;text-transform:uppercase;
+  font-family:var(--head);
+  transition:all 0.2s;display:flex;align-items:center;gap:7px;
+}
+.btn-add:hover{background:var(--teal2)}
+.content{flex:1;overflow-y:auto;padding:2rem}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:var(--teal);color:white;
+  padding:12px 20px;border-radius:8px;
+  font-size:13px;font-weight:300;
+  box-shadow:var(--shadow-md);
+  transform:translateY(80px);opacity:0;
+  transition:all 0.35s ease;
+  display:flex;align-items:center;gap:10px;
+  max-width:320px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.error{background:var(--red)}
+.toast.success{background:var(--teal2)}
+
+/* ── CARDS / TABLES ── */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;margin-bottom:1.25rem}
+.card-head{
+  padding:1.25rem 1.5rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:0.75rem;
+}
+.card-title{font-family:var(--head);font-size:18px;font-weight:400;color:var(--teal);letter-spacing:0.2px}
+.card-body{padding:1.5rem}
+
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:10px 14px;text-align:left;font-size:9px;font-weight:500;color:var(--ink3);text-transform:uppercase;letter-spacing:2px;border-bottom:1px solid var(--border);background:var(--cream);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--border);color:var(--ink2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--cream)}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:400;letter-spacing:0.5px;white-space:nowrap}
+.badge-green{background:var(--green2);color:#1a6b3a}
+.badge-red{background:var(--red2);color:var(--red)}
+.badge-gold{background:rgba(200,150,60,0.15);color:var(--saffron)}
+.badge-sage{background:var(--sage3);color:var(--teal)}
+
+/* ── BUTTONS ── */
+.btn-sm{padding:6px 14px;border-radius:20px;font-size:11px;font-weight:400;letter-spacing:0.5px;transition:all 0.2s;font-family:var(--head);cursor:pointer}
+.btn-edit{background:var(--cream2);color:var(--teal);border:1px solid var(--border)}
+.btn-edit:hover{background:var(--sage3);border-color:var(--sage2)}
+.btn-del{background:var(--red2);color:var(--red);border:1px solid rgba(192,57,43,0.2)}
+.btn-del:hover{background:var(--red);color:white}
+.btn-save{background:var(--teal);color:white;border:none;padding:11px 28px;border-radius:30px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--head);transition:all 0.2s}
+.btn-save:hover{background:var(--teal2)}
+.btn-cancel{background:transparent;color:var(--ink3);border:1px solid var(--border);padding:11px 24px;border-radius:30px;font-size:11px;letter-spacing:1px;font-family:var(--head);transition:all 0.2s}
+.btn-cancel:hover{border-color:var(--ink2);color:var(--ink)}
+.btn-up,.btn-dn{width:28px;height:28px;border-radius:6px;background:var(--cream2);border:1px solid var(--border);color:var(--ink3);font-size:12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s}
+.btn-up:hover,.btn-dn:hover{background:var(--sage3);color:var(--teal)}
+
+/* ── FORM ── */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1rem}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:10px;font-weight:400;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px}
+.fg input,.fg select,.fg textarea{
+  padding:10px 14px;
+  border:1px solid var(--border2);
+  border-radius:8px;
+  font-size:13.5px;color:var(--ink);
+  background:var(--cream);
+  outline:none;
+  transition:border-color 0.2s;
+  font-weight:300;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--teal2);background:var(--white)}
+.fg textarea{resize:vertical;min-height:80px;line-height:1.6}
+.fg.full{grid-column:1/-1}
+.fg .hint{font-size:10px;color:var(--ink3);margin-top:2px}
+.form-actions{display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap}
+.toggle-wrap{display:flex;align-items:center;gap:10px}
+.toggle{width:40px;height:22px;border-radius:11px;background:var(--border2);position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;border:none}
+.toggle.on{background:var(--teal2)}
+.toggle::after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:white;top:3px;left:3px;transition:left 0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+.toggle.on::after{left:21px}
+.toggle-label{font-size:13px;color:var(--ink2);font-weight:300}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(15,25,18,0.5);
+  backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;
+  padding:1.5rem;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--white);border-radius:var(--r);
+  width:100%;max-width:680px;max-height:90vh;
+  overflow-y:auto;
+  box-shadow:var(--shadow-md);
+}
+.modal-head{
+  padding:1.5rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:var(--white);z-index:5;
+}
+.modal-title{font-family:var(--head);font-size:24px;font-weight:400;color:var(--teal);letter-spacing:0.2px}
+.modal-close{width:32px;height:32px;border-radius:50%;background:var(--cream2);border:1px solid var(--border);color:var(--ink3);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;flex-shrink:0}
+.modal-close:hover{background:var(--red);color:white;border-color:var(--red)}
+.modal-body{padding:1.5rem}
+
+/* ── STATS BAR ── */
+.stats-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem;margin-bottom:1.5rem}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem 1.5rem;box-shadow:var(--shadow)}
+.stat-val{font-family:var(--head);font-size:32px;font-weight:300;color:var(--teal);line-height:1;letter-spacing:-0.5px}
+.stat-lbl{font-size:11px;color:var(--ink3);margin-top:5px;letter-spacing:0.3px}
+
+/* ── ITINERARY ── */
+.itin-row{
+  display:grid;grid-template-columns:90px 90px 1fr auto;
+  gap:8px;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--border);
+}
+.itin-row:last-child{border-bottom:none}
+.itin-row input{padding:8px 10px;border:1px solid var(--border2);border-radius:6px;font-size:13px;background:var(--cream);color:var(--ink);outline:none;width:100%}
+.itin-row input:focus{border-color:var(--teal2);background:var(--white)}
+.itin-actions{display:flex;gap:5px}
+.itin-head{display:grid;grid-template-columns:90px 90px 1fr auto;gap:8px;padding:6px 0;border-bottom:1px solid var(--border2);margin-bottom:4px}
+.itin-head span{font-size:9px;font-weight:500;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px}
+
+/* ── BLOG EDITOR ── */
+.ql-container{border-radius:0 0 8px 8px;border-color:var(--border2) !important;background:var(--cream);font-family:'Nunito',sans-serif !important;font-size:14px !important}
+.ql-toolbar{border-radius:8px 8px 0 0;border-color:var(--border2) !important;background:var(--cream2)}
+.ql-editor{min-height:280px;font-family:'Nunito',sans-serif;font-size:14px;line-height:1.75;color:var(--ink)}
+
+/* ── HERO PREVIEW ── */
+.hero-preview{
+  border-radius:10px;overflow:hidden;
+  position:relative;height:200px;
+  background:linear-gradient(170deg,rgba(15,28,18,0.7),rgba(26,53,32,0.5)),
+  url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80') center/cover;
+  margin-bottom:1.25rem;
+  display:flex;align-items:flex-end;
+  padding:1.5rem;
+}
+.hero-preview-text{color:white}
+.hp-eyebrow{font-size:9px;letter-spacing:3px;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:6px}
+.hp-title{font-family:var(--head);font-size:28px;font-weight:300;line-height:1.1}
+.hp-title em{color:var(--saffron2);font-style:italic}
+
+/* ── EMPTY STATE ── */
+.empty{text-align:center;padding:3rem;color:var(--ink3)}
+.empty-icon{font-size:36px;margin-bottom:1rem;opacity:0.5}
+.empty-text{font-size:14px;font-weight:300}
+
+/* ── LOADING ── */
+.loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:2rem;color:var(--ink3);font-size:13px}
+.spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--teal2);border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── IMAGE PREVIEW ── */
+.img-preview{width:48px;height:36px;border-radius:4px;object-fit:cover;border:1px solid var(--border)}
+.img-preview-lg{width:100%;height:160px;object-fit:cover;border-radius:8px;border:1px solid var(--border);margin-top:8px;display:none}
+
+/* ── TABS ── */
+.sub-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:1.5rem;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.sub-tab{padding:10px 20px;font-size:12px;font-weight:400;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.2s;letter-spacing:0.3px;white-space:nowrap;flex-shrink:0}
+.sub-tab.active{color:var(--teal);border-bottom-color:var(--teal);font-weight:500}
+.sub-tab:hover{color:var(--teal)}
+.sub-pane{display:none}
+.sub-pane.active{display:block}
+
+/* ── IMAGE UPLOAD ── */
+.upload-wrap{margin-top:8px}
+.upload-box{
+  border:2px dashed var(--border2);border-radius:10px;
+  padding:1.25rem;text-align:center;
+  cursor:pointer;transition:all 0.25s;
+  background:var(--cream);position:relative;
+}
+.upload-box:hover{border-color:var(--teal2);background:var(--sage3)}
+.upload-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.upload-box-icon{font-size:24px;margin-bottom:6px}
+.upload-box-text{font-size:12px;color:var(--ink3);font-weight:300}
+.upload-box-text strong{color:var(--teal);font-weight:400}
+.upload-progress{
+  display:none;margin-top:8px;
+  background:var(--cream2);border-radius:20px;
+  overflow:hidden;height:4px;
+}
+.upload-progress-bar{height:100%;background:linear-gradient(90deg,var(--teal2),var(--saffron));border-radius:20px;transition:width 0.3s;width:0%}
+.upload-status{font-size:11px;color:var(--ink3);margin-top:6px;display:none;text-align:center}
+.upload-or{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1px}
+.upload-or::before,.upload-or::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ── MOBILE HAMBURGER (hidden on desktop) ── */
+.admin-hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;flex-direction:column;gap:4px;flex-shrink:0}
+.admin-hamburger span{width:22px;height:2px;background:var(--teal);border-radius:2px;transition:all 0.2s}
+
+/* ── SIDEBAR OVERLAY (mobile only) ── */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:19;opacity:0;transition:opacity 0.25s}
+.sidebar-overlay.open{display:block;opacity:1}
+
+@media(max-width:900px){
+  .app{position:relative}
+  .admin-hamburger{display:flex}
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;
+    width:260px;max-width:82vw;
+    transform:translateX(-100%);
+    transition:transform 0.28s ease;
+    z-index:20;
+    box-shadow:var(--shadow-md);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .topbar{padding:0 1rem;gap:0.75rem}
+  .topbar-title{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  .btn-add{padding:8px 14px;font-size:10px}
+  .content{padding:1rem}
+  .itin-row,.itin-head{grid-template-columns:64px 64px 1fr auto}
+}
+@media(max-width:480px){
+  .topbar-title{font-size:15px}
+  .content{padding:0.75rem}
+  .itin-row,.itin-head{grid-template-columns:52px 52px 1fr auto;gap:5px}
+  .sub-tab{padding:9px 14px;font-size:11px}
+}
+/* ── LOGIN GATE ── */
+.login-screen{position:fixed;inset:0;z-index:5000;background:linear-gradient(160deg,var(--teal),var(--teal2));display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.login-box{background:var(--white);border-radius:var(--r);box-shadow:var(--shadow-md);width:100%;max-width:380px;padding:2.25rem 2rem}
+.login-logo{font-family:var(--head);font-size:24px;font-weight:400;color:var(--teal);text-align:center;letter-spacing:0.3px}
+.login-sub{font-size:11px;color:var(--ink3);text-align:center;letter-spacing:2px;text-transform:uppercase;margin-top:4px;margin-bottom:1.75rem}
+.login-field{margin-bottom:1rem}
+.login-field label{display:block;font-size:11px;font-weight:600;color:var(--ink2);margin-bottom:6px;letter-spacing:0.3px}
+.login-field input{width:100%;padding:11px 14px;border:1px solid var(--border2);border-radius:8px;font-size:14px;background:var(--cream);color:var(--ink);outline:none;transition:border-color 0.2s;font-family:var(--head)}
+.login-field input:focus{border-color:var(--teal2);background:var(--white)}
+.login-btn{width:100%;background:var(--teal);color:white;padding:12px;border-radius:30px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-family:var(--head);margin-top:0.5rem;cursor:pointer;transition:background 0.2s}
+.login-btn:hover{background:var(--teal2)}
+.login-error{background:var(--red2);border:1px solid var(--red);color:var(--red);font-size:12px;padding:9px 12px;border-radius:8px;margin-bottom:1rem;display:none}
+.login-error.show{display:block}
+.logout-link{font-size:12px;color:rgba(255,255,255,0.3);cursor:pointer;transition:color 0.2s;display:flex;align-items:center;gap:6px}
+.logout-link:hover{color:rgba(255,255,255,0.6)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- LOGIN GATE -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">TravelinKarnataka™</div>
+    <div class="login-sub">Admin Panel Login</div>
+    <div class="login-error" id="loginError">Incorrect name or password. Please try again.</div>
+    <form onsubmit="return doLogin(event)">
+      <div class="login-field">
+        <label>Name</label>
+        <input type="text" id="loginUser" autocomplete="username" placeholder="Enter your name">
+      </div>
+      <div class="login-field">
+        <label>Password</label>
+        <input type="password" id="loginPass" autocomplete="current-password" placeholder="Enter password">
+      </div>
+      <button type="submit" class="login-btn">Log In</button>
+    </form>
+  </div>
+</div>
+
+<!-- SIDEBAR BACKDROP (mobile) -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<div class="app" id="adminApp" style="display:none">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="adminSidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-name">TravelinKarnataka™</div>
+    <div class="sidebar-logo-sub">Admin Panel</div>
+  </div>
+  <div class="sidebar-badge">
+    <div class="sidebar-badge-dot"></div>
+    <span>Connected to Supabase</span>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Leads & Bookings</div>
+    <div class="nav-item" onclick="showTab('leads')">
+      <span class="nav-icon">📋</span> All Leads
+    </div>
+    <div class="nav-section">Content</div>
+    <div class="nav-item active" onclick="showTab('upcoming')">
+      <span class="nav-icon">📅</span> Upcoming Batches
+    </div>
+    <div class="nav-item" onclick="showTab('treks')">
+      <span class="nav-icon">🏔️</span> Trek Cards
+    </div>
+    <div class="nav-item" onclick="showTab('tours')">
+      <span class="nav-icon">🚌</span> Tour Cards
+    </div>
+    <div class="nav-item" onclick="showTab('corporate')">
+      <span class="nav-icon">💼</span> Corporate Trip Cards
+    </div>
+    <div class="nav-item" onclick="showTab('itineraries')">
+      <span class="nav-icon">🗓️</span> Itineraries
+    </div>
+    <div class="nav-item" onclick="showTab('blog')">
+      <span class="nav-icon">📝</span> Blog Posts
+    </div>
+    <div class="nav-section">Website</div>
+    <div class="nav-item" onclick="showTab('heroimages')">
+      <span class="nav-icon">🌄</span> Hero Images
+    </div>
+    <div class="nav-item" onclick="showTab('team')">
+      <span class="nav-icon">👥</span> Team Members
+    </div>
+    <div class="nav-item" onclick="showTab('reviews')">
+      <span class="nav-icon">⭐</span> Reviews
+    </div>
+    <div class="nav-item" onclick="showTab('gallery')">
+      <span class="nav-icon">🖼️</span> Gallery
+    </div>
+    <div class="nav-item" onclick="showTab('faq')">
+      <span class="nav-icon">❓</span> FAQ
+    </div>
+    <div class="nav-item" onclick="showTab('settings')">
+      <span class="nav-icon">⚙️</span> Settings
+    </div>
+  </nav>
+  <div class="sidebar-footer" style="display:flex;flex-direction:column;gap:10px">
+    <a href="index.html" target="_blank">🌐 &nbsp; View Website</a>
+    <span class="logout-link" onclick="doLogout()">🔒 &nbsp; Log Out</span>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <button class="admin-hamburger" id="adminHamburger" onclick="toggleSidebar()" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <div class="topbar-title" id="topbarTitle">Upcoming Batches</div>
+    <div class="topbar-right">
+      <button class="btn-add" id="topbarAddBtn" onclick="openAddModal()">+ Add New</button>
+    </div>
+  </div>
+  <div class="content" id="mainContent">
+    <div class="loading"><div class="spinner"></div> Loading...</div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modalTitle">Add Item</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── LOGIN GATE ────────────────────────────────────────────────
+var ADMIN_USER = 'travelinkarnataka118';
+var ADMIN_PASS = 'TravelinKA';
+
+function doLogin(e) {
+  e.preventDefault();
+  var u = document.getElementById('loginUser').value.trim();
+  var p = document.getElementById('loginPass').value;
+  var err = document.getElementById('loginError');
+  if (u === ADMIN_USER && p === ADMIN_PASS) {
+    localStorage.setItem('tik_admin_auth', '1');
+    err.classList.remove('show');
+    showAdminApp();
+  } else {
+    err.classList.add('show');
+  }
+  return false;
+}
+
+function doLogout() {
+  localStorage.removeItem('tik_admin_auth');
+  document.getElementById('adminApp').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('loginUser').value = '';
+  document.getElementById('loginPass').value = '';
+}
+
+function showAdminApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('adminApp').style.display = 'flex';
+  document.querySelectorAll('.nav-item').forEach(function(el) { el.classList.remove('active'); });
+  var firstNav = document.querySelector('.nav-item');
+  if (firstNav) firstNav.classList.add('active');
+  document.getElementById('topbarTitle').textContent = 'Upcoming Batches';
+  loadTab('upcoming');
+}
+
+if (localStorage.getItem('tik_admin_auth') === '1') {
+  document.addEventListener('DOMContentLoaded', showAdminApp);
+}
+
+// ── CONFIG ────────────────────────────────────────────────────
+var SB_URL = 'https://lcohzfqxpugqncwdexmp.supabase.co/rest/v1';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxjb2h6ZnF4cHVncW5jd2RleG1wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2ODE2NzAsImV4cCI6MjEwMTI1NzY3MH0.xI7lAfuxqtXFIvWviW6BgI9fc9pEHfgJIACzErdZQSE';
+var STORAGE_URL = 'https://lcohzfqxpugqncwdexmp.supabase.co/storage/v1';
+
+// ── IMAGE UPLOAD TO SUPABASE STORAGE ──────────────────────────
+async function uploadImage(file, targetInputId, previewId, progressId, statusId) {
+  if (!file) return;
+
+  // Validate
+  if (!file.type.startsWith('image/')) { toast('Please select an image file', 'error'); return; }
+  if (file.size > 5 * 1024 * 1024) { toast('Image must be under 5MB', 'error'); return; }
+
+  // Show progress
+  var prog = document.getElementById(progressId);
+  var status = document.getElementById(statusId);
+  if (prog) { prog.style.display = 'block'; prog.querySelector('.upload-progress-bar').style.width = '30%'; }
+  if (status) { status.style.display = 'block'; status.textContent = 'Uploading...'; }
+
+  try {
+    // Unique filename
+    var ext = file.name.split('.').pop().toLowerCase();
+    var filename = Date.now() + '-' + Math.random().toString(36).substr(2,6) + '.' + ext;
+
+    // Upload to Supabase Storage
+    var r = await fetch(STORAGE_URL + '/object/trek-images/' + filename, {
+      method: 'POST',
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': file.type,
+        'x-upsert': 'true'
+      },
+      body: file
+    });
+
+    if (prog) prog.querySelector('.upload-progress-bar').style.width = '80%';
+
+    if (!r.ok) {
+      var err = await r.json();
+      throw new Error(err.message || 'Upload failed');
+    }
+
+    // Build public URL
+    var publicUrl = STORAGE_URL + '/object/public/trek-images/' + filename;
+
+    // Fill in the URL input
+    var input = document.getElementById(targetInputId);
+    if (input) {
+      input.value = publicUrl;
+      input.dispatchEvent(new Event('input')); // trigger preview
+    }
+
+    // Update preview
+    if (previewId) {
+      var prev = document.getElementById(previewId);
+      if (prev) { prev.src = publicUrl; prev.style.display = 'block'; }
+    }
+
+    if (prog) prog.querySelector('.upload-progress-bar').style.width = '100%';
+    if (status) { status.textContent = '✓ Uploaded successfully!'; status.style.color = 'var(--teal2)'; }
+    toast('Image uploaded!', 'success');
+
+    setTimeout(function() {
+      if (prog) prog.style.display = 'none';
+      if (status) { status.style.display = 'none'; status.style.color = ''; }
+      if (prog) prog.querySelector('.upload-progress-bar').style.width = '0%';
+    }, 2000);
+
+  } catch(e) {
+    toast('Upload failed: ' + e.message, 'error');
+    if (prog) prog.style.display = 'none';
+    if (status) { status.style.display = 'none'; }
+    console.error('Upload error:', e);
+  }
+}
+
+// ── UPLOAD FIELD BUILDER ───────────────────────────────────────
+// Generates an upload box + URL input for any image field
+function imageField(label, inputId, previewId, currentUrl) {
+  var progId   = inputId + '_prog';
+  var statusId = inputId + '_status';
+  return '<div class="fg full">' +
+    '<label>' + label + '</label>' +
+    // Upload box
+    '<div class="upload-box" onclick="document.getElementById(\'' + inputId + '_file\').click()">' +
+      '<input type="file" id="' + inputId + '_file" accept="image/*" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%" ' +
+        'onchange="uploadImage(this.files[0],\'' + inputId + '\',\'' + previewId + '\',\'' + progId + '\',\'' + statusId + '\')">' +
+      '<div class="upload-box-icon">📸</div>' +
+      '<div class="upload-box-text"><strong>Click to upload</strong> or drag & drop<br>JPG, PNG, WEBP · Max 5MB</div>' +
+    '</div>' +
+    '<div class="upload-progress" id="' + progId + '"><div class="upload-progress-bar"></div></div>' +
+    '<div class="upload-status" id="' + statusId + '"></div>' +
+    // OR divider
+    '<div class="upload-or">or paste URL</div>' +
+    // URL input
+    '<input type="text" id="' + inputId + '" value="' + esc(currentUrl||'') + '" placeholder="https://..." oninput="previewImg(this,\'' + previewId + '\')">' +
+    // Preview
+    '<img id="' + previewId + '" class="img-preview-lg" ' + (currentUrl ? 'src="' + esc(currentUrl) + '" style="display:block"' : '') + ' onerror="this.style.display=\'none\'">' +
+  '</div>';
+}
+
+var currentTab = 'upcoming';
+var editingId = null;
+var quillEditor = null;
+
+// ── API HELPERS ───────────────────────────────────────────────
+async function sbFetch(table, params) {
+  params = params || '';
+  var r = await fetch(SB_URL + '/' + table + '?' + params, {
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+  });
+  return r.json();
+}
+
+async function sbInsert(table, data) {
+  var r = await fetch(SB_URL + '/' + table, {
+    method: 'POST',
+    headers: {
+      'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY,
+      'Content-Type': 'application/json', 'Prefer': 'return=representation'
+    },
+    body: JSON.stringify(data)
+  });
+  return r.json();
+}
+
+async function sbUpdate(table, id, data, idCol) {
+  idCol = idCol || 'id';
+  var r = await fetch(SB_URL + '/' + table + '?' + idCol + '=eq.' + id, {
+    method: 'PATCH',
+    headers: {
+      'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY,
+      'Content-Type': 'application/json', 'Prefer': 'return=representation'
+    },
+    body: JSON.stringify(data)
+  });
+  return r.json();
+}
+
+async function sbDelete(table, id, idCol) {
+  idCol = idCol || 'id';
+  await fetch(SB_URL + '/' + table + '?' + idCol + '=eq.' + id, {
+    method: 'DELETE',
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+  });
+}
+
+async function sbUpsert(table, data, onConflict) {
+  var url = SB_URL + '/' + table;
+  if (onConflict) url += '?on_conflict=' + onConflict;
+  var r = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY,
+      'Content-Type': 'application/json',
+      'Prefer': 'resolution=merge-duplicates,return=representation'
+    },
+    body: JSON.stringify(data)
+  });
+  return r.json();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function toast(msg, type) {
+  var t = document.getElementById('toast');
+  t.textContent = (type === 'success' ? '✓  ' : type === 'error' ? '✕  ' : 'ℹ  ') + msg;
+  t.className = 'toast show ' + (type || '');
+  setTimeout(function() { t.className = 'toast'; }, 3000);
+}
+
+// ── MODAL ─────────────────────────────────────────────────────
+function openModal(title, bodyHTML) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHTML;
+  document.getElementById('modalOverlay').classList.add('open');
+  quillEditor = null;
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  editingId = null;
+  quillEditor = null;
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ── NAV ───────────────────────────────────────────────────────
+var tabTitles = {
+  leads: 'All Leads',
+  upcoming: 'Upcoming Batches', treks: 'Trek Cards',
+  tours: 'Tour Cards', corporate: 'Corporate Trip Cards',
+  itineraries: 'Itineraries', blog: 'Blog Posts',
+  reviews: 'Reviews', gallery: 'Gallery', heroimages: 'Hero Images', team: 'Team Members',
+  faq: 'FAQ', settings: 'Settings'
+};
+
+var noAddBtn = ['leads','itineraries','settings'];
+
+function toggleSidebar() {
+  document.getElementById('adminSidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('adminSidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('open');
+}
+
+function showTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.nav-item').forEach(function(el) { el.classList.remove('active'); });
+  event.currentTarget.classList.add('active');
+  document.getElementById('topbarTitle').textContent = tabTitles[tab];
+  var addBtn = document.getElementById('topbarAddBtn');
+  if (noAddBtn.includes(tab)) { addBtn.style.display = 'none'; }
+  else { addBtn.style.display = 'flex'; }
+  loadTab(tab);
+  closeSidebar();
+}
+
+function openAddModal() { editingId = null; openFormModal(); }
+
+function loadTab(tab) {
+  var fns = {
+    leads: loadLeads,
+    upcoming: loadUpcoming, treks: loadTreks,
+    tours: loadTours, corporate: loadCorporate,
+    itineraries: loadItineraries, blog: loadBlog,
+    reviews: loadReviews, gallery: loadGallery, heroimages: loadHeroImages, team: loadTeam,
+    faq: loadFaq, settings: loadSettings
+  };
+  if (fns[tab]) fns[tab]();
+}
+
+// ── LEADS ─────────────────────────────────────────────────────
+var allLeadsData = [];
+
+async function loadLeads() {
+  setLoading();
+  var rows = await sbFetch('bookings', 'order=created_at.desc');
+  if (!Array.isArray(rows)) { console.error('bookings fetch error:', rows); rows = []; }
+  allLeadsData = rows;
+  renderLeadsPage();
+}
+
+function renderLeadsPage() {
+  var rows = allLeadsData;
+  var typeBadge = { trek: '🏔️ Trek', tour: '🚌 Tour', corporate: '💼 Corporate' };
+  var statusBadge = { paid: '<span class="badge badge-green">✅ Paid</span>', created: '<span class="badge badge-gold">⏳ Pending</span>', failed: '<span class="badge badge-red">❌ Failed</span>' };
+
+  var uniqueTrips = [...new Set(rows.map(function(r){ return r.trip_name; }))].filter(Boolean).sort();
+
+  var html = '<div class="stats-bar">' +
+    '<div class="stat-card"><div class="stat-val">' + rows.length + '</div><div class="stat-lbl">Total Leads</div></div>' +
+    '<div class="stat-card"><div class="stat-val">' + rows.filter(function(r){return r.status==='paid'}).length + '</div><div class="stat-lbl">Paid</div></div>' +
+    '<div class="stat-card"><div class="stat-val">' + rows.filter(function(r){return r.status==='created'}).length + '</div><div class="stat-lbl">Pending (Not Yet Paid)</div></div>' +
+    '<div class="stat-card"><div class="stat-val">' + rows.filter(function(r){return r.status==='failed'}).length + '</div><div class="stat-lbl">Failed</div></div>' +
+  '</div>';
+
+  html += '<div class="card" style="margin-bottom:1.25rem"><div style="padding:1.25rem;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">' +
+    '<div><label style="display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:5px">Trip Type</label>' +
+      '<select id="lf_type" onchange="applyLeadsFilters()" style="padding:8px 10px;border:1px solid var(--border2);border-radius:6px;font-size:13px">' +
+        '<option value="">All Types</option><option value="trek">🏔️ Trek</option><option value="tour">🚌 Tour</option><option value="corporate">💼 Corporate</option>' +
+      '</select></div>' +
+    '<div><label style="display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:5px">Trip Name</label>' +
+      '<select id="lf_trip" onchange="applyLeadsFilters()" style="padding:8px 10px;border:1px solid var(--border2);border-radius:6px;font-size:13px;max-width:220px">' +
+        '<option value="">All Trips</option>' + uniqueTrips.map(function(t){ return '<option value="'+esc(t)+'">'+esc(t)+'</option>'; }).join('') +
+      '</select></div>' +
+    '<div><label style="display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:5px">Status</label>' +
+      '<select id="lf_status" onchange="applyLeadsFilters()" style="padding:8px 10px;border:1px solid var(--border2);border-radius:6px;font-size:13px">' +
+        '<option value="">All Statuses</option><option value="paid">Paid</option><option value="created">Pending</option><option value="failed">Failed</option>' +
+      '</select></div>' +
+    '<div><label style="display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:5px">Payment Type</label>' +
+      '<select id="lf_paytype" onchange="applyLeadsFilters()" style="padding:8px 10px;border:1px solid var(--border2);border-radius:6px;font-size:13px">' +
+        '<option value="">Advance & Full</option><option value="advance">Advance</option><option value="full">Full</option>' +
+      '</select></div>' +
+    '<div><label style="display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:5px">From Date</label>' +
+      '<input type="date" id="lf_from" onchange="applyLeadsFilters()" style="padding:7px 10px;border:1px solid var(--border2);border-radius:6px;font-size:13px"></div>' +
+    '<div><label style="display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:5px">To Date</label>' +
+      '<input type="date" id="lf_to" onchange="applyLeadsFilters()" style="padding:7px 10px;border:1px solid var(--border2);border-radius:6px;font-size:13px"></div>' +
+    '<div style="flex:1;min-width:160px"><label style="display:block;font-size:11px;font-weight:600;color:var(--ink3);margin-bottom:5px">Search Name / Phone / Email</label>' +
+      '<input type="text" id="lf_search" oninput="applyLeadsFilters()" placeholder="Type to search..." style="padding:7px 10px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%"></div>' +
+    '<button class="btn-cancel" onclick="clearLeadsFilters()">Clear Filters</button>' +
+    '<button class="btn-save" onclick="exportLeadsToExcel()">📥 Export to Excel</button>' +
+  '</div></div>';
+
+  html += '<div class="card"><div class="table-wrap"><table id="leadsTable"><thead><tr>' +
+    '<th>Date</th><th>Type</th><th>Trip</th><th>Customer</th><th>Phone</th><th>Email</th><th>People</th><th>Amount</th><th>Payment</th><th>Status</th><th>Batch Date</th>' +
+    '</tr></thead><tbody id="leadsTableBody"></tbody></table></div>' +
+    '<div id="leadsEmptyState" style="display:none;text-align:center;padding:3rem;color:var(--ink3)">No leads match these filters.</div>' +
+  '</div>';
+
+  document.getElementById('mainContent').innerHTML = html;
+  renderLeadsTableBody(rows);
+}
+
+function getFilteredLeads() {
+  var type = val('lf_type'), trip = val('lf_trip'), status = val('lf_status'), payType = val('lf_paytype');
+  var from = val('lf_from'), to = val('lf_to'), search = (val('lf_search')||'').toLowerCase().trim();
+
+  return allLeadsData.filter(function(r) {
+    if (type && r.trip_type !== type) return false;
+    if (trip && r.trip_name !== trip) return false;
+    if (status && r.status !== status) return false;
+    if (payType && r.payment_type !== payType) return false;
+    if (from && r.created_at < from) return false;
+    if (to && r.created_at > to + 'T23:59:59') return false;
+    if (search) {
+      var hay = ((r.customer_name||'')+' '+(r.customer_phone||'')+' '+(r.customer_email||'')).toLowerCase();
+      if (hay.indexOf(search) === -1) return false;
+    }
+    return true;
+  });
+}
+
+function applyLeadsFilters() {
+  renderLeadsTableBody(getFilteredLeads());
+}
+
+function clearLeadsFilters() {
+  ['lf_type','lf_trip','lf_status','lf_paytype','lf_from','lf_to','lf_search'].forEach(function(id){
+    var el = document.getElementById(id); if (el) el.value = '';
+  });
+  renderLeadsTableBody(allLeadsData);
+}
+
+function renderLeadsTableBody(rows) {
+  var typeBadge = { trek: '🏔️ Trek', tour: '🚌 Tour', corporate: '💼 Corporate' };
+  var statusBadge = { paid: '<span class="badge badge-green">✅ Paid</span>', created: '<span class="badge badge-gold">⏳ Pending</span>', failed: '<span class="badge badge-red">❌ Failed</span>' };
+  var body = document.getElementById('leadsTableBody');
+  var emptyState = document.getElementById('leadsEmptyState');
+  if (!rows.length) {
+    body.innerHTML = '';
+    if (emptyState) emptyState.style.display = 'block';
+    return;
+  }
+  if (emptyState) emptyState.style.display = 'none';
+  body.innerHTML = rows.map(function(r) {
+    var dateStr = r.created_at ? new Date(r.created_at).toLocaleString('en-IN', {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
+    return '<tr>' +
+      '<td style="white-space:nowrap;font-size:12px">' + dateStr + '</td>' +
+      '<td>' + (typeBadge[r.trip_type]||r.trip_type) + '</td>' +
+      '<td><strong>' + esc(r.trip_name||'') + '</strong></td>' +
+      '<td>' + esc(r.customer_name||'') + '</td>' +
+      '<td>' + esc(r.customer_phone||'') + '</td>' +
+      '<td>' + esc(r.customer_email||'—') + '</td>' +
+      '<td>' + (r.num_people||1) + '</td>' +
+      '<td>₹' + Number(r.amount_paid||0).toLocaleString('en-IN') + '</td>' +
+      '<td style="text-transform:capitalize">' + esc(r.payment_type||'') + '</td>' +
+      '<td>' + (statusBadge[r.status]||esc(r.status)) + '</td>' +
+      '<td>' + esc(r.batch_date_label||'—') + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+function exportLeadsToExcel() {
+  var rows = getFilteredLeads();
+  if (!rows.length) { toast('No leads to export with the current filters', 'error'); return; }
+  if (typeof XLSX === 'undefined') { toast('Export library failed to load. Check your connection and try again.', 'error'); return; }
+
+  var exportRows = rows.map(function(r) {
+    return {
+      'Date': r.created_at ? new Date(r.created_at).toLocaleString('en-IN') : '',
+      'Type': r.trip_type || '',
+      'Trip': r.trip_name || '',
+      'Customer Name': r.customer_name || '',
+      'Phone': r.customer_phone || '',
+      'Email': r.customer_email || '',
+      'People': r.num_people || 1,
+      'Amount Paid (₹)': r.amount_paid || 0,
+      'Payment Type': r.payment_type || '',
+      'Status': r.status || '',
+      'Batch Date': r.batch_date_label || '',
+      'Razorpay Payment ID': r.razorpay_payment_id || '',
+    };
+  });
+
+  var ws = XLSX.utils.json_to_sheet(exportRows);
+  var wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, 'Leads');
+  var filename = 'TravelinKarnataka-Leads-' + new Date().toISOString().slice(0,10) + '.xlsx';
+  XLSX.writeFile(wb, filename);
+  toast('Exported ' + rows.length + ' leads to ' + filename, 'success');
+}
+
+// ── UPCOMING BATCHES ──────────────────────────────────────────
+async function loadUpcoming() {
+  setLoading();
+  var rows = await sbFetch('upcoming_batches', 'order=sort_order.asc&order=created_at.asc');
+  if (!Array.isArray(rows)) { console.error('upcoming_batches fetch error:', rows); rows = []; }
+  var html = '<div class="stats-bar">' +
+    '<div class="stat-card"><div class="stat-val">' + rows.length + '</div><div class="stat-lbl">Total Batches</div></div>' +
+    '<div class="stat-card"><div class="stat-val">' + rows.filter(function(r){return r.urgent}).length + '</div><div class="stat-lbl">Urgent</div></div>' +
+    '<div class="stat-card"><div class="stat-val">' + rows.filter(function(r){return r.active}).length + '</div><div class="stat-lbl">Active</div></div>' +
+    '</div>';
+  if (rows.length === 0) {
+    html += '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">📅</div><div class="empty-text">No upcoming batches yet. Click "+ Add New" to get started.</div></div></div></div>';
+  } else {
+    html += '<div class="card"><div class="table-wrap"><table><thead><tr>' +
+      '<th>Type</th><th>Trip Name</th><th>Date</th><th>Price</th><th>City</th><th>Tags</th><th>Status</th><th>Actions</th>' +
+      '</tr></thead><tbody>';
+    var typeBadge = { trek: '🏔️ Trek', tour: '🚌 Tour', corporate: '💼 Corporate' };
+    rows.forEach(function(r) {
+      html += '<tr>' +
+        '<td>' + (typeBadge[r.trip_type] || '🏔️ Trek') + '</td>' +
+        '<td><strong>' + esc(r.trip_name) + '</strong></td>' +
+        '<td>' + esc(r.date_label) + '</td>' +
+        '<td>₹' + (r.price||'').toLocaleString() + '</td>' +
+        '<td>' + esc(r.departure_city||'—') + '</td>' +
+        '<td>' + (r.tags||[]).map(function(t){return '<span class="badge badge-sage">'+esc(t)+'</span>'}).join(' ') + '</td>' +
+        '<td>' +
+          (r.urgent ? '<span class="badge badge-gold">Urgent</span> ' : '') +
+          '<span class="badge ' + (r.active ? 'badge-green' : 'badge-red') + '">' + (r.active ? 'Active' : 'Hidden') + '</span>' +
+        '</td>' +
+        '<td><div style="display:flex;gap:6px">' +
+          '<button class="btn-sm btn-edit" onclick="editUpcoming(\'' + r.id + '\')">Edit</button>' +
+          '<button class="btn-sm btn-del" onclick="deleteItem(\'upcoming_batches\',\'' + r.id + '\',loadUpcoming)">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function editUpcoming(id) {
+  var rows = await sbFetch('upcoming_batches', 'id=eq.' + id);
+  var r = rows[0];
+  editingId = id;
+  openUpcomingModal(r);
+}
+
+function openFormModal() { openUpcomingModal(null); }
+
+async function openUpcomingModal(r) {
+  var currentType = r ? (r.trip_type || 'trek') : 'trek';
+  var typeLabels = { trek: 'Trek', tour: 'Tour', corporate: 'Corporate Trip' };
+
+  var html = '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1rem">'+
+    '💡 Pick the type first, then select which trek/tour/trip this batch belongs to — name and price will automatically link together.' +
+  '</div>' +
+  '<div class="form-grid">' +
+    '<div class="fg full"><label>Trip Type</label>' +
+      '<select id="ub_trip_type" onchange="onUpcomingTypeChange()">' +
+        '<option value="trek"' + (currentType==='trek'?' selected':'') + '>🏔️ Trek</option>' +
+        '<option value="tour"' + (currentType==='tour'?' selected':'') + '>🚌 Tour</option>' +
+        '<option value="corporate"' + (currentType==='corporate'?' selected':'') + '>💼 Corporate Trip</option>' +
+      '</select>' +
+    '</div>' +
+    '<div class="fg full"><label id="ub_trip_label">Select Trek</label>' +
+      '<select id="ub_trip_id" onchange="onUpcomingTripChange(this)"><option value="">Loading...</option></select>' +
+    '</div>' +
+    fg('Date Label', 'text', 'ub_date', r ? r.date_label : '', '', 'e.g. June 6–7, 2026') +
+    fg('Price (₹)', 'number', 'ub_price', r ? r.price : '', '', 'Auto-filled — override if needed') +
+    fg('Slots Label', 'text', 'ub_slots', r ? r.slots_label : '', '', 'e.g. Limited slots!') +
+    fg('Departure City', 'text', 'ub_city', r ? r.departure_city : '', '', 'e.g. Bangalore') +
+    fg('Tags (comma separated)', 'text', 'ub_tags', r ? (r.tags||[]).join(', ') : '', '', 'e.g. Easy, Weekend, Monsoon') +
+  '</div>' +
+  '<div style="display:flex;gap:1.5rem;margin-top:1rem;flex-wrap:wrap">' +
+    toggle('ub_urgent', r ? r.urgent : false, 'Mark as Urgent') +
+    toggle('ub_active', r ? r.active : true, 'Show on Website') +
+  '</div>' +
+  '<div class="form-actions">' +
+    '<button class="btn-save" onclick="saveUpcoming()">Save Batch</button>' +
+    '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+  '</div>';
+  openModal(editingId ? 'Edit Batch' : 'Add Upcoming Batch', html);
+
+  await populateUpcomingTripDropdown(currentType, r ? r.trip_id : null);
+}
+
+var UB_TABLE_BY_TYPE = { trek: 'treks', tour: 'tours', corporate: 'corporate_trips' };
+var UB_LABEL_BY_TYPE = { trek: 'Select Trek', tour: 'Select Tour', corporate: 'Select Corporate Trip' };
+
+async function populateUpcomingTripDropdown(type, selectedId) {
+  var sel = document.getElementById('ub_trip_id');
+  var labelEl = document.getElementById('ub_trip_label');
+  if (labelEl) labelEl.textContent = UB_LABEL_BY_TYPE[type] || 'Select Trip';
+  sel.innerHTML = '<option value="">Loading...</option>';
+
+  var table = UB_TABLE_BY_TYPE[type];
+  var rows = await sbFetch(table, 'order=sort_order&select=id,name,price');
+  if (!Array.isArray(rows)) rows = [];
+
+  var opts = '<option value="">— ' + (UB_LABEL_BY_TYPE[type] || 'Select') + ' —</option>';
+  rows.forEach(function(t) {
+    var selected = (selectedId && selectedId === t.id) ? ' selected' : '';
+    opts += '<option value="' + esc(t.id) + '" data-name="' + esc(t.name) + '" data-price="' + t.price + '"' + selected + '>' + esc(t.name) + '</option>';
+  });
+  sel.innerHTML = opts;
+}
+
+function onUpcomingTypeChange() {
+  var type = document.getElementById('ub_trip_type').value;
+  populateUpcomingTripDropdown(type, null);
+}
+
+function onUpcomingTripChange(sel) {
+  var opt = sel.options[sel.selectedIndex];
+  var price = opt.getAttribute('data-price');
+  // Auto-fill price from the selected trip if price field is empty
+  var priceField = document.getElementById('ub_price');
+  if (price && (!priceField.value || priceField.value === '0')) {
+    priceField.value = price;
+  }
+}
+
+async function saveUpcoming() {
+  var typeSel = document.getElementById('ub_trip_type');
+  var tripType = typeSel.value;
+  var sel = document.getElementById('ub_trip_id');
+  var tripId = sel.value;
+  var tripName = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].getAttribute('data-name') : '';
+  if (!tripId)       { toast('Please select a trek/tour/trip', 'error'); return; }
+  if (!val('ub_date')) { toast('Date label is required', 'error'); return; }
+  var data = {
+    trip_type: tripType,
+    trip_id: tripId,
+    trip_name: tripName,
+    date_label: val('ub_date'),
+    price: parseInt(val('ub_price')) || 0,
+    slots_label: val('ub_slots'),
+    departure_city: val('ub_city'),
+    tags: val('ub_tags').split(',').map(function(s){return s.trim()}).filter(Boolean),
+    urgent: document.getElementById('ub_urgent').classList.contains('on'),
+    active: document.getElementById('ub_active').classList.contains('on'),
+  };
+  try {
+    var res;
+    if (editingId) res = await sbUpdate('upcoming_batches', editingId, data);
+    else           res = await sbInsert('upcoming_batches', data);
+    if (res && res.code) { toast('Error: ' + (res.message || res.code), 'error'); console.error(res); return; }
+    toast(editingId ? 'Batch updated!' : 'Batch added!', 'success');
+    closeModal(); loadUpcoming();
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── TREKS ─────────────────────────────────────────────────────
+async function loadTreks() {
+  setLoading();
+  var rows = await sbFetch('treks', 'order=sort_order');
+  if (!Array.isArray(rows)) { console.error('treks fetch error:', rows); rows = []; }
+  var html = '';
+  if (rows.length === 0) {
+    html = '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">🏔️</div><div class="empty-text">No treks yet. Click "+ Add New" to add your first trek.</div></div></div></div>';
+  } else {
+    html = '<div class="card"><div class="table-wrap"><table><thead><tr>' +
+      '<th>Photo</th><th>Name</th><th>Difficulty</th><th>Distance</th><th>Price</th><th>Categories</th><th>Cities</th><th>Status</th><th>Actions</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function(r) {
+      html += '<tr>' +
+        '<td>' + (r.image_url ? '<img src="'+esc(r.image_url)+'" class="img-preview" onerror="this.style.display=\'none\'">' : '—') + '</td>' +
+        '<td><strong>' + esc(r.name) + '</strong><br><span style="font-size:11px;color:var(--ink3)">' + esc(r.location||'') + '</span></td>' +
+        '<td><span class="badge badge-sage">' + esc(r.difficulty||'—') + '</span></td>' +
+        '<td>' + esc(r.distance||'—') + '</td>' +
+        '<td>₹' + (r.price||0).toLocaleString() + '</td>' +
+        '<td style="font-size:11px;color:var(--ink3)">' + (r.categories||[]).join(', ') + '</td>' +
+        '<td style="font-size:11px;color:var(--ink3)">' + (r.departure_cities||[]).join(', ') + '</td>' +
+        '<td><span class="badge ' + (r.active ? 'badge-green' : 'badge-red') + '">' + (r.active ? 'Active' : 'Hidden') + '</span></td>' +
+        '<td><div style="display:flex;gap:6px">' +
+          '<button class="btn-sm btn-edit" onclick="editTrek(\'' + r.id + '\')">Edit</button>' +
+          '<button class="btn-sm btn-del" onclick="deleteItem(\'treks\',\'' + r.id + '\',loadTreks)">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function editTrek(id) {
+  var rows = await sbFetch('treks', 'id=eq.' + id);
+  var r = rows[0];
+  editingId = id;
+
+  // Load gallery, card images, and FAQ in parallel
+  var [galleryRows, cardImgRows, faqRows] = await Promise.all([
+    sbFetch('trek_gallery', 'trek_id=eq.' + id + '&order=sort_order'),
+    sbFetch('trek_card_images', 'trek_id=eq.' + id + '&order=sort_order'),
+    sbFetch('trek_faq', 'trek_id=eq.' + id + '&order=sort_order'),
+  ]);
+  var gallery = Array.isArray(galleryRows) ? galleryRows : [];
+  var cardImages = Array.isArray(cardImgRows) ? cardImgRows : [];
+  var faq = Array.isArray(faqRows) ? faqRows : [];
+
+  openTrekEditorModal(r, gallery, cardImages, faq);
+}
+
+function openTrekEditorModal(r, gallery, cardImages, faq) {
+  var cats = r ? (r.categories||[]) : [];
+  var cities = r ? (r.departure_cities||[]) : [];
+  function chk(val, arr) { return arr.indexOf(val) > -1 ? 'checked' : ''; }
+
+  // ── TAB 1: DETAILS ──
+  var detailsHtml =
+    '<div class="form-grid">' +
+    fg('Trek ID (unique, no spaces)', 'text', 'tk_id', r ? r.id : '', '', 'e.g. nethravathi') +
+    fg('Trek Name', 'text', 'tk_name', r ? r.name : '', '', 'e.g. Nethravathi Trek') +
+    fg('Difficulty', 'select', 'tk_diff', r ? r.difficulty : '', 'Easy|Moderate|Challenging|Himalayan') +
+    fg('Distance', 'text', 'tk_dist', r ? r.distance : '', '', 'e.g. 5–6 km') +
+    fg('Duration', 'text', 'tk_dur', r ? r.duration : '', '', 'e.g. Day Trek / 2D 1N') +
+    fg('Location', 'text', 'tk_loc', r ? r.location : '', '', 'e.g. Western Ghats, KA') +
+    fg('Price (₹)', 'number', 'tk_price', r ? r.price : '', '', '2999') +
+    fg('Advance Amount (₹)', 'number', 'tk_advance', r ? (r.advance_amount != null ? r.advance_amount : 1500) : 1500, '', '1500') +
+    fg('Hot Label', 'text', 'tk_hot', r ? r.hot_label : '', '', 'e.g. Most Popular') +
+    '<div class="fg full"><label>Card Tags (comma separated — shown as pills on the homepage card)</label>' +
+      '<input type="text" id="tk_tags" value="' + esc(r && r.tags ? r.tags.join(', ') : '') + '" placeholder="e.g. Forest Permits, Certified Guide, Camping">' +
+    '</div>' +
+    '<div class="fg full"><label>Description</label>' +
+      '<textarea id="tk_desc" rows="3">' + esc(r ? r.description : '') + '</textarea>' +
+    '</div>' +
+    imageField('Main Image', 'tk_img', 'tk_imgprev', r ? r.image_url||'' : '') +
+    '<div class="fg full"><label>Departure Cities</label>' +
+      '<div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:6px">' +
+        ['Bangalore','Mangalore','Both'].map(function(c){
+          return '<label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink2);cursor:pointer;font-weight:300">' +
+            '<input type="checkbox" id="city_'+c+'" value="'+c+'" '+ chk(c,cities) +' style="width:14px;height:14px;accent-color:var(--teal2)"> 📍 '+c+
+          '</label>';
+        }).join('') +
+      '</div>' +
+    '</div>' +
+    '</div>' +
+    '<div style="margin-top:1rem">' + toggle('tk_active', r ? r.active : true, 'Show on Website') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveTrek(\'' + (r ? r.id : '') + '\')">Save Trek Details</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+
+  // ── TAB 2: GALLERY ──
+  var galleryHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📸 Add photos for the <strong>' + esc(r ? r.name : 'Trek') + '</strong> gallery page. These appear on the trek detail page.' +
+    '</div>' +
+
+    // Existing gallery
+    '<div id="trekGalleryList">' +
+    (gallery.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No photos added yet.</div>'
+      : gallery.map(function(g) {
+          return '<div class="itin-row" id="tgrow_'+g.id+'" style="grid-template-columns:60px 1fr auto;align-items:center">' +
+            (g.image_url ? '<img src="'+esc(g.image_url)+'" style="width:52px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">' : '<div style="width:52px;height:40px;background:var(--cream2);border-radius:6px"></div>') +
+            '<div style="display:flex;flex-direction:column;gap:4px">' +
+              '<input type="text" id="tgurl_'+g.id+'" value="'+esc(g.image_url||'')+'" placeholder="Image URL..." style="padding:7px 10px;border:1px solid var(--border2);border-radius:6px;font-size:12px;background:var(--cream)">' +
+              '<input type="text" id="tgcap_'+g.id+'" value="'+esc(g.caption||'')+'" placeholder="Caption (optional)..." style="padding:6px 10px;border:1px solid var(--border2);border-radius:6px;font-size:11px;background:var(--cream)">' +
+            '</div>' +
+            '<div style="display:flex;gap:5px">' +
+              '<button class="btn-sm btn-edit" onclick="saveTrekGalleryItem(\''+g.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteTrekGalleryItem(\''+g.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+
+    // Add new image
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New Photo</div>' +
+      '<div class="form-grid">' +
+        imageField('Photo', 'tg_new_url', 'tg_new_prev', '') +
+        fg('Caption', 'text', 'tg_new_cap', '', '', 'e.g. Summit Views') +
+      '</div>' +
+      '<div class="form-actions" style="margin-top:0.75rem">' +
+        '<button class="btn-save" onclick="addTrekGalleryItem(\''+esc(r ? r.id : '')+'\')">+ Add Photo</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 3: CARD PHOTOS ──
+  var cardImagesHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '🎠 These photos rotate inside the <strong>' + esc(r ? r.name : 'Trek') + '</strong> trip card on the homepage — separate from the Gallery tab, which is for the trek detail page.' +
+    '</div>' +
+
+    // Existing card images
+    '<div id="trekCardImagesList">' +
+    (cardImages.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No card photos added yet. The Main Image (from Details) is used until you add some here.</div>'
+      : cardImages.map(function(ci) {
+          return '<div class="itin-row" id="cirow_'+ci.id+'" style="grid-template-columns:60px 1fr auto;align-items:center">' +
+            (ci.image_url ? '<img src="'+esc(ci.image_url)+'" style="width:52px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">' : '<div style="width:52px;height:40px;background:var(--cream2);border-radius:6px"></div>') +
+            '<input type="text" id="ciurl_'+ci.id+'" value="'+esc(ci.image_url||'')+'" placeholder="Image URL..." style="padding:7px 10px;border:1px solid var(--border2);border-radius:6px;font-size:12px;background:var(--cream)">' +
+            '<div style="display:flex;gap:5px">' +
+              '<button class="btn-sm btn-edit" onclick="saveTrekCardImageItem(\''+ci.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteTrekCardImageItem(\''+ci.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+
+    // Add new card image
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New Card Photo</div>' +
+      '<div class="form-grid">' +
+        imageField('Photo', 'ci_new_url', 'ci_new_prev', '') +
+      '</div>' +
+      '<div class="form-actions" style="margin-top:0.75rem">' +
+        '<button class="btn-save" onclick="addTrekCardImageItem(\''+esc(r ? r.id : '')+'\')">+ Add Card Photo</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 4: FAQ ──
+  var faqHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '❓ These FAQs appear on the <strong>' + esc(r ? r.name : 'Trek') + '</strong> detail page — specific to this trek.' +
+    '</div>' +
+
+    // Existing FAQ
+    '<div id="trekFaqList">' +
+    (faq.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No FAQ items added yet.</div>'
+      : faq.map(function(f) {
+          return '<div style="border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:0.75rem;background:var(--cream)" id="tfrow_'+f.id+'">' +
+            '<div class="fg" style="margin-bottom:0.625rem"><label>Question</label><input type="text" id="tfq_'+f.id+'" value="'+esc(f.question||'')+'" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Answer</label><textarea id="tfa_'+f.id+'" rows="2" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white;resize:vertical">'+esc(f.answer||'')+'</textarea></div>' +
+            '<div style="display:flex;gap:8px">' +
+              '<button class="btn-sm btn-edit" onclick="saveTrekFaqItem(\''+f.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteTrekFaqItem(\''+f.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+
+    // Add new FAQ
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New FAQ</div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Question</label><input type="text" id="tf_new_q" placeholder="e.g. What shoes should I wear?"></div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Answer</label><textarea id="tf_new_a" rows="3" placeholder="Type your answer here..."></textarea></div>' +
+      '<div class="form-actions">' +
+        '<button class="btn-save" onclick="addTrekFaqItem(\''+esc(r ? r.id : '')+'\')">+ Add FAQ</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 5: INCLUSIONS & EXCLUSIONS ──
+  var inclExclHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📋 These show up as the "Inclusions & Exclusions" card on the trek page. One item per line — each line becomes its own bullet.' +
+    '</div>' +
+    '<div class="fg full"><label>Inclusions (one per line)</label>' +
+      '<textarea id="tk_incl" rows="6" placeholder="AC Transport from Bangalore&#10;Certified Trek Guide&#10;Breakfast at Base">' + (r && r.inclusions ? r.inclusions.join('\n') : '') + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Exclusions (one per line)</label>' +
+      '<textarea id="tk_excl" rows="6" placeholder="Personal Trekking Gear&#10;Torch/Headlamp&#10;Personal Insurance">' + (r && r.exclusions ? r.exclusions.join('\n') : '') + '</textarea>' +
+    '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveTrek(\''+esc(r ? r.id : '')+'\')">Save Inclusions & Exclusions</button>' +
+    '</div>';
+
+  // Build full modal with 5 tabs
+  var html =
+    '<div class="sub-tabs">' +
+      '<div class="sub-tab active" onclick="switchSubTab(this,\'ttab-details\')">✏️ Details</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'ttab-gallery\')">🖼️ Gallery</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'ttab-cardimages\')">🎠 Card Photos</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'ttab-faq\')">❓ FAQ</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'ttab-inclexcl\')">📋 Inclusions & Exclusions</div>' +
+    '</div>' +
+    '<div id="ttab-details" class="sub-pane active">' + detailsHtml + '</div>' +
+    '<div id="ttab-gallery" class="sub-pane">' + galleryHtml + '</div>' +
+    '<div id="ttab-cardimages" class="sub-pane">' + cardImagesHtml + '</div>' +
+    '<div id="ttab-faq" class="sub-pane">' + faqHtml + '</div>' +
+    '<div id="ttab-inclexcl" class="sub-pane">' + inclExclHtml + '</div>';
+
+  openModal('Edit Trek Card — ' + esc(r ? r.name : ''), html);
+}
+
+// ── TREK GALLERY CRUD ──────────────────────────────────────────
+async function addTrekGalleryItem(trekId) {
+  var url = document.getElementById('tg_new_url').value.trim();
+  var cap = document.getElementById('tg_new_cap').value.trim();
+  if (!url) { toast('Image URL is required', 'error'); return; }
+  var res = await sbInsert('trek_gallery', { trek_id: trekId, image_url: url, caption: cap, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Photo added!', 'success');
+  // Refresh the modal
+  var rows = await sbFetch('treks', 'id=eq.' + trekId);
+  var r = rows[0];
+  var [galleryRows, cardImgRows, faqRows] = await Promise.all([
+    sbFetch('trek_gallery', 'trek_id=eq.' + trekId + '&order=sort_order'),
+    sbFetch('trek_card_images', 'trek_id=eq.' + trekId + '&order=sort_order'),
+    sbFetch('trek_faq', 'trek_id=eq.' + trekId + '&order=sort_order'),
+  ]);
+  closeModal();
+  editingId = trekId;
+  openTrekEditorModal(r, Array.isArray(galleryRows)?galleryRows:[], Array.isArray(cardImgRows)?cardImgRows:[], Array.isArray(faqRows)?faqRows:[]);
+  // Switch back to gallery tab
+  setTimeout(function() {
+    var tabs = document.querySelectorAll('.sub-tab');
+    if (tabs[1]) tabs[1].click();
+  }, 50);
+}
+
+async function saveTrekGalleryItem(id) {
+  var url = document.getElementById('tgurl_'+id).value.trim();
+  var cap = document.getElementById('tgcap_'+id).value.trim();
+  if (!url) { toast('Image URL is required', 'error'); return; }
+  var res = await sbUpdate('trek_gallery', id, { image_url: url, caption: cap });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Photo saved!', 'success');
+}
+
+async function deleteTrekGalleryItem(id) {
+  if (!confirm('Delete this photo?')) return;
+  await sbDelete('trek_gallery', id);
+  var row = document.getElementById('tgrow_'+id);
+  if (row) row.remove();
+  toast('Photo deleted', 'success');
+}
+
+// ── TREK CARD PHOTOS CRUD (homepage trip card carousel) ─────────
+async function addTrekCardImageItem(trekId) {
+  var url = document.getElementById('ci_new_url').value.trim();
+  if (!url) { toast('Image URL is required', 'error'); return; }
+  var res = await sbInsert('trek_card_images', { trek_id: trekId, image_url: url, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Card photo added!', 'success');
+  // Refresh the modal
+  var rows = await sbFetch('treks', 'id=eq.' + trekId);
+  var r = rows[0];
+  var [galleryRows, cardImgRows, faqRows] = await Promise.all([
+    sbFetch('trek_gallery', 'trek_id=eq.' + trekId + '&order=sort_order'),
+    sbFetch('trek_card_images', 'trek_id=eq.' + trekId + '&order=sort_order'),
+    sbFetch('trek_faq', 'trek_id=eq.' + trekId + '&order=sort_order'),
+  ]);
+  closeModal();
+  editingId = trekId;
+  openTrekEditorModal(r, Array.isArray(galleryRows)?galleryRows:[], Array.isArray(cardImgRows)?cardImgRows:[], Array.isArray(faqRows)?faqRows:[]);
+  // Switch back to Card Photos tab
+  setTimeout(function() {
+    var tabs = document.querySelectorAll('.sub-tab');
+    if (tabs[2]) tabs[2].click();
+  }, 50);
+}
+
+async function saveTrekCardImageItem(id) {
+  var url = document.getElementById('ciurl_'+id).value.trim();
+  if (!url) { toast('Image URL is required', 'error'); return; }
+  var res = await sbUpdate('trek_card_images', id, { image_url: url });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Card photo saved!', 'success');
+}
+
+async function deleteTrekCardImageItem(id) {
+  if (!confirm('Delete this card photo?')) return;
+  await sbDelete('trek_card_images', id);
+  var row = document.getElementById('cirow_'+id);
+  if (row) row.remove();
+  toast('Card photo deleted', 'success');
+}
+
+// ── TREK FAQ CRUD ───────────────────────────────────────────────
+async function addTrekFaqItem(trekId) {
+  var q = document.getElementById('tf_new_q').value.trim();
+  var a = document.getElementById('tf_new_a').value.trim();
+  if (!q || !a) { toast('Question and answer are required', 'error'); return; }
+  var res = await sbInsert('trek_faq', { trek_id: trekId, question: q, answer: a, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('FAQ added!', 'success');
+  // Refresh the modal
+  var rows = await sbFetch('treks', 'id=eq.' + trekId);
+  var r = rows[0];
+  var [galleryRows, cardImgRows, faqRows] = await Promise.all([
+    sbFetch('trek_gallery', 'trek_id=eq.' + trekId + '&order=sort_order'),
+    sbFetch('trek_card_images', 'trek_id=eq.' + trekId + '&order=sort_order'),
+    sbFetch('trek_faq', 'trek_id=eq.' + trekId + '&order=sort_order'),
+  ]);
+  closeModal();
+  editingId = trekId;
+  openTrekEditorModal(r, Array.isArray(galleryRows)?galleryRows:[], Array.isArray(cardImgRows)?cardImgRows:[], Array.isArray(faqRows)?faqRows:[]);
+  // Switch back to FAQ tab
+  setTimeout(function() {
+    var tabs = document.querySelectorAll('.sub-tab');
+    if (tabs[3]) tabs[3].click();
+  }, 50);
+}
+
+async function saveTrekFaqItem(id) {
+  var q = document.getElementById('tfq_'+id).value.trim();
+  var a = document.getElementById('tfa_'+id).value.trim();
+  if (!q || !a) { toast('Question and answer are required', 'error'); return; }
+  var res = await sbUpdate('trek_faq', id, { question: q, answer: a });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('FAQ saved!', 'success');
+}
+
+async function deleteTrekFaqItem(id) {
+  if (!confirm('Delete this FAQ?')) return;
+  await sbDelete('trek_faq', id);
+  var row = document.getElementById('tfrow_'+id);
+  if (row) row.remove();
+  toast('FAQ deleted', 'success');
+}
+
+function openFormModal() {
+  if (currentTab === 'upcoming') openUpcomingModal(null);
+  else if (currentTab === 'treks') openTrekEditorModal(null, [], [], []);
+  else if (currentTab === 'tours') openTourEditorModal(null, [], [], []);
+  else if (currentTab === 'corporate') openCorporateEditorModal(null, [], [], []);
+  else if (currentTab === 'blog') openBlogModal(null);
+  else if (currentTab === 'reviews') openReviewModal(null);
+  else if (currentTab === 'gallery') openGalleryModal(null);
+  else if (currentTab === 'heroimages') openHeroImageModal(null);
+  else if (currentTab === 'team') openTeamModal(null);
+  else if (currentTab === 'faq') openFaqModal(null);
+}
+
+function parseList(str) {
+  return str.split(/[\n,]/).map(function(s){ return s.trim(); }).filter(Boolean);
+}
+
+async function saveTrek(oldId) {
+  var id = val('tk_id').toLowerCase().replace(/\s+/g,'-');
+  if (!id)             { toast('Trek ID is required', 'error'); return; }
+  if (!val('tk_name')) { toast('Trek Name is required', 'error'); return; }
+
+  // Collect departure cities
+  var departure_cities = [];
+  ['Bangalore','Mangalore','Both'].forEach(function(c){
+    var el = document.getElementById('city_'+c);
+    if (el && el.checked) departure_cities.push(c);
+  });
+
+  var data = {
+    id: id,
+    name: val('tk_name'),
+    difficulty: val('tk_diff'),
+    distance: val('tk_dist'),
+    duration: val('tk_dur'),
+    location: val('tk_loc'),
+    price: parseInt(val('tk_price')) || 0,
+    advance_amount: parseInt(val('tk_advance')) || 1500,
+    hot_label: val('tk_hot'),
+    tags: parseList(val('tk_tags')),
+    description: val('tk_desc'),
+    inclusions: parseList(val('tk_incl')),
+    exclusions: parseList(val('tk_excl')),
+    image_url: val('tk_img'),
+    departure_cities: departure_cities,
+    active: document.getElementById('tk_active').classList.contains('on'),
+  };
+  try {
+    var res = await sbUpsert('treks', data, 'id');
+    if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); console.error(res); return; }
+    toast('Trek saved! ✓', 'success');
+    closeModal();
+    loadTreks();
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── TOURS & CORPORATE TRIPS (simple listings, same shape as each other) ──
+var SIMPLE_LISTINGS = {
+  tours: { table: 'tours', icon: '🚌', label: 'Tour Card' },
+  corporate: { table: 'corporate_trips', icon: '💼', label: 'Corporate Trip Card' }
+};
+
+async function loadSimpleListing(kind) {
+  var cfg = SIMPLE_LISTINGS[kind];
+  setLoading();
+  var rows = await sbFetch(cfg.table, 'order=sort_order');
+  if (!Array.isArray(rows)) { console.error(cfg.table + ' fetch error:', rows); rows = []; }
+  var html = '';
+  if (rows.length === 0) {
+    html = '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">'+cfg.icon+'</div><div class="empty-text">No '+cfg.label.toLowerCase()+'s yet. Click "+ Add New" to add your first one.</div></div></div></div>';
+  } else {
+    html = '<div class="card"><div class="table-wrap"><table><thead><tr>' +
+      '<th>Photo</th><th>Name</th><th>Location</th><th>Duration</th><th>Price</th><th>Status</th><th>Actions</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function(r) {
+      html += '<tr>' +
+        '<td>' + (r.image_url ? '<img src="'+esc(r.image_url)+'" class="img-preview" onerror="this.style.display=\'none\'">' : '—') + '</td>' +
+        '<td><strong>' + esc(r.name) + '</strong></td>' +
+        '<td>' + esc(r.location||'—') + '</td>' +
+        '<td>' + esc(r.duration||'—') + '</td>' +
+        '<td>₹' + (r.price||0).toLocaleString() + '</td>' +
+        '<td><span class="badge ' + (r.active ? 'badge-green' : 'badge-red') + '">' + (r.active ? 'Active' : 'Hidden') + '</span></td>' +
+        '<td><div style="display:flex;gap:6px">' +
+          '<button class="btn-sm btn-edit" onclick="' + (kind==='tours' ? "editTour('"+r.id+"')" : kind==='corporate' ? "editCorporate('"+r.id+"')" : "editSimpleListing('"+kind+"','"+r.id+"')") + '">Edit</button>' +
+          '<button class="btn-sm btn-del" onclick="deleteItem(\''+cfg.table+'\',\''+r.id+'\',function(){loadSimpleListing(\''+kind+'\')})">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+function loadTours() { loadSimpleListing('tours'); }
+function loadCorporate() { loadSimpleListing('corporate'); }
+
+async function editSimpleListing(kind, id) {
+  var cfg = SIMPLE_LISTINGS[kind];
+  var rows = await sbFetch(cfg.table, 'id=eq.' + id);
+  var r = rows[0];
+  editingId = id;
+  openSimpleListingModal(kind, r);
+}
+
+function openSimpleListingModal(kind, r) {
+  var cfg = SIMPLE_LISTINGS[kind];
+  var html = '<div class="form-grid">' +
+    fg(cfg.label + ' ID (unique, no spaces)', 'text', 'sl_id', r ? r.id : '', '', 'e.g. coorg-getaway') +
+    fg(cfg.label + ' Name', 'text', 'sl_name', r ? r.name : '', '', 'e.g. Coorg Getaway') +
+    fg('Location', 'text', 'sl_loc', r ? r.location : '', '', 'e.g. Coorg, KA') +
+    fg('Duration', 'text', 'sl_dur', r ? r.duration : '', '', 'e.g. 2D 1N') +
+    fg('Price (₹)', 'number', 'sl_price', r ? r.price : '', '', '4999') +
+    fg('Hot Label', 'text', 'sl_hot', r ? r.hot_label : '', '', 'e.g. Best Seller') +
+    '<div class="fg full"><label>Description</label>' +
+      '<textarea id="sl_desc" rows="3">' + esc(r ? r.description : '') + '</textarea>' +
+    '</div>' +
+    imageField('Main Image', 'sl_img', 'sl_imgprev', r ? r.image_url||'' : '') +
+    '</div>' +
+    '<div style="margin-top:1rem">' + toggle('sl_active', r ? r.active : true, 'Show on Website') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveSimpleListing(\''+kind+'\')">Save '+cfg.label+'</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+  openModal((editingId ? 'Edit ' : 'Add ') + cfg.label, html);
+}
+async function saveSimpleListing(kind) {
+  var cfg = SIMPLE_LISTINGS[kind];
+  var id = val('sl_id').toLowerCase().replace(/\s+/g,'-');
+  if (!id) { toast(cfg.label + ' ID is required', 'error'); return; }
+  if (!val('sl_name')) { toast(cfg.label + ' Name is required', 'error'); return; }
+  var data = {
+    id: id,
+    name: val('sl_name'),
+    location: val('sl_loc'),
+    duration: val('sl_dur'),
+    price: parseInt(val('sl_price')) || 0,
+    advance_amount: parseInt(val('sl_advance')) || 1500,
+    hot_label: val('sl_hot'),
+    description: val('sl_desc'),
+    image_url: val('sl_img'),
+    inclusions: parseList(val('sl_incl')),
+    exclusions: parseList(val('sl_excl')),
+    active: document.getElementById('sl_active').classList.contains('on'),
+  };
+  try {
+    var res = await sbUpsert(cfg.table, data, 'id');
+    if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); console.error(res); return; }
+    toast(cfg.label + ' saved! ✓', 'success');
+    closeModal();
+    loadSimpleListing(kind);
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── TOUR CARDS: FULL EDITOR (Details / Itinerary / Gallery / FAQ) — same pattern as Treks ──
+async function editTour(id) {
+  var rows = await sbFetch('tours', 'id=eq.' + id);
+  var r = rows[0];
+  editingId = id;
+  var [itinRows, galleryRows, faqRows] = await Promise.all([
+    sbFetch('tour_itinerary_events', 'tour_id=eq.' + id + '&order=sort_order'),
+    sbFetch('tour_gallery', 'tour_id=eq.' + id + '&order=sort_order'),
+    sbFetch('tour_faq', 'tour_id=eq.' + id + '&order=sort_order'),
+  ]);
+  openTourEditorModal(r, Array.isArray(itinRows)?itinRows:[], Array.isArray(galleryRows)?galleryRows:[], Array.isArray(faqRows)?faqRows:[]);
+}
+
+function openTourEditorModal(r, itinerary, gallery, faq) {
+  // ── TAB 1: DETAILS ──
+  var detailsHtml =
+    '<div class="form-grid">' +
+    fg('Tour ID (unique, no spaces)', 'text', 'sl_id', r ? r.id : '', '', 'e.g. coorg-coffee-trail') +
+    fg('Tour Name', 'text', 'sl_name', r ? r.name : '', '', 'e.g. Coorg Coffee Trail') +
+    fg('Location', 'text', 'sl_loc', r ? r.location : '', '', 'e.g. Coorg, KA') +
+    fg('Duration', 'text', 'sl_dur', r ? r.duration : '', '', 'e.g. 2D 1N') +
+    fg('Price (₹)', 'number', 'sl_price', r ? r.price : '', '', '4999') +
+    fg('Advance Amount (₹)', 'number', 'sl_advance', r ? (r.advance_amount != null ? r.advance_amount : 1500) : 1500, '', '1500') +
+    fg('Hot Label', 'text', 'sl_hot', r ? r.hot_label : '', '', 'e.g. Best Seller') +
+    '<div class="fg full"><label>Description</label>' +
+      '<textarea id="sl_desc" rows="3">' + esc(r ? r.description : '') + '</textarea>' +
+    '</div>' +
+    imageField('Main Image', 'sl_img', 'sl_imgprev', r ? r.image_url||'' : '') +
+    '</div>' +
+    '<div style="margin-top:1rem">' + toggle('sl_active', r ? r.active : true, 'Show on Website') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveSimpleListing(\'tours\')">Save Tour Details</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+
+  // ── TAB 2: ITINERARY ──
+  var itineraryHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📅 One card per day for <strong>' + esc(r ? r.name : 'this tour') + '</strong>. Activities and Key Activities: one item per line — each line becomes its own bullet/point on the site.' +
+    '</div>' +
+    '<div id="tourItinList">' +
+    (itinerary.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No itinerary added yet.</div>'
+      : itinerary.map(function(ev) {
+          return '<div style="border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:0.75rem;background:var(--cream)" id="tirow_'+ev.id+'">' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Day Label</label><input type="text" id="tidate_'+ev.id+'" value="'+esc(ev.event_date||'')+'" placeholder="e.g. Day 1" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Activities (one per line)</label><textarea id="tidesc_'+ev.id+'" rows="3" placeholder="Depart from Bangalore&#10;Reach Hampi, check into hotel" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white;resize:vertical">'+esc(ev.description||'')+'</textarea></div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem">' +
+              '<div class="fg" style="margin-bottom:0"><label>Accommodation</label><input type="text" id="tiaccom_'+ev.id+'" value="'+esc(ev.accommodation||'')+'" placeholder="e.g. Hotel near Hampi" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+              '<div class="fg" style="margin-bottom:0"><label>Meals</label><input type="text" id="timeals_'+ev.id+'" value="'+esc(ev.meals||'')+'" placeholder="e.g. Breakfast, Lunch" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+            '</div>' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Key Activities (one per line)</label><textarea id="tikey_'+ev.id+'" rows="2" placeholder="Visit Vittala Temple" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white;resize:vertical">'+esc(ev.key_activities||'')+'</textarea></div>' +
+            '<div style="display:flex;gap:8px">' +
+              '<button class="btn-sm btn-edit" onclick="saveTourItinItem(\''+ev.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteTourItinItem(\''+ev.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New Day</div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Day Label</label><input type="text" id="ti_new_date" placeholder="e.g. Day 1"></div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Activities (one per line)</label><textarea id="ti_new_desc" rows="3" placeholder="What happens this day..."></textarea></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem">' +
+        '<div class="fg" style="margin-bottom:0"><label>Accommodation</label><input type="text" id="ti_new_accom" placeholder="e.g. Hotel"></div>' +
+        '<div class="fg" style="margin-bottom:0"><label>Meals</label><input type="text" id="ti_new_meals" placeholder="e.g. Breakfast, Lunch"></div>' +
+      '</div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Key Activities (one per line)</label><textarea id="ti_new_key" rows="2" placeholder="Optional highlight..."></textarea></div>' +
+      '<div class="form-actions">' +
+        '<button class="btn-save" onclick="addTourItinItem(\''+esc(r ? r.id : '')+'\')">+ Add Day</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 3: GALLERY ──
+  var galleryHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📸 Add photos for the <strong>' + esc(r ? r.name : 'this tour') + '</strong> gallery. These appear on the tour detail page.' +
+    '</div>' +
+    '<div id="tourGalleryList">' +
+    (gallery.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No photos added yet.</div>'
+      : gallery.map(function(g) {
+          return '<div class="itin-row" id="tgalrow_'+g.id+'" style="grid-template-columns:60px 1fr auto;align-items:center">' +
+            (g.image_url ? '<img src="'+esc(g.image_url)+'" style="width:52px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">' : '<div style="width:52px;height:40px;background:var(--cream2);border-radius:6px"></div>') +
+            '<div style="display:flex;flex-direction:column;gap:4px">' +
+              '<input type="text" id="tgalurl_'+g.id+'" value="'+esc(g.image_url||'')+'" placeholder="Image URL..." style="padding:7px 10px;border:1px solid var(--border2);border-radius:6px;font-size:12px;background:var(--cream)">' +
+              '<input type="text" id="tgalcap_'+g.id+'" value="'+esc(g.caption||'')+'" placeholder="Caption (optional)..." style="padding:6px 10px;border:1px solid var(--border2);border-radius:6px;font-size:11px;background:var(--cream)">' +
+            '</div>' +
+            '<div style="display:flex;gap:5px">' +
+              '<button class="btn-sm btn-edit" onclick="saveTourGalleryItem(\''+g.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteTourGalleryItem(\''+g.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New Photo</div>' +
+      '<div class="form-grid">' +
+        imageField('Photo', 'tgal_new_url', 'tgal_new_prev', '') +
+        fg('Caption', 'text', 'tgal_new_cap', '', '', 'e.g. Coffee Estate Walk') +
+      '</div>' +
+      '<div class="form-actions" style="margin-top:0.75rem">' +
+        '<button class="btn-save" onclick="addTourGalleryItem(\''+esc(r ? r.id : '')+'\')">+ Add Photo</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 4: FAQ ──
+  var faqHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '❓ These FAQs appear on the <strong>' + esc(r ? r.name : 'this tour') + '</strong> detail page — specific to this tour.' +
+    '</div>' +
+    '<div id="tourFaqList">' +
+    (faq.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No FAQ items added yet.</div>'
+      : faq.map(function(f) {
+          return '<div style="border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:0.75rem;background:var(--cream)" id="tfaqrow_'+f.id+'">' +
+            '<div class="fg" style="margin-bottom:0.625rem"><label>Question</label><input type="text" id="tfaqq_'+f.id+'" value="'+esc(f.question||'')+'" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Answer</label><textarea id="tfaqa_'+f.id+'" rows="2" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white;resize:vertical">'+esc(f.answer||'')+'</textarea></div>' +
+            '<div style="display:flex;gap:8px">' +
+              '<button class="btn-sm btn-edit" onclick="saveTourFaqItem(\''+f.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteTourFaqItem(\''+f.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New FAQ</div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Question</label><input type="text" id="tfaq_new_q" placeholder="e.g. Is this a customizable itinerary?"></div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Answer</label><textarea id="tfaq_new_a" rows="3" placeholder="Type your answer here..."></textarea></div>' +
+      '<div class="form-actions">' +
+        '<button class="btn-save" onclick="addTourFaqItem(\''+esc(r ? r.id : '')+'\')">+ Add FAQ</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 5: INCLUSIONS & EXCLUSIONS ──
+  var inclExclHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📋 These show up as the "Inclusions & Exclusions" card on the tour page. One item per line — each line becomes its own bullet.' +
+    '</div>' +
+    '<div class="fg full"><label>Inclusions (one per line)</label>' +
+      '<textarea id="sl_incl" rows="6" placeholder="AC Transport&#10;Hotel Stay&#10;All Meals">' + (r && r.inclusions ? r.inclusions.join('\n') : '') + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Exclusions (one per line)</label>' +
+      '<textarea id="sl_excl" rows="6" placeholder="Personal Expenses&#10;Travel Insurance">' + (r && r.exclusions ? r.exclusions.join('\n') : '') + '</textarea>' +
+    '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveSimpleListing(\'tours\')">Save Inclusions & Exclusions</button>' +
+    '</div>';
+
+  // Build full modal with 5 tabs
+  var html =
+    '<div class="sub-tabs">' +
+      '<div class="sub-tab active" onclick="switchSubTab(this,\'toutab-details\')">✏️ Details</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'toutab-itin\')">📅 Itinerary</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'toutab-gallery\')">🖼️ Gallery</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'toutab-faq\')">❓ FAQ</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'toutab-inclexcl\')">📋 Inclusions & Exclusions</div>' +
+    '</div>' +
+    '<div id="toutab-details" class="sub-pane active">' + detailsHtml + '</div>' +
+    '<div id="toutab-itin" class="sub-pane">' + itineraryHtml + '</div>' +
+    '<div id="toutab-gallery" class="sub-pane">' + galleryHtml + '</div>' +
+    '<div id="toutab-faq" class="sub-pane">' + faqHtml + '</div>' +
+    '<div id="toutab-inclexcl" class="sub-pane">' + inclExclHtml + '</div>';
+
+  openModal((editingId ? 'Edit Tour Card — ' : 'Add Tour Card') + (r ? esc(r.name) : ''), html);
+}
+
+// Refresh the tour modal after an add, keeping it open on the given tab index
+async function refreshTourModal(tourId, tabIndex) {
+  var rows = await sbFetch('tours', 'id=eq.' + tourId);
+  var r = rows[0];
+  var [itinRows, galleryRows, faqRows] = await Promise.all([
+    sbFetch('tour_itinerary_events', 'tour_id=eq.' + tourId + '&order=sort_order'),
+    sbFetch('tour_gallery', 'tour_id=eq.' + tourId + '&order=sort_order'),
+    sbFetch('tour_faq', 'tour_id=eq.' + tourId + '&order=sort_order'),
+  ]);
+  closeModal();
+  editingId = tourId;
+  openTourEditorModal(r, Array.isArray(itinRows)?itinRows:[], Array.isArray(galleryRows)?galleryRows:[], Array.isArray(faqRows)?faqRows:[]);
+  setTimeout(function() {
+    var tabs = document.querySelectorAll('.sub-tab');
+    if (tabs[tabIndex]) tabs[tabIndex].click();
+  }, 50);
+}
+
+// ── TOUR ITINERARY CRUD ─────────────────────────────────────────
+async function addTourItinItem(tourId) {
+  var date = document.getElementById('ti_new_date').value.trim();
+  var desc = document.getElementById('ti_new_desc').value.trim();
+  var accom = document.getElementById('ti_new_accom').value.trim();
+  var meals = document.getElementById('ti_new_meals').value.trim();
+  var key = document.getElementById('ti_new_key').value.trim();
+  if (!desc) { toast('Activities are required', 'error'); return; }
+  var res = await sbInsert('tour_itinerary_events', { tour_id: tourId, event_date: date, description: desc, accommodation: accom, meals: meals, key_activities: key, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Day added!', 'success');
+  refreshTourModal(tourId, 1);
+}
+async function saveTourItinItem(id) {
+  var date = document.getElementById('tidate_'+id).value.trim();
+  var desc = document.getElementById('tidesc_'+id).value.trim();
+  var accom = document.getElementById('tiaccom_'+id).value.trim();
+  var meals = document.getElementById('timeals_'+id).value.trim();
+  var key = document.getElementById('tikey_'+id).value.trim();
+  var res = await sbUpdate('tour_itinerary_events', id, { event_date: date, description: desc, accommodation: accom, meals: meals, key_activities: key });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Day saved!', 'success');
+}
+async function deleteTourItinItem(id) {
+  if (!confirm('Delete this day?')) return;
+  await sbDelete('tour_itinerary_events', id);
+  var row = document.getElementById('tirow_'+id);
+  if (row) row.remove();
+  toast('Day deleted', 'success');
+}
+
+// ── TOUR GALLERY CRUD ───────────────────────────────────────────
+async function addTourGalleryItem(tourId) {
+  var url = document.getElementById('tgal_new_url').value.trim();
+  var cap = document.getElementById('tgal_new_cap').value.trim();
+  if (!url) { toast('Image URL is required', 'error'); return; }
+  var res = await sbInsert('tour_gallery', { tour_id: tourId, image_url: url, caption: cap, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Photo added!', 'success');
+  refreshTourModal(tourId, 2);
+}
+async function saveTourGalleryItem(id) {
+  var url = document.getElementById('tgalurl_'+id).value.trim();
+  var cap = document.getElementById('tgalcap_'+id).value.trim();
+  if (!url) { toast('Image URL is required', 'error'); return; }
+  var res = await sbUpdate('tour_gallery', id, { image_url: url, caption: cap });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Photo saved!', 'success');
+}
+async function deleteTourGalleryItem(id) {
+  if (!confirm('Delete this photo?')) return;
+  await sbDelete('tour_gallery', id);
+  var row = document.getElementById('tgalrow_'+id);
+  if (row) row.remove();
+  toast('Photo deleted', 'success');
+}
+
+// ── TOUR FAQ CRUD ────────────────────────────────────────────────
+async function addTourFaqItem(tourId) {
+  var q = document.getElementById('tfaq_new_q').value.trim();
+  var a = document.getElementById('tfaq_new_a').value.trim();
+  if (!q || !a) { toast('Question and answer are required', 'error'); return; }
+  var res = await sbInsert('tour_faq', { tour_id: tourId, question: q, answer: a, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('FAQ added!', 'success');
+  refreshTourModal(tourId, 3);
+}
+async function saveTourFaqItem(id) {
+  var q = document.getElementById('tfaqq_'+id).value.trim();
+  var a = document.getElementById('tfaqa_'+id).value.trim();
+  if (!q || !a) { toast('Question and answer are required', 'error'); return; }
+  var res = await sbUpdate('tour_faq', id, { question: q, answer: a });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('FAQ saved!', 'success');
+}
+async function deleteTourFaqItem(id) {
+  if (!confirm('Delete this FAQ?')) return;
+  await sbDelete('tour_faq', id);
+  var row = document.getElementById('tfaqrow_'+id);
+  if (row) row.remove();
+  toast('FAQ deleted', 'success');
+}
+
+// ── CORPORATE TRIP CARDS: FULL EDITOR (Details / Itinerary / Gallery / FAQ) — same pattern as Tours ──
+async function editCorporate(id) {
+  var rows = await sbFetch('corporate_trips', 'id=eq.' + id);
+  var r = rows[0];
+  editingId = id;
+  var [itinRows, galleryRows, faqRows] = await Promise.all([
+    sbFetch('corporate_itinerary_events', 'corporate_id=eq.' + id + '&order=sort_order'),
+    sbFetch('corporate_gallery', 'corporate_id=eq.' + id + '&order=sort_order'),
+    sbFetch('corporate_faq', 'corporate_id=eq.' + id + '&order=sort_order'),
+  ]);
+  openCorporateEditorModal(r, Array.isArray(itinRows)?itinRows:[], Array.isArray(galleryRows)?galleryRows:[], Array.isArray(faqRows)?faqRows:[]);
+}
+
+function openCorporateEditorModal(r, itinerary, gallery, faq) {
+  // ── TAB 1: DETAILS ──
+  var detailsHtml =
+    '<div class="form-grid">' +
+    fg('Corporate Trip ID (unique, no spaces)', 'text', 'sl_id', r ? r.id : '', '', 'e.g. coorg-corporate-offsite') +
+    fg('Corporate Trip Name', 'text', 'sl_name', r ? r.name : '', '', 'e.g. Coorg Corporate Offsite') +
+    fg('Location', 'text', 'sl_loc', r ? r.location : '', '', 'e.g. Coorg, KA') +
+    fg('Duration', 'text', 'sl_dur', r ? r.duration : '', '', 'e.g. 2D 1N') +
+    fg('Price (₹)', 'number', 'sl_price', r ? r.price : '', '', '6499') +
+    fg('Advance Amount (₹)', 'number', 'sl_advance', r ? (r.advance_amount != null ? r.advance_amount : 1500) : 1500, '', '1500') +
+    fg('Hot Label', 'text', 'sl_hot', r ? r.hot_label : '', '', 'e.g. Popular with Teams') +
+    '<div class="fg full"><label>Description</label>' +
+      '<textarea id="sl_desc" rows="3">' + esc(r ? r.description : '') + '</textarea>' +
+    '</div>' +
+    imageField('Main Image', 'sl_img', 'sl_imgprev', r ? r.image_url||'' : '') +
+    '</div>' +
+    '<div style="margin-top:1rem">' + toggle('sl_active', r ? r.active : true, 'Show on Website') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveSimpleListing(\'corporate\')">Save Corporate Trip Details</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+
+  // ── TAB 2: ITINERARY ──
+  var itineraryHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📅 One card per day for <strong>' + esc(r ? r.name : 'this offsite') + '</strong>. Activities and Key Activities: one item per line — each line becomes its own bullet/point on the site.' +
+    '</div>' +
+    '<div id="corpItinList">' +
+    (itinerary.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No itinerary added yet.</div>'
+      : itinerary.map(function(ev) {
+          return '<div style="border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:0.75rem;background:var(--cream)" id="cirow_'+ev.id+'">' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Day Label</label><input type="text" id="cidate_'+ev.id+'" value="'+esc(ev.event_date||'')+'" placeholder="e.g. Day 1" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Activities (one per line)</label><textarea id="cidesc_'+ev.id+'" rows="3" placeholder="Depart from Bangalore&#10;Arrive resort, check-in" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white;resize:vertical">'+esc(ev.description||'')+'</textarea></div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem">' +
+              '<div class="fg" style="margin-bottom:0"><label>Accommodation</label><input type="text" id="ciaccom_'+ev.id+'" value="'+esc(ev.accommodation||'')+'" placeholder="e.g. Resort near Coorg" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+              '<div class="fg" style="margin-bottom:0"><label>Meals</label><input type="text" id="cimeals_'+ev.id+'" value="'+esc(ev.meals||'')+'" placeholder="e.g. Breakfast, Lunch" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+            '</div>' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Key Activities (one per line)</label><textarea id="cikey_'+ev.id+'" rows="2" placeholder="Team building session" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white;resize:vertical">'+esc(ev.key_activities||'')+'</textarea></div>' +
+            '<div style="display:flex;gap:8px">' +
+              '<button class="btn-sm btn-edit" onclick="saveCorpItinItem(\''+ev.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteCorpItinItem(\''+ev.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New Day</div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Day Label</label><input type="text" id="ci_new_date" placeholder="e.g. Day 1"></div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Activities (one per line)</label><textarea id="ci_new_desc" rows="3" placeholder="What happens this day..."></textarea></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem">' +
+        '<div class="fg" style="margin-bottom:0"><label>Accommodation</label><input type="text" id="ci_new_accom" placeholder="e.g. Resort"></div>' +
+        '<div class="fg" style="margin-bottom:0"><label>Meals</label><input type="text" id="ci_new_meals" placeholder="e.g. Breakfast, Lunch"></div>' +
+      '</div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Key Activities (one per line)</label><textarea id="ci_new_key" rows="2" placeholder="Optional highlight..."></textarea></div>' +
+      '<div class="form-actions">' +
+        '<button class="btn-save" onclick="addCorpItinItem(\''+esc(r ? r.id : '')+'\')">+ Add Day</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 3: GALLERY ──
+  var galleryHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📸 Add photos for the <strong>' + esc(r ? r.name : 'this offsite') + '</strong> gallery. These appear on the corporate trip detail page.' +
+    '</div>' +
+    '<div id="corpGalleryList">' +
+    (gallery.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No photos added yet.</div>'
+      : gallery.map(function(g) {
+          return '<div class="itin-row" id="cgalrow_'+g.id+'" style="grid-template-columns:60px 1fr auto;align-items:center">' +
+            (g.image_url ? '<img src="'+esc(g.image_url)+'" style="width:52px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">' : '<div style="width:52px;height:40px;background:var(--cream2);border-radius:6px"></div>') +
+            '<div style="display:flex;flex-direction:column;gap:4px">' +
+              '<input type="text" id="cgalurl_'+g.id+'" value="'+esc(g.image_url||'')+'" placeholder="Image URL..." style="padding:7px 10px;border:1px solid var(--border2);border-radius:6px;font-size:12px;background:var(--cream)">' +
+              '<input type="text" id="cgalcap_'+g.id+'" value="'+esc(g.caption||'')+'" placeholder="Caption (optional)..." style="padding:6px 10px;border:1px solid var(--border2);border-radius:6px;font-size:11px;background:var(--cream)">' +
+            '</div>' +
+            '<div style="display:flex;gap:5px">' +
+              '<button class="btn-sm btn-edit" onclick="saveCorpGalleryItem(\''+g.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteCorpGalleryItem(\''+g.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New Photo</div>' +
+      '<div class="form-grid">' +
+        imageField('Photo', 'cgal_new_url', 'cgal_new_prev', '') +
+        fg('Caption', 'text', 'cgal_new_cap', '', '', 'e.g. Team Building Session') +
+      '</div>' +
+      '<div class="form-actions" style="margin-top:0.75rem">' +
+        '<button class="btn-save" onclick="addCorpGalleryItem(\''+esc(r ? r.id : '')+'\')">+ Add Photo</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 4: FAQ ──
+  var faqHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '❓ These FAQs appear on the <strong>' + esc(r ? r.name : 'this offsite') + '</strong> detail page — specific to this corporate trip.' +
+    '</div>' +
+    '<div id="corpFaqList">' +
+    (faq.length === 0
+      ? '<div style="color:var(--ink3);font-size:13px;font-style:italic;padding:1rem 0">No FAQ items added yet.</div>'
+      : faq.map(function(f) {
+          return '<div style="border:1px solid var(--border);border-radius:8px;padding:1rem;margin-bottom:0.75rem;background:var(--cream)" id="cfaqrow_'+f.id+'">' +
+            '<div class="fg" style="margin-bottom:0.625rem"><label>Question</label><input type="text" id="cfaqq_'+f.id+'" value="'+esc(f.question||'')+'" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white"></div>' +
+            '<div class="fg" style="margin-bottom:0.75rem"><label>Answer</label><textarea id="cfaqa_'+f.id+'" rows="2" style="padding:8px 12px;border:1px solid var(--border2);border-radius:6px;font-size:13px;width:100%;background:white;resize:vertical">'+esc(f.answer||'')+'</textarea></div>' +
+            '<div style="display:flex;gap:8px">' +
+              '<button class="btn-sm btn-edit" onclick="saveCorpFaqItem(\''+f.id+'\')">Save</button>' +
+              '<button class="btn-sm btn-del" onclick="deleteCorpFaqItem(\''+f.id+'\')">Delete</button>' +
+            '</div>' +
+          '</div>';
+        }).join('')) +
+    '</div>' +
+    '<div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border)">' +
+      '<div style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem;font-weight:400">Add New FAQ</div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Question</label><input type="text" id="cfaq_new_q" placeholder="e.g. What group sizes do you cater to?"></div>' +
+      '<div class="fg" style="margin-bottom:0.75rem"><label>Answer</label><textarea id="cfaq_new_a" rows="3" placeholder="Type your answer here..."></textarea></div>' +
+      '<div class="form-actions">' +
+        '<button class="btn-save" onclick="addCorpFaqItem(\''+esc(r ? r.id : '')+'\')">+ Add FAQ</button>' +
+      '</div>' +
+    '</div>';
+
+  // ── TAB 5: INCLUSIONS & EXCLUSIONS ──
+  var inclExclHtml =
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📋 These show up as the "Inclusions & Exclusions" card on the corporate trip page. One item per line — each line becomes its own bullet.' +
+    '</div>' +
+    '<div class="fg full"><label>Inclusions (one per line)</label>' +
+      '<textarea id="sl_incl" rows="6" placeholder="AC Transport&#10;Resort Stay&#10;All Meals&#10;Team Activities">' + (r && r.inclusions ? r.inclusions.join('\n') : '') + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Exclusions (one per line)</label>' +
+      '<textarea id="sl_excl" rows="6" placeholder="Personal Expenses&#10;Alcoholic Beverages">' + (r && r.exclusions ? r.exclusions.join('\n') : '') + '</textarea>' +
+    '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveSimpleListing(\'corporate\')">Save Inclusions & Exclusions</button>' +
+    '</div>';
+
+  // Build full modal with 5 tabs
+  var html =
+    '<div class="sub-tabs">' +
+      '<div class="sub-tab active" onclick="switchSubTab(this,\'coptab-details\')">✏️ Details</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'coptab-itin\')">📅 Itinerary</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'coptab-gallery\')">🖼️ Gallery</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'coptab-faq\')">❓ FAQ</div>' +
+      '<div class="sub-tab" onclick="switchSubTab(this,\'coptab-inclexcl\')">📋 Inclusions & Exclusions</div>' +
+    '</div>' +
+    '<div id="coptab-details" class="sub-pane active">' + detailsHtml + '</div>' +
+    '<div id="coptab-itin" class="sub-pane">' + itineraryHtml + '</div>' +
+    '<div id="coptab-gallery" class="sub-pane">' + galleryHtml + '</div>' +
+    '<div id="coptab-faq" class="sub-pane">' + faqHtml + '</div>' +
+    '<div id="coptab-inclexcl" class="sub-pane">' + inclExclHtml + '</div>';
+
+  openModal((editingId ? 'Edit Corporate Trip Card — ' : 'Add Corporate Trip Card') + (r ? esc(r.name) : ''), html);
+}
+
+// Refresh the corporate modal after an add, keeping it open on the given tab index
+async function refreshCorporateModal(corpId, tabIndex) {
+  var rows = await sbFetch('corporate_trips', 'id=eq.' + corpId);
+  var r = rows[0];
+  var [itinRows, galleryRows, faqRows] = await Promise.all([
+    sbFetch('corporate_itinerary_events', 'corporate_id=eq.' + corpId + '&order=sort_order'),
+    sbFetch('corporate_gallery', 'corporate_id=eq.' + corpId + '&order=sort_order'),
+    sbFetch('corporate_faq', 'corporate_id=eq.' + corpId + '&order=sort_order'),
+  ]);
+  closeModal();
+  editingId = corpId;
+  openCorporateEditorModal(r, Array.isArray(itinRows)?itinRows:[], Array.isArray(galleryRows)?galleryRows:[], Array.isArray(faqRows)?faqRows:[]);
+  setTimeout(function() {
+    var tabs = document.querySelectorAll('.sub-tab');
+    if (tabs[tabIndex]) tabs[tabIndex].click();
+  }, 50);
+}
+
+// ── CORPORATE ITINERARY CRUD ────────────────────────────────────
+async function addCorpItinItem(corpId) {
+  var date = document.getElementById('ci_new_date').value.trim();
+  var desc = document.getElementById('ci_new_desc').value.trim();
+  var accom = document.getElementById('ci_new_accom').value.trim();
+  var meals = document.getElementById('ci_new_meals').value.trim();
+  var key = document.getElementById('ci_new_key').value.trim();
+  if (!desc) { toast('Activities are required', 'error'); return; }
+  var res = await sbInsert('corporate_itinerary_events', { corporate_id: corpId, event_date: date, description: desc, accommodation: accom, meals: meals, key_activities: key, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Day added!', 'success');
+  refreshCorporateModal(corpId, 1);
+}
+async function saveCorpItinItem(id) {
+  var date = document.getElementById('cidate_'+id).value.trim();
+  var desc = document.getElementById('cidesc_'+id).value.trim();
+  var accom = document.getElementById('ciaccom_'+id).value.trim();
+  var meals = document.getElementById('cimeals_'+id).value.trim();
+  var key = document.getElementById('cikey_'+id).value.trim();
+  var res = await sbUpdate('corporate_itinerary_events', id, { event_date: date, description: desc, accommodation: accom, meals: meals, key_activities: key });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Day saved!', 'success');
+}
+async function deleteCorpItinItem(id) {
+  if (!confirm('Delete this day?')) return;
+  await sbDelete('corporate_itinerary_events', id);
+  var row = document.getElementById('cirow_'+id);
+  if (row) row.remove();
+  toast('Itinerary row deleted', 'success');
+}
+
+// ── CORPORATE GALLERY CRUD ──────────────────────────────────────
+async function addCorpGalleryItem(corpId) {
+  var url = document.getElementById('cgal_new_url').value.trim();
+  var cap = document.getElementById('cgal_new_cap').value.trim();
+  if (!url) { toast('Image URL is required', 'error'); return; }
+  var res = await sbInsert('corporate_gallery', { corporate_id: corpId, image_url: url, caption: cap, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Photo added!', 'success');
+  refreshCorporateModal(corpId, 2);
+}
+async function saveCorpGalleryItem(id) {
+  var url = document.getElementById('cgalurl_'+id).value.trim();
+  var cap = document.getElementById('cgalcap_'+id).value.trim();
+  if (!url) { toast('Image URL is required', 'error'); return; }
+  var res = await sbUpdate('corporate_gallery', id, { image_url: url, caption: cap });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('Photo saved!', 'success');
+}
+async function deleteCorpGalleryItem(id) {
+  if (!confirm('Delete this photo?')) return;
+  await sbDelete('corporate_gallery', id);
+  var row = document.getElementById('cgalrow_'+id);
+  if (row) row.remove();
+  toast('Photo deleted', 'success');
+}
+
+// ── CORPORATE FAQ CRUD ───────────────────────────────────────────
+async function addCorpFaqItem(corpId) {
+  var q = document.getElementById('cfaq_new_q').value.trim();
+  var a = document.getElementById('cfaq_new_a').value.trim();
+  if (!q || !a) { toast('Question and answer are required', 'error'); return; }
+  var res = await sbInsert('corporate_faq', { corporate_id: corpId, question: q, answer: a, sort_order: 99 });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('FAQ added!', 'success');
+  refreshCorporateModal(corpId, 3);
+}
+async function saveCorpFaqItem(id) {
+  var q = document.getElementById('cfaqq_'+id).value.trim();
+  var a = document.getElementById('cfaqa_'+id).value.trim();
+  if (!q || !a) { toast('Question and answer are required', 'error'); return; }
+  var res = await sbUpdate('corporate_faq', id, { question: q, answer: a });
+  if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); return; }
+  toast('FAQ saved!', 'success');
+}
+async function deleteCorpFaqItem(id) {
+  if (!confirm('Delete this FAQ?')) return;
+  await sbDelete('corporate_faq', id);
+  var row = document.getElementById('cfaqrow_'+id);
+  if (row) row.remove();
+  toast('FAQ deleted', 'success');
+}
+
+// ── ITINERARIES ───────────────────────────────────────────────
+async function loadItineraries() {
+  setLoading();
+  var treks = await sbFetch('treks', 'order=sort_order&select=id,name');
+  if (!Array.isArray(treks) || treks.length === 0) {
+    document.getElementById('mainContent').innerHTML = '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">🗓️</div><div class="empty-text">Add treks first, then manage their itineraries here.</div></div></div></div>';
+    return;
+  }
+  var html = '<div class="card"><div class="card-head"><div class="card-title">Select a Trek to Edit Itinerary</div></div>' +
+    '<div class="card-body"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px">';
+  treks.forEach(function(t) {
+    html += '<button onclick="loadItinForTrek(\'' + t.id + '\',\'' + esc(t.name) + '\')" ' +
+      'style="padding:14px 18px;background:var(--cream);border:1px solid var(--border);border-radius:8px;text-align:left;cursor:pointer;transition:all 0.2s;font-family:var(--head);font-size:15px;color:var(--teal);font-weight:400" ' +
+      'onmouseover="this.style.background=\'var(--sage3)\'" onmouseout="this.style.background=\'var(--cream)\'">' +
+      esc(t.name) + '</button>';
+  });
+  html += '</div></div></div><div id="itinEditor"></div>';
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function loadItinForTrek(trekId, trekName) {
+  var days = await sbFetch('itinerary_events', 'trek_id=eq.' + trekId + '&order=sort_order');
+  if (!Array.isArray(days)) days = [];
+
+  var html = '<div class="card" style="margin-top:1.25rem">' +
+    '<div class="card-head">' +
+      '<div class="card-title">✏️ ' + esc(trekName) + ' — Itinerary</div>' +
+      '<button class="btn-add" onclick="addItinDay(\'' + trekId + '\')">+ Add Day</button>' +
+    '</div>' +
+    '<div class="card-body">' +
+      '<p style="font-size:12px;color:var(--ink3);margin-bottom:1rem">One card per day. Activities and Key Activities: one item per line — each line becomes its own bullet/point on the site.</p>' +
+      '<div id="itinRows">';
+
+  days.forEach(function(d) { html += itinRowHTML(d); });
+
+  html += '</div>' +
+      '<div style="margin-top:1rem;display:flex;gap:10px">' +
+        '<button class="btn-save" onclick="saveAllItin(\'' + trekId + '\')">Save All Changes</button>' +
+        '<button class="btn-cancel" onclick="document.getElementById(\'itinEditor\').innerHTML=\'\'">Close</button>' +
+      '</div>' +
+    '</div></div>';
+
+  document.getElementById('itinEditor').innerHTML = html;
+  document.getElementById('itinEditor').scrollIntoView({ behavior: 'smooth' });
+}
+
+function itinRowHTML(d) {
+  var id = d.id;
+  return '<div class="itin-row" id="irow_' + id + '" style="display:block;padding:1.25rem;border:1px solid var(--border);border-radius:8px;margin-bottom:1rem;background:var(--cream)">' +
+    '<div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:0.75rem">' +
+      '<div class="fg" style="flex:1;margin-bottom:0"><label>Day Label</label><input type="text" id="idate_' + id + '" value="' + esc(d.event_date) + '" placeholder="e.g. Day 1"></div>' +
+      '<div class="itin-actions" style="display:flex;gap:6px">' +
+        '<button class="btn-up" onclick="moveItinRow(\'' + id + '\',-1)" title="Move up">↑</button>' +
+        '<button class="btn-dn" onclick="moveItinRow(\'' + id + '\',1)" title="Move down">↓</button>' +
+        '<button class="btn-sm btn-del" onclick="deleteItinRow(\'' + id + '\')" style="padding:4px 10px">✕ Delete Day</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="fg" style="margin-bottom:0.75rem"><label>Activities (one per line)</label><textarea id="idesc_' + id + '" rows="4" placeholder="Visit Upper Lake view point&#10;Visit Vattakanal Falls&#10;Have lunch">' + esc(d.description) + '</textarea></div>' +
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:0.75rem">' +
+      '<div class="fg" style="margin-bottom:0"><label>Accommodation</label><input type="text" id="iaccom_' + id + '" value="' + esc(d.accommodation) + '" placeholder="e.g. Homestay"></div>' +
+      '<div class="fg" style="margin-bottom:0"><label>Meals</label><input type="text" id="imeals_' + id + '" value="' + esc(d.meals) + '" placeholder="e.g. Breakfast, Lunch, Dinner"></div>' +
+    '</div>' +
+    '<div class="fg" style="margin-bottom:0"><label>Key Activities (one per line)</label><textarea id="ikey_' + id + '" rows="2" placeholder="Visit Kodaikanal lake for Boating">' + esc(d.key_activities) + '</textarea></div>' +
+  '</div>';
+}
+
+async function addItinDay(trekId) {
+  var data = { trek_id: trekId, event_date: '', event_time: '', description: '', accommodation: '', meals: '', key_activities: '', sort_order: 999 };
+  var res = await sbInsert('itinerary_events', data);
+  var newRow = Array.isArray(res) ? res[0] : res;
+  if (newRow && newRow.id) {
+    var container = document.getElementById('itinRows');
+    var div = document.createElement('div');
+    div.innerHTML = itinRowHTML({ id: newRow.id, event_date:'', description:'', accommodation:'', meals:'', key_activities:'' });
+    container.appendChild(div.firstChild);
+    toast('Day added — fill in details and save', 'success');
+  }
+}
+
+async function deleteItinRow(id) {
+  if (!confirm('Delete this day?')) return;
+  await sbDelete('itinerary_events', id);
+  var el = document.getElementById('irow_' + id);
+  if (el) el.remove();
+  toast('Day deleted', 'success');
+}
+
+function moveItinRow(id, dir) {
+  var container = document.getElementById('itinRows');
+  var row = document.getElementById('irow_' + id);
+  if (!row) return;
+  if (dir === -1 && row.previousElementSibling) {
+    container.insertBefore(row, row.previousElementSibling);
+  } else if (dir === 1 && row.nextElementSibling) {
+    container.insertBefore(row.nextElementSibling, row);
+  }
+}
+
+async function saveAllItin(trekId) {
+  var rows = document.querySelectorAll('#itinRows .itin-row');
+  var updates = [];
+  rows.forEach(function(row, i) {
+    var id = row.id.replace('irow_', '');
+    updates.push(sbUpdate('itinerary_events', id, {
+      event_date: document.getElementById('idate_' + id).value.trim(),
+      description: document.getElementById('idesc_' + id).value.trim(),
+      accommodation: document.getElementById('iaccom_' + id).value.trim(),
+      meals: document.getElementById('imeals_' + id).value.trim(),
+      key_activities: document.getElementById('ikey_' + id).value.trim(),
+      sort_order: i
+    }));
+  });
+  await Promise.all(updates);
+  toast('Itinerary saved successfully!', 'success');
+}
+
+// ── BLOG ──────────────────────────────────────────────────────
+async function loadBlog() {
+  setLoading();
+  var rows = await sbFetch('blog_posts', 'order=created_at.desc');
+  if (!Array.isArray(rows)) rows = [];
+  var html = '<div class="stats-bar">' +
+    '<div class="stat-card"><div class="stat-val">' + rows.length + '</div><div class="stat-lbl">Total Posts</div></div>' +
+    '<div class="stat-card"><div class="stat-val">' + rows.filter(function(r){return r.published}).length + '</div><div class="stat-lbl">Published</div></div>' +
+    '<div class="stat-card"><div class="stat-val">' + rows.filter(function(r){return !r.published}).length + '</div><div class="stat-lbl">Drafts</div></div>' +
+    '</div>';
+  if (rows.length === 0) {
+    html += '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">📝</div><div class="empty-text">No blog posts yet. Start writing to boost SEO!</div></div></div></div>';
+  } else {
+    html += '<div class="card"><div class="table-wrap"><table><thead><tr>' +
+      '<th>Cover</th><th>Title</th><th>Category</th><th>Author</th><th>Date</th><th>Status</th><th>Actions</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function(r) {
+      var date = r.published_at ? new Date(r.published_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) : '—';
+      html += '<tr>' +
+        '<td>' + (r.cover_image ? '<img src="'+esc(r.cover_image)+'" class="img-preview" onerror="this.style.display=\'none\'">' : '—') + '</td>' +
+        '<td><strong>' + esc(r.title) + '</strong><br><span style="font-size:11px;color:var(--ink3)">/blog/' + esc(r.slug) + '</span></td>' +
+        '<td>' + (r.category ? '<span class="badge badge-sage">'+esc(r.category)+'</span>' : '—') + '</td>' +
+        '<td>' + esc(r.author||'—') + '</td>' +
+        '<td style="white-space:nowrap">' + date + '</td>' +
+        '<td><span class="badge ' + (r.published ? 'badge-green' : 'badge-red') + '">' + (r.published ? 'Published' : 'Draft') + '</span></td>' +
+        '<td><div style="display:flex;gap:6px">' +
+          '<button class="btn-sm btn-edit" onclick="editBlog(\'' + r.id + '\')">Edit</button>' +
+          '<button class="btn-sm btn-del" onclick="deleteItem(\'blog_posts\',\'' + r.id + '\',loadBlog)">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function editBlog(id) {
+  var rows = await sbFetch('blog_posts', 'id=eq.' + id);
+  var r = rows[0]; editingId = id; openBlogModal(r);
+}
+
+function openBlogModal(r) {
+  var html = '<div class="sub-tabs">' +
+    '<div class="sub-tab active" onclick="switchSubTab(this,\'btab-content\')">Content</div>' +
+    '<div class="sub-tab" onclick="switchSubTab(this,\'btab-seo\')">SEO</div>' +
+    '</div>' +
+    '<div id="btab-content" class="sub-pane active">' +
+    '<div class="form-grid">' +
+    fg('Title', 'text', 'bl_title', r ? r.title : '', '', 'Post title...', 'oninput="autoSlug()"') +
+    fg('Slug (URL)', 'text', 'bl_slug', r ? r.slug : '', '', 'auto-generated-from-title') +
+    fg('Category', 'select', 'bl_cat', r ? r.category : '', 'Trek Guide|Travel Tips|Eco Tourism|News|Gear & Tips') +
+    fg('Author', 'text', 'bl_author', r ? r.author : 'TravelinKarnataka™ Team', '', 'Author name') +
+    imageField('Cover Image', 'bl_img', 'bl_imgprev', r ? r.cover_image||'' : '') +
+    fg('Tags (comma separated)', 'text', 'bl_tags', r ? (r.tags||[]).join(', ') : '', '', 'nethravathi, monsoon, western ghats') +
+    '<div class="fg full" style="margin-top:1rem">' +
+      '<label>Excerpt (shown on listing page)</label>' +
+      '<textarea id="bl_excerpt" rows="2" placeholder="Short summary of the post...">' + esc(r ? r.excerpt||'' : '') + '</textarea>' +
+    '</div>' +
+    '<div style="margin-top:1rem">' +
+      '<label style="font-size:10px;color:var(--ink3);text-transform:uppercase;letter-spacing:1.5px;display:block;margin-bottom:8px">Article Content</label>' +
+      '<div id="bl_editor"></div>' +
+    '</div>' +
+    '</div>' +
+    '<div id="btab-seo" class="sub-pane">' +
+    '<div class="form-grid">' +
+    fg('Meta Title', 'text', 'bl_mtitle', r ? r.meta_title||'' : '', '', 'Post Title | TravelinKarnataka™') +
+    fg('Focus Keyword', 'text', 'bl_keyword', r ? r.focus_keyword||'' : '', '', 'e.g. nethravathi trek from bangalore') +
+    '<div class="fg full"><label>Meta Description (155 chars)</label>' +
+      '<textarea id="bl_mdesc" rows="3" maxlength="155" placeholder="Short description for Google search results...">' + esc(r ? r.meta_description||'' : '') + '</textarea>' +
+      '<div class="hint">Appears in Google search results — keep under 155 characters</div>' +
+    '</div>' +
+    '</div>' +
+    '</div>' +
+    '<div style="display:flex;gap:1rem;margin-top:1.25rem;flex-wrap:wrap;align-items:center">' +
+      toggle('bl_published', r ? r.published : false, 'Publish Post') +
+    '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveBlog()">Save Post</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+  openModal(editingId ? 'Edit Blog Post' : 'New Blog Post', html);
+  // Init Quill
+  setTimeout(function() {
+    quillEditor = new Quill('#bl_editor', {
+      theme: 'snow',
+      modules: { toolbar: [
+        [{ header: [2, 3, false] }],
+        ['bold', 'italic', 'underline'],
+        [{ list: 'ordered' }, { list: 'bullet' }],
+        ['link', 'blockquote'],
+        ['clean']
+      ]}
+    });
+    if (r && r.content) quillEditor.root.innerHTML = r.content;
+  }, 100);
+}
+
+function autoSlug() {
+  var title = val('bl_title');
+  var slug = title.toLowerCase().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+  document.getElementById('bl_slug').value = slug;
+}
+
+async function saveBlog() {
+  var content = quillEditor ? quillEditor.root.innerHTML : '';
+  var title = val('bl_title');
+  var slug = val('bl_slug');
+  if (!title || !slug) { toast('Title and slug are required', 'error'); return; }
+  var data = {
+    title: title,
+    slug: slug,
+    cover_image: val('bl_img'),
+    category: val('bl_cat'),
+    author: val('bl_author') || 'TravelinKarnataka™ Team',
+    excerpt: val('bl_excerpt'),
+    content: content,
+    tags: val('bl_tags').split(',').map(function(s){return s.trim()}).filter(Boolean),
+    meta_title: val('bl_mtitle') || title + ' | TravelinKarnataka™',
+    meta_description: val('bl_mdesc'),
+    focus_keyword: val('bl_keyword'),
+    published: document.getElementById('bl_published').classList.contains('on'),
+  };
+  try {
+    var res;
+    if (editingId) res = await sbUpdate('blog_posts', editingId, data);
+    else           res = await sbInsert('blog_posts', data);
+    if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); console.error(res); return; }
+    toast(editingId ? 'Post updated!' : 'Post published!', 'success');
+    closeModal(); loadBlog();
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── REVIEWS ───────────────────────────────────────────────────
+async function loadReviews() {
+  setLoading();
+  var rows = await sbFetch('reviews', 'order=sort_order');
+  if (!Array.isArray(rows)) rows = [];
+  var html = '';
+  if (rows.length === 0) {
+    html = '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">⭐</div><div class="empty-text">No reviews yet.</div></div></div></div>';
+  } else {
+    html = '<div class="card"><div class="table-wrap"><table><thead><tr>' +
+      '<th>Name</th><th>Role / Trek</th><th>Review</th><th>Stars</th><th>Status</th><th>Actions</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function(r) {
+      html += '<tr>' +
+        '<td><strong>' + esc(r.name) + '</strong></td>' +
+        '<td>' + esc(r.role||'—') + '</td>' +
+        '<td style="max-width:280px;font-style:italic;font-size:12px">' + esc((r.review_text||'').substring(0,100)) + '...</td>' +
+        '<td>' + '★'.repeat(r.stars||5) + '</td>' +
+        '<td><span class="badge ' + (r.active ? 'badge-green' : 'badge-red') + '">' + (r.active ? 'Visible' : 'Hidden') + '</span></td>' +
+        '<td><div style="display:flex;gap:6px">' +
+          '<button class="btn-sm btn-edit" onclick="editReview(\'' + r.id + '\')">Edit</button>' +
+          '<button class="btn-sm btn-del" onclick="deleteItem(\'reviews\',\'' + r.id + '\',loadReviews)">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function editReview(id) {
+  var rows = await sbFetch('reviews', 'id=eq.' + id);
+  var r = rows[0]; editingId = id; openReviewModal(r);
+}
+
+function openReviewModal(r) {
+  var html = '<div class="form-grid">' +
+    fg('Name', 'text', 'rv_name', r ? r.name : '', '', 'Reviewer name') +
+    fg('Role / Trek', 'text', 'rv_role', r ? r.role||'' : '', '', 'e.g. Nethravathi Trek · Verified') +
+    fg('Stars', 'select', 'rv_stars', r ? r.stars : 5, '5|4|3|2|1') +
+    fg('Avatar Letter', 'text', 'rv_av', r ? r.avatar_letter||'' : '', '', 'e.g. R') +
+    '<div class="fg full"><label>Review Text</label>' +
+      '<textarea id="rv_text" rows="4">' + esc(r ? r.review_text||'' : '') + '</textarea>' +
+    '</div>' +
+    '</div>' +
+    '<div style="margin-top:1rem">' + toggle('rv_active', r ? r.active : true, 'Show on Website') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveReview()">Save Review</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+  openModal(editingId ? 'Edit Review' : 'Add Review', html);
+}
+
+async function saveReview() {
+  var data = {
+    name: val('rv_name'),
+    role: val('rv_role'),
+    review_text: val('rv_text'),
+    stars: parseInt(val('rv_stars')) || 5,
+    avatar_letter: val('rv_av') || val('rv_name').charAt(0).toUpperCase(),
+    active: document.getElementById('rv_active').classList.contains('on'),
+  };
+  if (!data.name || !data.review_text) { toast('Name and review are required', 'error'); return; }
+  try {
+    var res;
+    if (editingId) res = await sbUpdate('reviews', editingId, data);
+    else           res = await sbInsert('reviews', data);
+    if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); console.error(res); return; }
+    toast(editingId ? 'Review updated!' : 'Review added!', 'success');
+    closeModal(); loadReviews();
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── GALLERY ───────────────────────────────────────────────────
+async function loadGallery() {
+  setLoading();
+  var rows = await sbFetch('gallery', 'order=sort_order');
+  if (!Array.isArray(rows)) rows = [];
+  var html = '';
+  if (rows.length === 0) {
+    html = '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">🖼️</div><div class="empty-text">No gallery images yet.</div></div></div></div>';
+  } else {
+    html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem">';
+    rows.forEach(function(r) {
+      html += '<div class="card" style="margin:0">' +
+        '<div style="height:140px;background:var(--cream2);border-radius:var(--r) var(--r) 0 0;overflow:hidden">' +
+          (r.image_url ? '<img src="'+esc(r.image_url)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background=\'var(--sage3)\'">' : '') +
+        '</div>' +
+        '<div class="card-body" style="padding:1rem">' +
+          '<div style="font-weight:400;font-size:14px;color:var(--teal);font-family:var(--head)">' + esc(r.caption||'No caption') + '</div>' +
+          '<div style="font-size:11px;color:var(--ink3);margin-top:3px">' + esc(r.sub_caption||'') + '</div>' +
+          '<div style="display:flex;gap:6px;margin-top:0.75rem">' +
+            '<span class="badge ' + (r.active ? 'badge-green' : 'badge-red') + '">' + (r.active ? 'Visible' : 'Hidden') + '</span>' +
+            '<span class="badge badge-sage">' + esc(r.size||'normal') + '</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;margin-top:0.75rem">' +
+            '<button class="btn-sm btn-edit" onclick="editGallery(\'' + r.id + '\')">Edit</button>' +
+            '<button class="btn-sm btn-del" onclick="deleteItem(\'gallery\',\'' + r.id + '\',loadGallery)">Delete</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+    html += '</div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function editGallery(id) {
+  var rows = await sbFetch('gallery', 'id=eq.' + id);
+  var r = rows[0]; editingId = id; openGalleryModal(r);
+}
+
+function openGalleryModal(r) {
+  var html = '<div class="form-grid">' +
+    imageField('Gallery Image', 'gl_img', 'gl_imgprev', r ? r.image_url||'' : '') +
+    fg('Caption', 'text', 'gl_cap', r ? r.caption||'' : '', '', 'e.g. Nethravathi') +
+    fg('Sub Caption', 'text', 'gl_sub', r ? r.sub_caption||'' : '', '', 'e.g. Rolling Grasslands · Monsoon Magic') +
+    fg('Size', 'select', 'gl_size', r ? r.size||'normal' : 'normal', 'normal|big|wide') +
+    '</div>' +
+    '<div style="margin-top:1rem">' + toggle('gl_active', r ? r.active : true, 'Show in Gallery') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveGallery()">Save Image</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+  openModal(editingId ? 'Edit Gallery Image' : 'Add Gallery Image', html);
+}
+
+async function saveGallery() {
+  var data = {
+    image_url: val('gl_img'),
+    caption: val('gl_cap'),
+    sub_caption: val('gl_sub'),
+    size: val('gl_size'),
+    active: document.getElementById('gl_active').classList.contains('on'),
+  };
+  if (!data.image_url) { toast('Image URL is required', 'error'); return; }
+  try {
+    var res;
+    if (editingId) res = await sbUpdate('gallery', editingId, data);
+    else           res = await sbInsert('gallery', data);
+    if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); console.error(res); return; }
+    toast(editingId ? 'Image updated!' : 'Image added!', 'success');
+    closeModal(); loadGallery();
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── HERO IMAGES (homepage Hero banner rotation) ─────────────────
+async function loadHeroImages() {
+  setLoading();
+  var rows = await sbFetch('hero_images', 'order=sort_order');
+  if (!Array.isArray(rows)) rows = [];
+  var html = '';
+  if (rows.length === 0) {
+    html = '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">🌄</div><div class="empty-text">No hero images yet. The homepage banner falls back to a default photo until you add some here.</div></div></div></div>';
+  } else {
+    html = '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1rem">'+
+      '🌄 These photos rotate on the homepage Hero banner, one every 3 seconds. Add as many as you like.' +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem">';
+    rows.forEach(function(r) {
+      html += '<div class="card" style="margin:0">' +
+        '<div style="height:140px;background:var(--cream2);border-radius:var(--r) var(--r) 0 0;overflow:hidden">' +
+          (r.image_url ? '<img src="'+esc(r.image_url)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background=\'var(--sage3)\'">' : '') +
+        '</div>' +
+        '<div class="card-body" style="padding:1rem">' +
+          '<div style="display:flex;gap:6px">' +
+            '<span class="badge ' + (r.active ? 'badge-green' : 'badge-red') + '">' + (r.active ? 'Visible' : 'Hidden') + '</span>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;margin-top:0.75rem">' +
+            '<button class="btn-sm btn-edit" onclick="editHeroImage(\'' + r.id + '\')">Edit</button>' +
+            '<button class="btn-sm btn-del" onclick="deleteItem(\'hero_images\',\'' + r.id + '\',loadHeroImages)">Delete</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+    html += '</div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function editHeroImage(id) {
+  var rows = await sbFetch('hero_images', 'id=eq.' + id);
+  var r = rows[0]; editingId = id; openHeroImageModal(r);
+}
+
+function openHeroImageModal(r) {
+  var html = '<div class="form-grid">' +
+    imageField('Hero Photo', 'hi_img', 'hi_imgprev', r ? r.image_url||'' : '') +
+    '</div>' +
+    '<div style="margin-top:1rem">' + toggle('hi_active', r ? r.active : true, 'Show in Hero Rotation') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveHeroImage()">Save Photo</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+  openModal(editingId ? 'Edit Hero Photo' : 'Add Hero Photo', html);
+}
+
+async function saveHeroImage() {
+  var data = {
+    image_url: val('hi_img'),
+    active: document.getElementById('hi_active').classList.contains('on'),
+  };
+  if (!data.image_url) { toast('Image URL is required', 'error'); return; }
+  try {
+    var res;
+    if (editingId) res = await sbUpdate('hero_images', editingId, data);
+    else           res = await sbInsert('hero_images', data);
+    if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); console.error(res); return; }
+    toast(editingId ? 'Hero photo updated!' : 'Hero photo added!', 'success');
+    closeModal(); loadHeroImages();
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── TEAM MEMBERS (About Us page "Meet the Core Team") ───────────
+async function loadTeam() {
+  setLoading();
+  var rows = await sbFetch('about_team', 'order=sort_order');
+  if (!Array.isArray(rows)) rows = [];
+  var html = '';
+  if (rows.length === 0) {
+    html = '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">👥</div><div class="empty-text">No team members added yet. The About Us page shows placeholder photos and names until you add your real team here.</div></div></div></div>';
+  } else {
+    html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem">';
+    rows.forEach(function(r) {
+      html += '<div class="card" style="margin:0">' +
+        '<div style="height:140px;background:var(--cream2);border-radius:var(--r) var(--r) 0 0;overflow:hidden">' +
+          (r.photo_url ? '<img src="'+esc(r.photo_url)+'" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.style.background=\'var(--sage3)\'">' : '') +
+        '</div>' +
+        '<div class="card-body" style="padding:1rem">' +
+          '<div style="font-weight:700;color:var(--ink)">' + esc(r.name) + '</div>' +
+          '<div style="font-size:12px;color:var(--ink3);margin-bottom:0.5rem">' + esc(r.role) + '</div>' +
+          '<span class="badge ' + (r.active ? 'badge-green' : 'badge-red') + '">' + (r.active ? 'Visible' : 'Hidden') + '</span>' +
+          '<div style="display:flex;gap:6px;margin-top:0.75rem">' +
+            '<button class="btn-sm btn-edit" onclick="editTeamMember(\'' + r.id + '\')">Edit</button>' +
+            '<button class="btn-sm btn-del" onclick="deleteItem(\'about_team\',\'' + r.id + '\',loadTeam)">Delete</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+    html += '</div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function editTeamMember(id) {
+  var rows = await sbFetch('about_team', 'id=eq.' + id);
+  var r = rows[0]; editingId = id; openTeamModal(r);
+}
+
+function openTeamModal(r) {
+  var html = '<div class="form-grid">' +
+    fg('Name', 'text', 'tm_name', r ? r.name : '', '', 'e.g. Priya Sharma') +
+    fg('Role', 'text', 'tm_role', r ? r.role : '', '', 'e.g. Founder & CEO') +
+    '</div>' +
+    imageField('Photo', 'tm_photo', 'tm_photoprev', r ? r.photo_url||'' : '') +
+    '<div style="margin-top:1rem">' + toggle('tm_active', r ? r.active : true, 'Show on About Us Page') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveTeamMember()">Save Team Member</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+  openModal(editingId ? 'Edit Team Member' : 'Add Team Member', html);
+}
+
+async function saveTeamMember() {
+  var data = {
+    name: val('tm_name'),
+    role: val('tm_role'),
+    photo_url: val('tm_photo'),
+    active: document.getElementById('tm_active').classList.contains('on'),
+  };
+  if (!data.name) { toast('Name is required', 'error'); return; }
+  try {
+    var res;
+    if (editingId) res = await sbUpdate('about_team', editingId, data);
+    else           res = await sbInsert('about_team', data);
+    if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); console.error(res); return; }
+    toast(editingId ? 'Team member updated!' : 'Team member added!', 'success');
+    closeModal(); loadTeam();
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── FAQ ───────────────────────────────────────────────────────
+async function loadFaq() {
+  setLoading();
+  var rows = await sbFetch('faq', 'order=sort_order');
+  if (!Array.isArray(rows)) rows = [];
+  var html = '';
+  if (rows.length === 0) {
+    html = '<div class="card"><div class="card-body"><div class="empty"><div class="empty-icon">❓</div><div class="empty-text">No FAQ items yet.</div></div></div></div>';
+  } else {
+    html = '<div class="card"><div class="table-wrap"><table><thead><tr>' +
+      '<th>#</th><th>Question</th><th>Answer Preview</th><th>Status</th><th>Order</th><th>Actions</th>' +
+      '</tr></thead><tbody>';
+    rows.forEach(function(r, i) {
+      html += '<tr>' +
+        '<td style="color:var(--ink3)">' + (i+1) + '</td>' +
+        '<td><strong>' + esc(r.question) + '</strong></td>' +
+        '<td style="max-width:260px;font-size:12px;color:var(--ink3)">' + esc((r.answer||'').substring(0,80)) + '...</td>' +
+        '<td><span class="badge ' + (r.active ? 'badge-green' : 'badge-red') + '">' + (r.active ? 'Visible' : 'Hidden') + '</span></td>' +
+        '<td><div style="display:flex;gap:4px">' +
+          '<button class="btn-up" onclick="moveFaq(\'' + r.id + '\',-1,' + r.sort_order + ')">↑</button>' +
+          '<button class="btn-dn" onclick="moveFaq(\'' + r.id + '\',1,' + r.sort_order + ')">↓</button>' +
+        '</div></td>' +
+        '<td><div style="display:flex;gap:6px">' +
+          '<button class="btn-sm btn-edit" onclick="editFaq(\'' + r.id + '\')">Edit</button>' +
+          '<button class="btn-sm btn-del" onclick="deleteItem(\'faq\',\'' + r.id + '\',loadFaq)">Delete</button>' +
+        '</div></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  }
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+async function moveFaq(id, dir, currentOrder) {
+  await sbUpdate('faq', id, { sort_order: currentOrder + dir });
+  loadFaq();
+}
+
+async function editFaq(id) {
+  var rows = await sbFetch('faq', 'id=eq.' + id);
+  var r = rows[0]; editingId = id; openFaqModal(r);
+}
+
+function openFaqModal(r) {
+  var html = '<div class="form-grid">' +
+    '<div class="fg full"><label>Question</label>' +
+      '<input type="text" id="fq_q" value="' + esc(r ? r.question||'' : '') + '" placeholder="How early should I book?">' +
+    '</div>' +
+    '<div class="fg full"><label>Answer</label>' +
+      '<textarea id="fq_a" rows="5">' + esc(r ? r.answer||'' : '') + '</textarea>' +
+    '</div>' +
+    '</div>' +
+    '<div style="margin-top:1rem">' + toggle('fq_active', r ? r.active : true, 'Show on Website') + '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn-save" onclick="saveFaq()">Save FAQ</button>' +
+      '<button class="btn-cancel" onclick="closeModal()">Cancel</button>' +
+    '</div>';
+  openModal(editingId ? 'Edit FAQ' : 'Add FAQ', html);
+}
+
+async function saveFaq() {
+  var data = {
+    question: val('fq_q'),
+    answer: val('fq_a'),
+    active: document.getElementById('fq_active').classList.contains('on'),
+  };
+  if (!data.question || !data.answer) { toast('Question and answer are required', 'error'); return; }
+  try {
+    var res;
+    if (editingId) res = await sbUpdate('faq', editingId, data);
+    else           res = await sbInsert('faq', data);
+    if (res && res.code) { toast('Error: ' + (res.message||res.code), 'error'); console.error(res); return; }
+    toast(editingId ? 'FAQ updated!' : 'FAQ added!', 'success');
+    closeModal(); loadFaq();
+  } catch(e) { toast('Network error: ' + e.message, 'error'); console.error(e); }
+}
+
+// ── SETTINGS ──────────────────────────────────────────────────
+async function loadSettings() {
+  setLoading();
+  var rows = await sbFetch('settings', '');
+  if (!Array.isArray(rows)) rows = [];
+  var s = {};
+  rows.forEach(function(r) { s[r.key] = r.value; });
+
+  var html = '<div class="sub-tabs">' +
+    '<div class="sub-tab active" onclick="switchSubTab(this,\'stab-hero\')">🖼️ Hero Banner</div>' +
+    '<div class="sub-tab" onclick="switchSubTab(this,\'stab-general\')">🔧 General</div>' +
+    '<div class="sub-tab" onclick="switchSubTab(this,\'stab-cancel\')">📋 Cancellation Policy</div>' +
+    '<div class="sub-tab" onclick="switchSubTab(this,\'stab-about\')">📄 About Page</div>' +
+    '</div>' +
+
+    '<div id="stab-hero" class="sub-pane active">' +
+    '<div class="hero-preview" id="heroPreview" style="background-image:linear-gradient(170deg,rgba(15,28,18,0.7),rgba(26,53,32,0.5)),url(\'' + esc(s.hero_image_url||'') + '\')">' +
+      '<div class="hero-preview-text">' +
+        '<div class="hp-eyebrow" id="hp_eyebrow_prev">' + esc(s.hero_eyebrow||'') + '</div>' +
+        '<div class="hp-title">' +
+          '<span id="hp_h1_prev">' + esc(s.hero_headline_1||'') + '</span> ' +
+          '<em id="hp_h2_prev">' + esc(s.hero_headline_2||'') + '</em><br>' +
+          '<span id="hp_h3_prev">' + esc(s.hero_headline_3||'') + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="form-grid">' +
+    imageField('Hero Background Image', 's_hero_img', 's_hero_imgprev', s.hero_image_url||'') +
+    fg('Eyebrow Text', 'text', 's_eyebrow', s.hero_eyebrow||'', '', 'Mangalore & Bangalore · Est. 2017', 'oninput="updateHeroPreview()"') +
+    fg('Headline Line 1', 'text', 's_h1', s.hero_headline_1||'', '', 'Into the', 'oninput="updateHeroPreview()"') +
+    fg('Headline Line 2 (italic · gold)', 'text', 's_h2', s.hero_headline_2||'', '', 'Western', 'oninput="updateHeroPreview()"') +
+    fg('Headline Line 3', 'text', 's_h3', s.hero_headline_3||'', '', 'Ghats', 'oninput="updateHeroPreview()"') +
+    '<div class="fg full"><label>Subtext</label>' +
+      '<textarea id="s_sub" rows="2">' + esc(s.hero_subtext||'') + '</textarea>' +
+    '</div>' +
+    fg('Button 1 Text', 'text', 's_btn1', s.hero_btn1_text||'', '', 'Explore Treks') +
+    fg('Button 1 Link', 'text', 's_btn1l', s.hero_btn1_link||'', '', '#treks') +
+    fg('Button 2 Text', 'text', 's_btn2', s.hero_btn2_text||'', '', 'WhatsApp Us') +
+    '</div>' +
+    '<div style="margin-top:1.25rem"><strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Stats Bar</strong></div>' +
+    '<div class="form-grid" style="margin-top:0.75rem">' +
+    fg('Stat 1 Value', 'text', 's_s1v', s.hero_stat1_val||'', '', '4.9★') +
+    fg('Stat 1 Label', 'text', 's_s1l', s.hero_stat1_label||'', '', 'Google Rating · 858 Reviews') +
+    fg('Stat 2 Value', 'text', 's_s2v', s.hero_stat2_val||'', '', '42K') +
+    fg('Stat 2 Label', 'text', 's_s2l', s.hero_stat2_label||'', '', 'Instagram Followers') +
+    fg('Stat 3 Value', 'text', 's_s3v', s.hero_stat3_val||'', '', '₹2,999') +
+    fg('Stat 3 Label', 'text', 's_s3l', s.hero_stat3_label||'', '', 'Treks From · All Inclusive') +
+    fg('Stat 4 Value', 'text', 's_s4v', s.hero_stat4_val||'', '', '7+') +
+    fg('Stat 4 Label', 'text', 's_s4l', s.hero_stat4_label||'', '', 'Years of Eco Trekking') +
+    '</div>' +
+    '<div class="form-actions"><button class="btn-save" onclick="saveSettings(\'hero\')">Save Hero Settings</button></div>' +
+    '</div>' +
+
+    '<div id="stab-general" class="sub-pane">' +
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '🖼️ This logo replaces the icon in the top-left corner of every page — home, treks, tours, corporate trips, blog, and the cancellation policy page.' +
+    '</div>' +
+    '<div class="form-grid">' +
+    imageField('Site Logo', 's_logo', 's_logoprev', s.general_logo_url||'') +
+    fg('Primary Phone', 'text', 's_ph1', s.general_phone1||'', '', '8618452658') +
+    fg('Alternate Phone', 'text', 's_ph2', s.general_phone2||'', '', '6364864099') +
+    fg('WhatsApp Number', 'text', 's_wa', s.general_whatsapp||'', '', '8618452658') +
+    fg('Instagram Handle', 'text', 's_ig', s.general_instagram||'', '', 'mt.kinetics') +
+    '<div class="fg full"><label>Office Address</label>' +
+      '<textarea id="s_addr" rows="2">' + esc(s.general_address||'') + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Ticker Text</label>' +
+      '<textarea id="s_ticker" rows="2">' + esc(s.general_ticker||'') + '</textarea>' +
+      '<div class="hint">Scrolling banner at top of website — separate items with ·</div>' +
+    '</div>' +
+    '</div>' +
+    '<div class="form-actions"><button class="btn-save" onclick="saveSettings(\'general\')">Save General Settings</button></div>' +
+    '</div>' +
+
+    '<div id="stab-cancel" class="sub-pane">' +
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📋 This content drives the Cancellation Policy page, linked from every trek, tour, and corporate trip page.' +
+    '</div>' +
+    '<strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Refund Schedule (4 tiers)</strong>' +
+    [1,2,3,4].map(function(n){
+      var def = [
+        {lbl:'Upto 30 Days',pct:'95',bs:'Yes',cc:'5% of the Trip Amount',ba:'Refunded with 5% deduction of the amount paid',ra:'Cancellation charge (5% of amount paid) — advance paid'},
+        {lbl:'29–15 Days',pct:'70',bs:'Yes',cc:'30% of the Trip Amount',ba:'Refund (30% of total trip amount is deducted)',ra:'Cancellation charge (30% of total trip amount) — advance paid'},
+        {lbl:'14–7 Days',pct:'40',bs:'Yes',cc:'60% of the Trip Amount',ba:'Refund (60% of total trip amount is deducted)',ra:'Cancellation charge (60% of total trip amount) — advance paid'},
+        {lbl:'6–0 Days',pct:'0',bs:'No',cc:'100% of the Trip Amount',ba:'No Refund',ra:'Cancellation charge (100% of total trip amount) — advance paid'},
+      ][n-1];
+      return '<div style="border:1px solid var(--border);border-radius:8px;padding:1rem;margin:0.75rem 0;background:var(--cream)">' +
+        '<div style="font-size:11px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.75rem">Tier ' + n + '</div>' +
+        '<div class="form-grid">' +
+          fg('Column Label', 'text', 'cp_t'+n+'_label', s['cp_tier'+n+'_label']||def.lbl, '', def.lbl) +
+          fg('Refund %', 'text', 'cp_t'+n+'_pct', s['cp_tier'+n+'_pct']||def.pct, '', def.pct) +
+          fg('Batch Shifting Allowed', 'text', 'cp_t'+n+'_batchshift', s['cp_tier'+n+'_batchshift']||def.bs, '', 'Yes or No') +
+          fg('Cancellation Charge', 'text', 'cp_t'+n+'_charge', s['cp_tier'+n+'_charge']||def.cc, '', def.cc) +
+          fg('Booking Amount', 'text', 'cp_t'+n+'_booking', s['cp_tier'+n+'_booking']||def.ba, '', def.ba) +
+          fg('Remaining Amount', 'text', 'cp_t'+n+'_remaining', s['cp_tier'+n+'_remaining']||def.ra, '', def.ra) +
+        '</div>' +
+      '</div>';
+    }).join('') +
+    '<div style="margin-top:1.5rem"><strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Notice Boxes</strong></div>' +
+    '<div class="fg full" style="margin-top:0.75rem"><label>GST Notice</label>' +
+      '<textarea id="cp_gst" rows="2">' + esc(s.cp_gst_note||'Any GST charged on any transaction will not be refunded.') + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Pending Refund Notice</label>' +
+      '<textarea id="cp_pending" rows="2">' + esc(s.cp_pending_note||'Any refund pending on your booking will be credited to the same mode of payment through which you paid, within 5–7 working days after the refund is initiated.') + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Bypass Policy Notice</label>' +
+      '<textarea id="cp_bypass" rows="2">' + esc(s.cp_bypass_note||'Any and all cancellation policies are superseded by the Emergency Case Cancellation Policy in case of situations such as war, pandemics, force majeure, or similar extraordinary events affecting the trip region.') + '</textarea>' +
+    '</div>' +
+    '<div style="margin-top:1.5rem"><strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Full Policy Text</strong></div>' +
+    '<div class="fg full" style="margin-top:0.75rem"><label>Intro Paragraphs (one per line)</label>' +
+      '<textarea id="cp_intro" rows="5">' + esc(s.cp_intro||'At TravelinKarnataka, your safety is our highest priority. We rarely cancel or suspend a trek or trip. However, in exceptional circumstances where conducting it safely is not possible, we may be forced to cancel or modify the itinerary.\nIf a trek or trip is cancelled by TravelinKarnataka due to force majeure, natural calamities, forest department restrictions, government orders, wildlife movement, political unrest, road closures, pandemics, or any other unforeseen situation that compromises the safety of the group, participants will receive a TravelinKarnataka Credit Voucher equivalent to the amount paid.\nThe voucher can be used to book any TravelinKarnataka trek, tour, or trip within 12 months from the date of issue.') + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Important Note 1</label>' +
+      '<textarea id="cp_note1" rows="3">' + esc(s.cp_note1||"If the entire group is required to abandon the trek or trip after it has commenced due to unforeseen circumstances such as extreme weather, trail damage, withdrawal of forest permissions, government restrictions, or any other safety-related reason, no refund or voucher will be issued, as the trip has already been operationally conducted.") + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Important Note 2 — Intro Line</label>' +
+      '<input type="text" id="cp_note2_intro" value="' + esc(s.cp_note2_intro||"No refund, voucher, or transfer will be provided if a participant is unable to complete the trek or trip due to personal reasons, including but not limited to:") + '">' +
+    '</div>' +
+    '<div class="fg full"><label>Important Note 2 — Reasons (one per line)</label>' +
+      '<textarea id="cp_note2_items" rows="5">' + esc(s.cp_note2_items||"Insufficient fitness or inability to maintain the group's pace.\nIllness, injury, altitude sickness, dehydration, or any medical condition.\nViolation of trip rules, including consumption of alcohol, smoking, use of prohibited substances, or misconduct.\nVoluntarily choosing to discontinue the trek or trip.\nAny other personal reason requiring early exit.") + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Closing Statement</label>' +
+      '<textarea id="cp_closing" rows="2">' + esc(s.cp_closing||'By booking a trek, tour, or corporate trip with TravelinKarnataka, you acknowledge and agree to this Cancellation Policy.') + '</textarea>' +
+    '</div>' +
+    '<div class="form-actions"><button class="btn-save" onclick="saveSettings(\'cancel\')">Save Cancellation Policy</button></div>' +
+    '</div>' +
+
+    '<div id="stab-about" class="sub-pane">' +
+    '<div style="background:var(--sage3);border:1px solid var(--sage2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--teal);margin-bottom:1.25rem">'+
+      '📄 Every section of the About Us page is editable here.' +
+    '</div>' +
+
+    '<strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Hero</strong>' +
+    '<div class="form-grid" style="margin-top:0.75rem">' +
+      fg('Hero Title', 'text', 'ab_hero_title', s.ab_hero_title||'Showcasing the Best of Karnataka', '', 'Showcasing the Best of Karnataka') +
+    '</div>' +
+    '<div class="fg full"><label>Hero Subtitle</label>' +
+      '<textarea id="ab_hero_sub" rows="2">' + esc(s.ab_hero_sub||"We're a Bengaluru-based team helping people discover Karnataka's treks, heritage sites, hill stations, and nature escapes — one weekend at a time.") + '</textarea>' +
+    '</div>' +
+
+    '<div style="margin-top:1.5rem"><strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Mission & Vision</strong></div>' +
+    '<div class="form-grid" style="margin-top:0.75rem">' +
+      fg('Mission Title', 'text', 'ab_mission_title', s.ab_mission_title||'Our Mission', '', 'Our Mission') +
+      fg('Vision Title', 'text', 'ab_vision_title', s.ab_vision_title||'Our Vision', '', 'Our Vision') +
+    '</div>' +
+    '<div class="fg full"><label>Mission Text</label>' +
+      '<textarea id="ab_mission_text" rows="3">' + esc(s.ab_mission_text||"To make Karnataka's trails, hills, and heritage sites accessible and enjoyable for everyone — solo travelers, groups, and corporate teams alike — with safety and organization at the core of every trip.") + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Mission Bullet Points (one per line)</label>' +
+      '<textarea id="ab_mission_points" rows="3">' + esc(s.ab_mission_points||"Promote sustainable, low-impact tourism practices\nSupport local homestays, guides, and communities\nKeep every trip safe, well-planned, and accessible") + '</textarea>' +
+    '</div>' +
+    '<div class="fg full"><label>Vision Text</label>' +
+      '<textarea id="ab_vision_text" rows="3">' + esc(s.ab_vision_text||"To become the go-to name for exploring Karnataka — expanding across more destinations, deepening our corporate offsite offerings, and helping more people discover trails they'd never have found on their own.") + '</textarea>' +
+    '</div>' +
+
+    '<div style="margin-top:1.5rem"><strong style="font-family:var(--head);font-size:15px;color:var(--teal)">What We Offer (category cards)</strong></div>' +
+    [1,2,3,4].map(function(n){
+      var def = [
+        {t:'Treks', d:'Sunrise treks, night treks, and Western Ghats expeditions from Bangalore'},
+        {t:'Tours', d:'Heritage circuits, coffee trails, and beach getaways across Karnataka'},
+        {t:'Corporate Trips', d:'Offsites and team-building experiences planned end-to-end'},
+        {t:'Trail Diaries', d:"Guides, stories, and tips from the trails we've explored"},
+      ][n-1];
+      return '<div class="form-grid" style="margin-top:0.75rem">' +
+        fg('Card '+n+' Title', 'text', 'ab_cat'+n+'_title', s['ab_cat'+n+'_title']||def.t, '', def.t) +
+        fg('Card '+n+' Description', 'text', 'ab_cat'+n+'_desc', s['ab_cat'+n+'_desc']||def.d, '', def.d) +
+      '</div>';
+    }).join('') +
+
+    '<div style="margin-top:1.5rem"><strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Our Story</strong></div>' +
+    '<div class="fg full" style="margin-top:0.75rem"><label>Story Paragraphs (one per line)</label>' +
+      '<textarea id="ab_story" rows="5">' + esc(s.ab_story||"TravelinKarnataka started with a simple idea: Karnataka has some of South India's best trekking trails, heritage sites, and hill stations — many of them just a weekend away from Bangalore — and getting to them safely, affordably, and without the hassle of planning shouldn't be complicated.\nWhat began as organizing trips for friends and small groups has grown into a full-fledged operation covering treks, heritage tours, coastal getaways, and corporate offsites across the state — each one planned with the same attention to safety, logistics, and local knowledge as the very first trip.") + '</textarea>' +
+      '<div class="hint">Each line becomes its own paragraph on the page.</div>' +
+    '</div>' +
+
+    '<div style="margin-top:1.5rem"><strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Core Values</strong></div>' +
+    [1,2,3].map(function(n){
+      var def = [
+        {t:'Adventure', x:'We believe every trip is a chance to discover something new — a trail, a view, a story worth telling.'},
+        {t:'Sustainability', x:"We're mindful of the places we visit — minimal impact, responsible group sizes, and respect for local ecosystems."},
+        {t:'Community', x:'We work with local guides, homestays, and communities — every trip supports the places we take you to.'},
+      ][n-1];
+      return '<div class="form-grid" style="margin-top:0.75rem">' +
+        fg('Value '+n+' Title', 'text', 'ab_val'+n+'_title', s['ab_val'+n+'_title']||def.t, '', def.t) +
+      '</div>' +
+      '<div class="fg full"><label>Value '+n+' Text</label>' +
+        '<textarea id="ab_val'+n+'_text" rows="2">' + esc(s['ab_val'+n+'_text']||def.x) + '</textarea>' +
+      '</div>';
+    }).join('') +
+
+    '<div style="margin-top:1.5rem"><strong style="font-family:var(--head);font-size:15px;color:var(--teal)">Bottom CTA</strong></div>' +
+    '<div class="form-grid" style="margin-top:0.75rem">' +
+      fg('CTA Title', 'text', 'ab_cta_title', s.ab_cta_title||'Ready for Your Next Adventure?', '', 'Ready for Your Next Adventure?') +
+    '</div>' +
+    '<div class="fg full"><label>CTA Subtitle</label>' +
+      '<textarea id="ab_cta_sub" rows="2">' + esc(s.ab_cta_sub||'Explore our treks, tours, and corporate trips — or just drop us a message on WhatsApp.') + '</textarea>' +
+    '</div>' +
+
+    '<div class="form-actions"><button class="btn-save" onclick="saveSettings(\'about\')">Save About Page</button></div>' +
+    '</div>';
+
+  document.getElementById('mainContent').innerHTML = html;
+}
+
+function updateHeroPreview() {
+  var imgEl = document.getElementById('s_hero_img');
+  var img = imgEl ? imgEl.value : '';
+  var prev = document.getElementById('heroPreview');
+  if (img && prev) prev.style.backgroundImage = 'linear-gradient(170deg,rgba(15,28,18,0.7),rgba(26,53,32,0.5)),url(' + img + ')';
+  var eyEl = document.getElementById('s_eyebrow');
+  var h1El = document.getElementById('s_h1');
+  var h2El = document.getElementById('s_h2');
+  var h3El = document.getElementById('s_h3');
+  if (eyEl) { var ep = document.getElementById('hp_eyebrow_prev'); if(ep) ep.textContent = eyEl.value; }
+  if (h1El) { var h1p = document.getElementById('hp_h1_prev'); if(h1p) h1p.textContent = h1El.value; }
+  if (h2El) { var h2p = document.getElementById('hp_h2_prev'); if(h2p) h2p.textContent = h2El.value; }
+  if (h3El) { var h3p = document.getElementById('hp_h3_prev'); if(h3p) h3p.textContent = h3El.value; }
+}
+
+async function saveSettings(group) {
+  var pairs = [];
+  if (group === 'hero') {
+    pairs = [
+      ['hero_image_url', val('s_hero_img')],
+      ['hero_eyebrow', val('s_eyebrow')],
+      ['hero_headline_1', val('s_h1')],
+      ['hero_headline_2', val('s_h2')],
+      ['hero_headline_3', val('s_h3')],
+      ['hero_subtext', val('s_sub')],
+      ['hero_btn1_text', val('s_btn1')],
+      ['hero_btn1_link', val('s_btn1l')],
+      ['hero_btn2_text', val('s_btn2')],
+      ['hero_stat1_val', val('s_s1v')], ['hero_stat1_label', val('s_s1l')],
+      ['hero_stat2_val', val('s_s2v')], ['hero_stat2_label', val('s_s2l')],
+      ['hero_stat3_val', val('s_s3v')], ['hero_stat3_label', val('s_s3l')],
+      ['hero_stat4_val', val('s_s4v')], ['hero_stat4_label', val('s_s4l')],
+    ];
+  } else if (group === 'general') {
+    pairs = [
+      ['general_logo_url', val('s_logo')],
+      ['general_phone1', val('s_ph1')],
+      ['general_phone2', val('s_ph2')],
+      ['general_whatsapp', val('s_wa')],
+      ['general_instagram', val('s_ig')],
+      ['general_address', val('s_addr')],
+      ['general_ticker', val('s_ticker')],
+    ];
+  } else if (group === 'cancel') {
+    pairs = [];
+    [1,2,3,4].forEach(function(n){
+      pairs.push(['cp_tier'+n+'_label', val('cp_t'+n+'_label')]);
+      pairs.push(['cp_tier'+n+'_pct', val('cp_t'+n+'_pct')]);
+      pairs.push(['cp_tier'+n+'_batchshift', val('cp_t'+n+'_batchshift')]);
+      pairs.push(['cp_tier'+n+'_charge', val('cp_t'+n+'_charge')]);
+      pairs.push(['cp_tier'+n+'_booking', val('cp_t'+n+'_booking')]);
+      pairs.push(['cp_tier'+n+'_remaining', val('cp_t'+n+'_remaining')]);
+    });
+    pairs.push(['cp_gst_note', val('cp_gst')]);
+    pairs.push(['cp_pending_note', val('cp_pending')]);
+    pairs.push(['cp_bypass_note', val('cp_bypass')]);
+    pairs.push(['cp_intro', val('cp_intro')]);
+    pairs.push(['cp_note1', val('cp_note1')]);
+    pairs.push(['cp_note2_intro', val('cp_note2_intro')]);
+    pairs.push(['cp_note2_items', val('cp_note2_items')]);
+    pairs.push(['cp_closing', val('cp_closing')]);
+  } else if (group === 'about') {
+    pairs = [
+      ['ab_hero_title', val('ab_hero_title')],
+      ['ab_hero_sub', val('ab_hero_sub')],
+      ['ab_mission_title', val('ab_mission_title')],
+      ['ab_vision_title', val('ab_vision_title')],
+      ['ab_mission_text', val('ab_mission_text')],
+      ['ab_mission_points', val('ab_mission_points')],
+      ['ab_vision_text', val('ab_vision_text')],
+      ['ab_story', val('ab_story')],
+      ['ab_val1_title', val('ab_val1_title')],
+      ['ab_val1_text', val('ab_val1_text')],
+      ['ab_val2_title', val('ab_val2_title')],
+      ['ab_val2_text', val('ab_val2_text')],
+      ['ab_val3_title', val('ab_val3_title')],
+      ['ab_val3_text', val('ab_val3_text')],
+      ['ab_cta_title', val('ab_cta_title')],
+      ['ab_cta_sub', val('ab_cta_sub')],
+    ];
+    [1,2,3,4].forEach(function(n){
+      pairs.push(['ab_cat'+n+'_title', val('ab_cat'+n+'_title')]);
+      pairs.push(['ab_cat'+n+'_desc', val('ab_cat'+n+'_desc')]);
+    });
+  }
+  try {
+    await Promise.all(pairs.map(function(p) {
+      return sbUpsert('settings', { key: p[0], value: p[1] }, 'key');
+    }));
+    toast('Settings saved!', 'success');
+  } catch(e) { toast('Error saving settings', 'error'); }
+}
+
+// ── HELPERS ───────────────────────────────────────────────────
+function setLoading() {
+  document.getElementById('mainContent').innerHTML = '<div class="loading"><div class="spinner"></div> Loading...</div>';
+}
+
+function val(id) {
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function esc(str) {
+  if (!str && str !== 0) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function fg(label, type, id, value, options, placeholder, extra) {
+  extra = extra || '';
+  if (type === 'select') {
+    var opts = options.split('|').map(function(o) {
+      return '<option value="'+esc(o)+'"'+(String(value)===o?' selected':'')+'>'+esc(o)+'</option>';
+    }).join('');
+    return '<div class="fg"><label>'+esc(label)+'</label><select id="'+id+'">'+opts+'</select></div>';
+  }
+  return '<div class="fg"><label>'+esc(label)+'</label><input type="'+type+'" id="'+id+'" value="'+esc(value)+'" placeholder="'+esc(placeholder||'')+'" '+extra+'></div>';
+}
+
+function toggle(id, checked, label) {
+  return '<div class="toggle-wrap">' +
+    '<button type="button" id="'+id+'" class="toggle'+(checked?' on':'')+'" onclick="this.classList.toggle(\'on\')"></button>' +
+    '<span class="toggle-label">'+esc(label)+'</span>' +
+  '</div>';
+}
+
+function previewImg(input, previewId) {
+  var prev = document.getElementById(previewId);
+  if (prev) {
+    prev.src = input.value;
+    prev.style.display = input.value ? 'block' : 'none';
+    prev.onerror = function() { this.style.display = 'none'; };
+  }
+}
+
+function switchSubTab(el, paneId) {
+  el.closest('.card-body, .modal-body, .content').querySelectorAll('.sub-tab').forEach(function(t){t.classList.remove('active')});
+  el.closest('.card-body, .modal-body, .content').querySelectorAll('.sub-pane').forEach(function(p){p.classList.remove('active')});
+  el.classList.add('active');
+  document.getElementById(paneId).classList.add('active');
+}
+
+async function deleteItem(table, id, reloadFn) {
+  if (!confirm('Are you sure you want to delete this item? This cannot be undone.')) return;
+  try {
+    await sbDelete(table, id);
+    toast('Deleted successfully', 'success');
+    reloadFn();
+  } catch(e) { toast('Error deleting item', 'error'); }
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+// (moved into showAdminApp() so it only runs after a successful login)
+
+</script>
+</body>
+</html>

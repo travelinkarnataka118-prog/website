@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>All Treks | TravelinKarnataka™</title>
+<meta name="description" content="Browse every Karnataka trek from TravelinKarnataka — filter by destination, difficulty, and duration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Nunito:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',system-ui,sans-serif;background:#f8f6f0;color:#1a2e1a;overflow-x:hidden;line-height:1.65;font-weight:300}
+a{text-decoration:none;color:inherit}
+button,select,input{cursor:pointer;font-family:inherit;border:none;outline:none}
+img{display:block;max-width:100%}
+::selection{background:#2d6a4f;color:#fff}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:#2d6a4f;border-radius:2px}
+:root{
+  --teal:#1b4332;--teal2:#2d6a4f;--teal3:#40916c;--teal4:#74c69d;--teal5:#d8f3dc;
+  --saffron:#e76f00;--saffron2:#f4a261;--saffron3:#ffd166;
+  --red:#c1121f;
+  --cream:#f8f6f0;--cream2:#eee8dc;--cream3:#ddd5c4;--white:#fff;
+  --text:#1a2e1a;--text2:#3a5a3a;--text3:#6b8f6b;
+  --border:rgba(26,46,26,0.1);--border2:rgba(26,46,26,0.18);
+  --shadow:0 4px 24px rgba(26,46,26,0.1);
+  --shadow-md:0 8px 40px rgba(26,46,26,0.14);
+  --shadow-lg:0 24px 64px rgba(26,46,26,0.18);
+  --r:12px;
+  --head:'Nunito',system-ui,sans-serif;--serif:'Nunito',system-ui,sans-serif;--body:'Nunito',system-ui,sans-serif;
+}
+
+
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,4rem);background:rgba(248,246,240,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);box-shadow:var(--shadow);transition:top 0.3s}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo-icon{width:46px;height:46px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--head);font-size:20px;color:var(--saffron2);flex-shrink:0;overflow:hidden}
+.nav-logo-icon img{width:100%;height:100%;object-fit:cover}
+.nav-logo-name{font-family:var(--head);font-size:20px;color:var(--teal)}
+.nav-logo-tag{font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:2px;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:clamp(1rem,2vw,2rem)}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text2);transition:color 0.2s}
+.nav-links a:hover{color:var(--teal2)}
+.btn-nav{background:var(--teal);color:white;padding:10px 22px;border-radius:30px;font-size:12px;font-weight:600;transition:all 0.3s;cursor:pointer}
+.btn-nav:hover{background:var(--teal2)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--teal);border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:102px;left:0;right:0;z-index:999;background:rgba(248,246,240,0.99);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:1.5rem 2rem 2.5rem;flex-direction:column}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:0.875rem 0;border-bottom:1px solid var(--border);font-size:15px;font-weight:500;color:var(--text)}
+
+.page-wrap{padding-top:102px}
+.container{max-width:1200px;margin:0 auto;padding:0 clamp(1.5rem,5vw,4rem)}
+
+/* PAGE HEAD */
+.tk-head{padding:clamp(2.5rem,5vw,3.5rem) 0 clamp(1.5rem,3vw,2rem);text-align:center}
+.tk-head .sl{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal2);display:inline-flex;align-items:center;gap:10px;margin-bottom:0.75rem}
+.tk-head .sl::before{content:'';display:block;width:20px;height:2px;background:var(--teal2)}
+.tk-head h1{font-family:var(--head);font-size:clamp(32px,5vw,54px);color:var(--teal);line-height:1.05}
+.tk-head h1 .em{color:var(--saffron)}
+.tk-head p{font-size:14px;color:var(--text3);margin-top:0.75rem;font-weight:300}
+
+/* FILTER BAR */
+.filter-bar-wrap{position:relative;z-index:5}
+.filter-bar{background:var(--white);border-radius:20px;box-shadow:var(--shadow-lg);padding:1.25rem;display:flex;gap:0.875rem;flex-wrap:wrap;align-items:center}
+.filter-search{flex:1 1 220px;position:relative}
+.filter-search input{width:100%;padding:13px 16px 13px 40px;border:1px solid var(--border2);border-radius:10px;font-size:13.5px;background:var(--cream);color:var(--text)}
+.filter-search input:focus{border-color:var(--teal3)}
+.filter-search .fs-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px}
+.filter-select{flex:1 1 170px;position:relative}
+.filter-select select{width:100%;appearance:none;padding:13px 34px 13px 16px;border:1px solid var(--border2);border-radius:10px;font-size:13.5px;background:var(--cream);color:var(--text);font-weight:500}
+.filter-select::after{content:'▾';position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:11px;pointer-events:none}
+.filter-select select:focus{border-color:var(--teal3)}
+.btn-apply{background:var(--teal2);color:white;padding:13px 28px;border-radius:10px;font-size:13.5px;font-weight:700;transition:all 0.25s;flex-shrink:0}
+.btn-apply:hover{background:var(--teal)}
+.btn-clear{background:transparent;color:var(--text3);border:1px solid var(--border2);padding:13px 24px;border-radius:10px;font-size:13.5px;font-weight:600;transition:all 0.25s;flex-shrink:0}
+.btn-clear:hover{border-color:var(--teal3);color:var(--teal2);background:var(--cream)}
+
+/* RESULTS */
+.results-section{padding:clamp(1.5rem,3vw,2.25rem) 0 clamp(2.5rem,4.5vw,3.5rem)}
+.results-count{font-size:13px;color:var(--text3);margin-bottom:1.5rem;font-weight:500}
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:1.75rem}
+.tk-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:all 0.3s;box-shadow:var(--shadow)}
+.tk-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--teal3)}
+.tk-card:hover .tk-img img{transform:scale(1.06)}
+.tk-img{height:200px;position:relative;overflow:hidden}
+.tk-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;filter:brightness(0.92)}
+.tk-diff-badge{position:absolute;top:12px;left:12px;background:rgba(20,30,25,0.65);backdrop-filter:blur(4px);color:white;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+.tk-next-badge{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.65),transparent);color:rgba(255,255,255,0.9);font-size:11px;font-weight:500;padding:22px 14px 8px;display:flex;align-items:center;gap:5px}
+.tk-body{padding:1.125rem 1.375rem 1.375rem}
+.tk-name{font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.3}
+.tk-meta{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text3);margin-bottom:1rem;flex-wrap:wrap}
+.tk-footer{display:flex;align-items:center;justify-content:space-between;padding-top:0.875rem;border-top:1px solid var(--border)}
+.tk-price{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--saffron)}
+.tk-arrow{width:36px;height:36px;border-radius:50%;background:var(--teal5);color:var(--teal2);display:flex;align-items:center;justify-content:center;font-size:16px;transition:all 0.25s;flex-shrink:0}
+.tk-card:hover .tk-arrow{background:var(--teal2);color:white}
+.tk-empty{grid-column:1/-1;text-align:center;padding:4rem 2rem;color:var(--text3)}
+.tk-empty-icon{font-size:40px;margin-bottom:1rem}
+
+/* FOOTER */
+footer{background:var(--teal);border-top:1px solid rgba(255,255,255,0.08);padding:clamp(3rem,5vw,4rem) clamp(1.5rem,5vw,4rem) 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem;margin-bottom:2.5rem}
+.footer-brand{font-family:var(--head);font-size:24px;color:white;margin-bottom:4px}
+.footer-tag{font-size:10px;color:var(--saffron2);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.75rem}
+.footer-desc{font-size:12px;color:rgba(255,255,255,0.3);line-height:1.8;max-width:260px;font-weight:300}
+.footer-col h4{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:1rem}
+.footer-col li{font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:8px;cursor:pointer;transition:color 0.2s;font-weight:300}
+.footer-col li:hover{color:var(--saffron2)}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid rgba(255,255,255,0.07);padding-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:11px;color:rgba(255,255,255,0.15);font-weight:300}
+@media(max-width:640px){.footer-inner{flex-direction:column;gap:2rem}.footer-bottom{flex-direction:column;align-items:flex-start;gap:0.5rem}}
+
+/* WA WIDGET */
+.wa-widget{position:fixed;bottom:28px;right:28px;z-index:2000}
+.wa-fab{width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,0.45);cursor:pointer;border:none;animation:wap 2.5s infinite;font-size:24px}
+@keyframes wap{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.45)}50%{box-shadow:0 6px 32px rgba(37,211,102,0.7),0 0 0 8px rgba(37,211,102,0.1)}}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.filter-bar{flex-direction:column;align-items:stretch}.filter-search,.filter-select{flex:none}.btn-apply,.btn-clear{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon" id="navLogoIcon">ಕ</div>
+    <div><div class="nav-logo-name">TravelinKarnataka</div><div class="nav-logo-tag">Showcasing Tourism of Karnataka</div></div>
+  </a>
+  <div class="nav-links">
+    <a href="treks.html">Treks</a>
+    <a href="index.html#tours">Tours</a>
+    <a href="index.html#corporate">Corporate</a>
+    <a href="blog.html">Trail Diaries</a>
+    <a href="about-us.html">About Us</a>
+    <a href="index.html#contact">Contact</a>
+    <button class="btn-nav" onclick="window.open('https://wa.me/918618452658?text=Hi TravelinKarnataka! I want to book a trip.','_blank')">Book Now</button>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="treks.html" onclick="closeMenu()">Treks</a>
+  <a href="index.html#tours" onclick="closeMenu()">Tours</a>
+  <a href="index.html#corporate" onclick="closeMenu()">Corporate</a>
+  <a href="blog.html">Trail Diaries</a>
+    <a href="about-us.html">About Us</a>
+  <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<div class="page-wrap">
+
+  <div class="container">
+    <div class="tk-head">
+      <div class="sl">All Treks</div>
+      <h1>Find Your Next <span class="em">Trek</span></h1>
+      <p>Search and filter every trek we run across Karnataka</p>
+    </div>
+
+    <div class="filter-bar-wrap">
+      <div class="filter-bar">
+        <div class="filter-search">
+          <span class="fs-icon">🔍</span>
+          <input type="text" id="fSearch" placeholder="Search treks or regions...">
+        </div>
+        <div class="filter-select">
+          <select id="fDestination"><option value="">All Destinations</option></select>
+        </div>
+        <div class="filter-select">
+          <select id="fDifficulty">
+            <option value="">All Difficulty</option>
+            <option value="Easy">Easy</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Challenging">Challenging</option>
+          </select>
+        </div>
+        <div class="filter-select">
+          <select id="fDuration"><option value="">Any Duration</option></select>
+        </div>
+        <button class="btn-apply" onclick="applyFilters()">Apply Filters</button>
+        <button class="btn-clear" onclick="clearFilters()">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container results-section">
+    <div class="results-count" id="resultsCount">Loading treks...</div>
+    <div class="tk-grid" id="tkGrid"></div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">TravelinKarnataka™</div>
+      <div class="footer-tag">Showcasing Tourism of Karnataka</div>
+      <p class="footer-desc">Your trusted sightseeing tour operator from Bangalore — weekend trips, treks, heritage tours and nature escapes across Karnataka.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li onclick="window.location='treks.html'">All Treks</li>
+        <li onclick="window.location='index.html#tours'">All Tours</li>
+        <li onclick="window.location='index.html#corporate'">Corporate Trips</li>
+        <li onclick="window.location='blog.html'">Trail Diaries</li>
+        <li onclick="window.location='about-us.html'">About Us</li>
+        <li onclick="window.location='index.html#contact'">Contact Us</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>📞 086184 52658</li>
+        <li>📸 @travelinkarnataka</li>
+        <li>📍 Herohalli, Bengaluru 560091</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TravelinKarnataka™. All rights reserved.</span>
+    <span>Bengaluru · Karnataka · India 🇮🇳</span>
+  </div>
+</footer>
+
+<!-- WA WIDGET -->
+<div class="wa-widget">
+  <button class="wa-fab" onclick="window.open('https://wa.me/918618452658?text=Hi TravelinKarnataka! I have a question.','_blank')">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+</div>
+
+<script>
+var SB_URL = 'https://lcohzfqxpugqncwdexmp.supabase.co/rest/v1';
+var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxjb2h6ZnF4cHVncW5jd2RleG1wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2ODE2NzAsImV4cCI6MjEwMTI1NzY3MH0.xI7lAfuxqtXFIvWviW6BgI9fc9pEHfgJIACzErdZQSE';
+
+async function sbFetch(table, params) {
+  try {
+    var r = await fetch(SB_URL+'/'+table+'?'+(params||''), {headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}});
+    var d = await r.json();
+    return Array.isArray(d) ? d : [];
+  } catch(e) { return []; }
+}
+
+function esc(s) { return s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') : ''; }
+
+var allTreks = [];
+var nextDateMap = {}; // trek_id -> earliest upcoming date_label
+
+async function init() {
+  var [treks, batches] = await Promise.all([
+    sbFetch('treks','active=eq.true&order=sort_order'),
+    sbFetch('upcoming_batches','active=eq.true&order=sort_order'),
+  ]);
+  allTreks = treks||[];
+  (batches||[]).forEach(function(b){ if(!nextDateMap[b.trek_id]) nextDateMap[b.trek_id]=b.date_label; });
+
+  // Populate Destination filter from actual trek locations
+  var destSet = {};
+  allTreks.forEach(function(t){ if(t.location) destSet[t.location]=true; });
+  var destSel = document.getElementById('fDestination');
+  Object.keys(destSet).sort().forEach(function(d){ destSel.innerHTML += '<option value="'+esc(d)+'">'+esc(d)+'</option>'; });
+
+  // Populate Duration filter from actual trek durations
+  var durSet = {};
+  allTreks.forEach(function(t){ if(t.duration) durSet[t.duration]=true; });
+  var durSel = document.getElementById('fDuration');
+  Object.keys(durSet).sort().forEach(function(d){ durSel.innerHTML += '<option value="'+esc(d)+'">'+esc(d)+'</option>'; });
+
+  applyFilters();
+  document.getElementById('fSearch').addEventListener('keydown', function(e){ if(e.key==='Enter') applyFilters(); });
+}
+
+function applyFilters() {
+  var q = document.getElementById('fSearch').value.trim().toLowerCase();
+  var dest = document.getElementById('fDestination').value;
+  var diff = document.getElementById('fDifficulty').value;
+  var dur = document.getElementById('fDuration').value;
+
+  var filtered = allTreks.filter(function(t) {
+    if (q && !((t.name||'').toLowerCase().indexOf(q)>-1 || (t.location||'').toLowerCase().indexOf(q)>-1)) return false;
+    if (dest && t.location !== dest) return false;
+    if (diff && t.difficulty !== diff) return false;
+    if (dur && t.duration !== dur) return false;
+    return true;
+  });
+
+  renderResults(filtered);
+}
+
+function clearFilters() {
+  document.getElementById('fSearch').value = '';
+  document.getElementById('fDestination').value = '';
+  document.getElementById('fDifficulty').value = '';
+  document.getElementById('fDuration').value = '';
+  applyFilters();
+}
+
+function renderResults(treks) {
+  document.getElementById('resultsCount').textContent = 'Showing ' + treks.length + ' trek' + (treks.length===1?'':'s');
+  var grid = document.getElementById('tkGrid');
+  if (!treks.length) {
+    grid.innerHTML = '<div class="tk-empty"><div class="tk-empty-icon">🏔️</div>No treks match your filters — try widening your search.</div>';
+    return;
+  }
+  var fallbackImg = 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=700&q=85';
+  grid.innerHTML = treks.map(function(t){
+    var nextDate = nextDateMap[t.id];
+    return '<div class="tk-card" onclick="window.location=\'trek.html?id='+t.id+'\'">'+
+      '<div class="tk-img">'+
+        '<img src="'+esc(t.image_url||fallbackImg)+'" alt="'+esc(t.name)+'" loading="lazy">'+
+        '<div class="tk-diff-badge">'+esc(t.difficulty||'Trek')+'</div>'+
+        (nextDate ? '<div class="tk-next-badge">📅 Next: '+esc(nextDate)+'</div>' : '')+
+      '</div>'+
+      '<div class="tk-body">'+
+        '<div class="tk-name">'+esc(t.name)+'</div>'+
+        '<div class="tk-meta">'+
+          (t.location ? '<span>📍 '+esc(t.location)+'</span>' : '')+
+          (t.duration ? '<span>⏱ '+esc(t.duration)+'</span>' : '')+
+        '</div>'+
+        '<div class="tk-footer">'+
+          '<div class="tk-price">₹'+Number(t.price||0).toLocaleString()+'</div>'+
+          '<div class="tk-arrow">›</div>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+}
+
+// NAV
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu()  { document.getElementById('mobileMenu').classList.remove('open'); }
+async function loadSiteLogo() {
+  var rows = await sbFetch('settings', 'key=eq.general_logo_url');
+  if (Array.isArray(rows) && rows[0] && rows[0].value) {
+    var logoEl = document.getElementById('navLogoIcon');
+    if (logoEl) logoEl.innerHTML = '<img src="'+esc(rows[0].value)+'" alt="TravelinKarnataka">';
+  }
+}
+loadSiteLogo();
+
+if (document.readyState==='loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
+</script>
+</body>
+</html>
